@@ -3,6 +3,16 @@
 > 高级网页设计 I 期末试题 —— 手机 APP 模仿与设计（选题：唯品会）
 > 作者：梁钰承　学号：24001010817　院校：大连东软信息学院
 
+## 商品评价智能分析实验
+
+从商城首页页脚或商品详情的评价区进入。默认分析地址为 http://127.0.0.1:8325/frontend/index.html，商城首页为 http://127.0.0.1:8325/。AI 服务由 Express 托管；使用原静态地址浏览时，按分析页中的本机入口打开服务。
+
+首次复现需要 Node.js 24 或以上、MySQL 8.0，以及兼容 chat/completions 的模型账号。将 backend/.env.example 复制为 backend/.env，填写 MySQL 与模型参数。Windows 下双击 start.bat。也可进入 backend，依次运行 npm ci、npm run db:init、npm start。初始化仅建立配置指定的实验库，默认名为 lyc_vipshop_ai。本机已配置私有凭据文件，backend/.env 选择从当前 Windows 用户目录读取。交付包包含可移植的配置模板。配置真实凭据后使用上述 Express 服务托管项目。
+
+前端从商品目录读取评价，支持手动输入、Enter 发送、Shift+Enter 换行、中断、历史回放、重命名与删除。结果包含情感、置信度、关注点、实体、摘要与人工复核标记，可展开 JSON。每条评价独立分析。浏览器控制台显示请求和实际模型输出，服务端同时记录往返内容。原有九页的静态运行方式见下文。
+
+接口及数据库说明分别在 backend/yuan_interface.md 和 backend/yuan_database.md。完整建表和八条样例在 backend/schema.sql。开发记录在 yuanlei_prompt.md，实测截图和提示词对照在 docs/llm。
+
 ## 一、项目介绍
 
 本项目以「唯品会」手机 APP 为原型，使用**原生 HTML5 + CSS3 + JavaScript** 完成的移动端电商网站模仿与设计，包含首页、分类、限时秒杀、商品详情、购物车、个人中心、个人设置、登录注册、后台管理共 **9 个页面**（满足不少于 8 个页面要求），覆盖一级页面（首页）、二级页面（分类 / 秒杀）、三级页面（商品详情）、个人设置（我的）、后台管理页面。

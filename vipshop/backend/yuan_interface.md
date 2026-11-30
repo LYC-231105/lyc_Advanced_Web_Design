@@ -1,0 +1,27 @@
+# 商品评价分析接口
+
+2026-11-30。默认服务地址为 http://127.0.0.1:8325。前端携带 X-Session-Owner 请求头，其值为浏览器首次打开分析页时生成的 UUID，刷新后沿用。该标识用于本机课程演示的会话隔离。JSON 接口成功时返回 code、msg、data，code 为 0。错误使用 HTTP 状态码和同值的非零 code。
+
+| 方法 | 路径 | 输入 | 成功 data |
+|---|---|---|---|
+| POST | /api/ai/chat | productId 正整数、content 字符串（1 至 2000 字符）、可选 sessionId | sessionId、实际模型 model、校验后的 result、供控制台取证的 traces |
+| GET | /api/ai/sessions | 无 | 当前浏览器的会话列表，含 id、title |
+| GET | /api/ai/sessions/:id | 会话编号 | 原文、商品编号、模型与 JSON 结果，按生成顺序排列 |
+| PATCH | /api/ai/sessions/:id | title，1 至 60 字 | null |
+| DELETE | /api/ai/sessions/:id | 会话编号 | null，同时删除该会话的分析记录 |
+
+## 请求与结果示例
+
+```json
+{"productId":1,"content":"款式喜欢，可是等了好几天。","sessionId":null}
+```
+
+result 的格式示例：
+
+```json
+{"sentiment":"neutral","confidence":0.67,"aspects":["外观","物流"],"entities":[],"summary":"喜欢外观，但认为配送慢。","need_review":true}
+```
+
+情感仅接受 positive、neutral、negative。置信度范围为 0 至 1，低于 0.7 时必须标记人工复核。实体对象包含原文名称及 brand、product 或 other 类型。后端向模型发送 system 指令、一组 user / assistant 样例和当前评价。每条评价独立分类，历史会话用于回放。最多两次生成，每次上游调用超时为 60 秒。
+
+空白或超长输入返回 400，查询不存在的会话返回 404，模型 HTTP 错误或连续格式错误返回 502，缺少模型配置返回 503，上游超时返回 504。终端和浏览器控制台能查看提示词与回复，日志不包含鉴权请求头。

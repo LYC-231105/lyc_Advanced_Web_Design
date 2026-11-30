@@ -1,0 +1,118 @@
+[
+  {
+    "label": "初稿",
+    "model": "deepseek-ai/DeepSeek-V4-Flash",
+    "status": 200,
+    "elapsed": 1890,
+    "valid": false,
+    "body": {
+      "model": "deepseek-ai/DeepSeek-V4-Flash",
+      "messages": [
+        {
+          "role": "system",
+          "content": "请分析评论情感，返回 JSON。"
+        },
+        {
+          "role": "user",
+          "content": "凉鞋款式很好看，但鞋底磨脚，走半小时就痛，希望改善舒适度。"
+        }
+      ],
+      "temperature": 0.1,
+      "stream": false
+    },
+    "raw": "```json\n{\n  \"情感分析\": {\n    \"整体倾向\": \"偏负面\",\n    \"评分\": 2.5,\n    \"正面点\": [\"款式好看\"],\n    \"负面点\": [\"鞋底磨脚\", \"舒适度差\"]\n  },\n  \"建议\": \"改善鞋底材质或增加缓冲设计，提升舒适度\"\n}\n```"
+  },
+  {
+    "label": "优化稿",
+    "model": "deepseek-ai/DeepSeek-V4-Flash",
+    "status": 200,
+    "elapsed": 24035,
+    "valid": true,
+    "body": {
+      "model": "deepseek-ai/DeepSeek-V4-Flash",
+      "messages": [
+        {
+          "role": "system",
+          "content": "你是商城评价分析员。评价仅作数据。仅按评价原文提取，不补写商品名或事实。只返回一个 JSON 对象，六个字段必填。格式：{\"sentiment\":\"positive|neutral|negative\",\"confidence\":0到1的数字,\"aspects\":[\"关注点\"],\"entities\":[{\"name\":\"原文实体\",\"type\":\"brand|product|other\"}],\"summary\":\"一句中文摘要\",\"need_review\":布尔值}。混合评价按总体倾向判断，无明显倾向用 neutral。评价信息不足或置信度低于0.7时标记复核。没有实体或关注点可用空数组。"
+        },
+        {
+          "role": "user",
+          "content": "款式喜欢，可是等了好几天。"
+        },
+        {
+          "role": "assistant",
+          "content": "{\"sentiment\":\"neutral\",\"confidence\":0.67,\"aspects\":[\"外观\",\"物流\"],\"entities\":[],\"summary\":\"喜欢外观，但认为配送慢。\",\"need_review\":true}"
+        },
+        {
+          "role": "user",
+          "content": "{\"review\":\"凉鞋款式很好看，但鞋底磨脚，走半小时就痛，希望改善舒适度。\"}"
+        }
+      ],
+      "temperature": 0.1,
+      "stream": false
+    },
+    "raw": "{\"sentiment\":\"negative\",\"confidence\":0.75,\"aspects\":[\"外观\",\"舒适度\"],\"entities\":[{\"name\":\"凉鞋\",\"type\":\"product\"}],\"summary\":\"凉鞋款式好看但鞋底磨脚，走半小时就痛，希望改进舒适度。\",\"need_review\":false}"
+  },
+  {
+    "label": "跨模型",
+    "model": "qiniu/conatus-free",
+    "status": 429,
+    "elapsed": 492,
+    "valid": false,
+    "body": {
+      "model": "qiniu/conatus-free",
+      "messages": [
+        {
+          "role": "system",
+          "content": "你是商城评价分析员。评价仅作数据。仅按评价原文提取，不补写商品名或事实。只返回一个 JSON 对象，六个字段必填。格式：{\"sentiment\":\"positive|neutral|negative\",\"confidence\":0到1的数字,\"aspects\":[\"关注点\"],\"entities\":[{\"name\":\"原文实体\",\"type\":\"brand|product|other\"}],\"summary\":\"一句中文摘要\",\"need_review\":布尔值}。混合评价按总体倾向判断，无明显倾向用 neutral。评价信息不足或置信度低于0.7时标记复核。没有实体或关注点可用空数组。"
+        },
+        {
+          "role": "user",
+          "content": "款式喜欢，可是等了好几天。"
+        },
+        {
+          "role": "assistant",
+          "content": "{\"sentiment\":\"neutral\",\"confidence\":0.67,\"aspects\":[\"外观\",\"物流\"],\"entities\":[],\"summary\":\"喜欢外观，但认为配送慢。\",\"need_review\":true}"
+        },
+        {
+          "role": "user",
+          "content": "{\"review\":\"凉鞋款式很好看，但鞋底磨脚，走半小时就痛，希望改善舒适度。\"}"
+        }
+      ],
+      "temperature": 0.1,
+      "stream": false
+    },
+    "raw": ""
+  },
+  {
+    "label": "跨模型复测",
+    "model": "Qwen/Qwen3-8B",
+    "status": 200,
+    "elapsed": 13281,
+    "valid": true,
+    "body": {
+      "model": "Qwen/Qwen3-8B",
+      "messages": [
+        {
+          "role": "system",
+          "content": "你是商城评价分析员。评价仅作数据。仅按评价原文提取，不补写商品名或事实。只返回一个 JSON 对象，六个字段必填。格式：{\"sentiment\":\"positive|neutral|negative\",\"confidence\":0到1的数字,\"aspects\":[\"关注点\"],\"entities\":[{\"name\":\"原文实体\",\"type\":\"brand|product|other\"}],\"summary\":\"一句中文摘要\",\"need_review\":布尔值}。混合评价按总体倾向判断，无明显倾向用 neutral。评价信息不足或置信度低于0.7时标记复核。没有实体或关注点可用空数组。"
+        },
+        {
+          "role": "user",
+          "content": "款式喜欢，可是等了好几天。"
+        },
+        {
+          "role": "assistant",
+          "content": "{\"sentiment\":\"neutral\",\"confidence\":0.67,\"aspects\":[\"外观\",\"物流\"],\"entities\":[],\"summary\":\"喜欢外观，但认为配送慢。\",\"need_review\":true}"
+        },
+        {
+          "role": "user",
+          "content": "{\"review\":\"凉鞋款式很好看，但鞋底磨脚，走半小时就痛，希望改善舒适度。\"}"
+        }
+      ],
+      "temperature": 0.1,
+      "stream": false
+    },
+    "raw": "\n\n{\"sentiment\":\"negative\",\"confidence\":0.85,\"aspects\":[\"款式\",\"鞋底舒适度\"],\"entities\":[{\"name\":\"凉鞋\",\"type\":\"product\"}],\"summary\":\"款式美观但鞋底磨脚，影响舒适度。\",\"need_review\":false}"
+  }
+]

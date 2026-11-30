@@ -1,0 +1,16 @@
+<!doctype html>
+<!-- lyc_0817 · 2026-11-30 13:42:02 · gpt-6.2-astra · 商品评价分析 —— 选择商品、输入评价并查看模型结果与历史。 -->
+<html lang="zh-CN"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1">
+<title>商品评价分析 · 唯品会 · 24001010817梁钰承</title><link rel="stylesheet" href="review.css"></head>
+<body><main class="liang-review">
+<header><a href="../index.html">‹ 商城首页</a><a href="#liangHistory">分析记录</a></header>
+<h1>商品评价分析</h1><p class="liang-lead">从一条购物评价里，读出态度和关注点。</p>
+<form id="liangForm">
+<label for="liangProduct">选择商品</label><div class="liang-product"><img id="liangPhoto" alt="" width="56" height="56"><select id="liangProduct" required></select></div>
+<label for="liangContent">评价原文</label><textarea id="liangContent" required maxlength="2000" rows="4" placeholder="输入评价，或选择下方的商品评价"></textarea>
+<div id="liangSamples" class="liang-actions"></div>
+<button class="liang-primary" id="liangSend">分析评价</button><button type="button" id="liangCancel" hidden>中断请求</button></form>
+<p role="status" id="liangStatus"></p><a id="liangLocal" hidden href="http://127.0.0.1:8325/frontend/index.html">打开本机实验服务 ›</a>
+<section id="liangOutput" aria-live="polite"></section>
+<section id="liangHistory"><h2>分析记录</h2><div class="liang-actions"><button type="button" id="liangNew">新建会话</button></div><div id="liangList"></div></section>
+</main><script src="../js/liang-common.js"></script><script src="review.js"></script></body></html>

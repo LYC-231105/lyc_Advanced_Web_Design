@@ -13,6 +13,9 @@ var liangBuyCount = 1;
 var params = new URLSearchParams(location.search);
 var goodsId = parseInt(params.get("id"), 10) || 1;
 
+/* lyc_0817 · 2026-11-30 13:42:02 · gpt-6.2-astra · 评价入口 —— 携带当前商品编号。 */
+document.getElementById("liangReviewEntry").href = "frontend/index.html?id=" + goodsId;
+
 /* ---------- 拉取商品数据并渲染 ---------- */
 liangFetchJSON("data/products.json").then(function (res) {
     goods = res.data.find(function (g) { return g.id === goodsId; });
