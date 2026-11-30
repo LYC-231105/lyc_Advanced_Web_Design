@@ -1,11 +1,11 @@
-/* Browser regression checks. Usage: node tools/verify.cjs (server on port 8080). */
+/* 商城浏览器回归检查。默认测试 8817 服务，可通过 VIPSHOP_BASE_URL 指向静态预览。 */
 const assert = require('node:assert/strict');
 const fs = require('node:fs');
 const crypto = require('node:crypto');
 const path = require('node:path');
 const { chromium } = require(process.env.PLAYWRIGHT_MODULE || 'playwright');
 const ROOT = path.resolve(__dirname, '..');
-const BASE = 'http://127.0.0.1:8080/';
+const BASE = (process.env.VIPSHOP_BASE_URL || 'http://127.0.0.1:8817').replace(/\/+$/, '') + '/';
 const pages = ['index', 'category', 'seckill', 'detail', 'cart', 'profile', 'settings', 'login', 'admin'];
 const screenshotDir = path.join(ROOT, 'docs/screenshots');
 fs.mkdirSync(screenshotDir, { recursive: true });

@@ -15,7 +15,6 @@ const route=fn=>(req,res,next)=>Promise.resolve(fn(req,res)).catch(next);
 app.use('/api',(req,res,next)=>{
   const owner=req.get('X-Session-Owner') || '';
   if(!/^[a-f0-9]{8}(?:-[a-f0-9]{4}){3}-[a-f0-9]{12}$/i.test(owner)) return next(fail(400,'缺少有效的浏览器会话标识'));
-  if(req.get('Origin') && req.get('Origin')!=='http://'+req.get('host')) return next(fail(403,'请从本机实验服务打开页面'));
   req.owner=owner;
   next();
 });
@@ -43,10 +42,12 @@ router.delete('/sessions/:id',route(async(req,res)=>{
   ok(res,null);
 }));
 /* lyc_0817 · 2026-11-30 13:42:02 · gpt-6.2-astra · 分析事务 —— 校验输入，真实调用模型，并原子保存原文与结果。 */
+let budgetDay='', analysesToday=0, activeAnalyses=0;
 router.post('/chat',route(async(req,res)=>{
   const {productId,content,sessionId}=req.body || {};
   if((!Number.isSafeInteger(productId) || productId < 1)) throw fail(400,'请选择有效商品');
   if(typeof content!=='string' || !content.trim() || content.length>2000) throw fail(400,'评价需为 1 至 2000 字');
+  if(!/[\p{L}\p{Extended_Pictographic}]/u.test(content)) throw fail(400,'请写一点商品使用感受，例如“穿起来有点紧”。');
   if(sessionId!=null && (!Number.isSafeInteger(sessionId) || sessionId<1)) throw fail(400,'会话编号无效');
   if(sessionId){
     const [rows]=await pool.execute('SELECT id FROM lyc_session WHERE id=? AND owner=?',[sessionId,req.owner]);
@@ -56,7 +57,14 @@ router.post('/chat',route(async(req,res)=>{
   res.on('close',()=>{if(!res.writableEnded) controller.abort();});
   const traces=[];
   const trace=(label,data)=>{console.log(label,JSON.stringify(data));traces.push({label,data});};
-  const output=await analyze(content.trim(),controller.signal,trace);
+  const today=new Date().toISOString().slice(0,10);
+  if(today!==budgetDay){budgetDay=today;analysesToday=0;}
+  if(activeAnalyses>=3) throw fail(429,'当前分析人数较多，请稍后再试');
+  if(analysesToday>=Number(process.env.AI_DAILY_LIMIT || 100)) throw fail(429,'演示服务今日分析额度已用完');
+  ++analysesToday;
+  ++activeAnalyses;
+  let output;
+  try{output=await analyze(content.trim(),controller.signal,trace);}finally{--activeAnalyses;}
   const db=await pool.getConnection();
   try {
     await db.beginTransaction();
@@ -85,4 +93,4 @@ app.use((err,req,res,next)=>{
 for(const dir of ['frontend','css','js','img','data'])app.use('/'+dir,express.static(path.join(root,dir)));
 app.get('/',(req,res)=>res.sendFile(path.join(root,'index.html')));
 for(const file of fs.readdirSync(root).filter(n=>/^[a-z]+\.html$/.test(n)))app.get('/'+file,(req,res)=>res.sendFile(path.join(root,file)));
-app.listen(Number(process.env.PORT || 8325),'127.0.0.1',()=>console.log('商城服务 http://127.0.0.1:'+ (process.env.PORT || 8325)));
+app.listen(Number(process.env.PORT || 8817),'127.0.0.1',()=>console.log('商城服务 http://127.0.0.1:'+ (process.env.PORT || 8817)));

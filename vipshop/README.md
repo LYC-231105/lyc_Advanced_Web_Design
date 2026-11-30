@@ -5,9 +5,15 @@
 
 ## 商品评价智能分析实验
 
-从商城首页页脚或商品详情的评价区进入。默认分析地址为 http://127.0.0.1:8325/frontend/index.html，商城首页为 http://127.0.0.1:8325/。AI 服务由 Express 托管；使用原静态地址浏览时，按分析页中的本机入口打开服务。
+运行与验收参考 [阿里云百炼 DeepSeek API](https://help.aliyun.com/zh/model-studio/deepseek-api)、[Node.js 24 文档](https://nodejs.org/docs/latest-v24.x/api/)、[Express 4 文档](https://expressjs.com/en/4x/api.html) 和本目录的 [AGENTS.md](AGENTS.md)。逐项测试结果见[实验验收记录](docs/llm/实验验收记录.md)。本仓库中的另一个课堂服务也使用 8817，两者需分别启动。
 
-首次复现需要 Node.js 24 或以上、MySQL 8.0，以及兼容 chat/completions 的模型账号。将 backend/.env.example 复制为 backend/.env，填写 MySQL 与模型参数。Windows 下双击 start.bat。也可进入 backend，依次运行 npm ci、npm run db:init、npm start。初始化仅建立配置指定的实验库，默认名为 lyc_vipshop_ai。本机已配置私有凭据文件，backend/.env 选择从当前 Windows 用户目录读取。交付包包含可移植的配置模板。配置真实凭据后使用上述 Express 服务托管项目。
+当前分析服务通过阿里云百炼调用 `deepseek-v4.1-flash`。服务端私有配置保存模型凭据。跨网络演示时，先启动商城，再双击「公网演示.bat」，把窗口中 `tunneled with tls termination` 后面的 HTTPS 地址发给访问者。对方直接用浏览器打开即可。本机需保持联网，商城、数据库和隧道需持续运行。免费演示域名可能轮换，以隧道当前输出为准。
+
+纯数字或标点评价会提示补充使用感受。每个服务进程最多同时处理 3 条评价，默认每天最多接受 100 次分析请求（UTC 日期切换或进程重启后重新计数），可用服务端环境变量 `AI_DAILY_LIMIT` 调整。
+
+从商城首页页脚或商品详情的评价区进入。默认分析地址为 http://127.0.0.1:8817/frontend/index.html，商城首页为 http://127.0.0.1:8817/。AI 服务由 Express 托管；使用原静态地址浏览时，按分析页中的本机入口打开服务。
+
+首次复现需要 Node.js 24 或以上、MySQL 8.0，以及兼容 chat/completions 的模型账号。将 backend/.env.example 复制为 backend/.env，填写 MySQL 与模型参数。Windows 下双击 start.bat。也可进入 backend，依次运行 npm ci、npm run db:init、npm start。初始化仅建立配置指定的实验库，默认名为 lyc_vipshop_ai。本机已配置私有凭据文件，backend/.env 选择从当前 Windows 用户目录读取。配置真实凭据后使用上述 Express 服务托管项目。
 
 前端从商品目录读取评价，支持手动输入、Enter 发送、Shift+Enter 换行、中断、历史回放、重命名与删除。结果包含情感、置信度、关注点、实体、摘要与人工复核标记，可展开 JSON。每条评价独立分析。浏览器控制台显示请求和实际模型输出，服务端同时记录往返内容。原有九页的静态运行方式见下文。
 

@@ -1454,3 +1454,8 @@ button:disabled { opacity: .48; cursor: not-allowed; }
     .liang-home .liang-seckill-progress { font-size: 9px; }
 }
 
+
+.liang-page-links { margin: 12px 16px; font: 14px/1.6 system-ui, sans-serif; color: #735f6a; text-align: left; }
+.liang-page-links summary { cursor: pointer; }
+.liang-page-links nav { display: flex; flex-wrap: wrap; gap: 8px 16px; margin-top: 8px; }
+.liang-page-links a { color: #a41153; }

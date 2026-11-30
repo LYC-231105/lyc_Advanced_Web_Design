@@ -209,7 +209,34 @@ var LiangUser = {
 };
 
 /* ---------- 页面加载完成后的公共初始化 ---------- */
+/* lyc_0817 · 2026-11-30 15:15:00 · gpt-6.2-astra · 页面导航 —— 展开后可直达任一商城页面。 */
+function liangInitPageLinks() {
+    var liangContainer = document.querySelector('main') || document.querySelector('.liang-app');
+    if (!liangContainer) return;
+    var liangPath = document.querySelector('.liang-review') ? '../' : '';
+    var liangPages = [
+        ['首页','index.html'], ['分类','category.html'], ['秒杀','seckill.html'],
+        ['商品详情','detail.html?id=1'], ['购物车','cart.html'], ['个人中心','profile.html'],
+        ['设置','settings.html'], ['登录','login.html'], ['商品管理','admin.html'],
+        ['商品评价分析','frontend/index.html']
+    ];
+    var liangMenu = document.createElement('details');
+    liangMenu.className = 'liang-page-links';
+    var liangTitle = document.createElement('summary');
+    liangTitle.textContent = '页面导航';
+    var liangNav = document.createElement('nav');
+    liangNav.setAttribute('aria-label', '商城页面');
+    liangPages.forEach(function (liangPage) {
+        var liangLink = document.createElement('a');
+        liangLink.href = liangPath + liangPage[1];
+        liangLink.textContent = liangPage[0];
+        liangNav.appendChild(liangLink);
+    });
+    liangMenu.append(liangTitle, liangNav);
+    liangContainer.appendChild(liangMenu);
+}
 document.addEventListener("DOMContentLoaded", function () {
+    liangInitPageLinks();
     LiangCart.refreshBadge();
     liangInitBacktop();
     liangInitHeaderBack();

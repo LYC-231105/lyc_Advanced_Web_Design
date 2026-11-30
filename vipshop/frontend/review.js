@@ -33,14 +33,42 @@ function liangBusy(on){
   for(const b of document.querySelectorAll('#liangList button,#liangSamples button'))b.disabled=on;
   liangEl('Cancel').hidden=!on;
 }
+/* lyc_0817 · 2026-11-30 15:15:00 · gpt-6.2-astra · 摘要排版 —— 仅用文本节点呈现 Markdown 强调、行内代码和围栏代码块。 */
+function liangFormatSummary(text){
+  const box=liangNode('div','');
+  text.split(/^`{3}[^\n]*$/m).forEach((part,index)=>{
+    if(index%2){
+      const pre=liangNode('pre','');
+      pre.append(liangNode('code',part.replace(/^\r?\n|\r?\n$/g,'')));
+      box.append(pre);
+      return;
+    }
+    for(const line of part.split(/\r?\n/).filter(Boolean)){
+      const p=liangNode('p','');
+      for(const token of line.split(/(\*\*[^*]+\*\*|`[^`]+`|\*[^*]+\*)/g)){
+        if(token.startsWith('**') && token.endsWith('**'))p.append(liangNode('strong',token.slice(2,-2)));
+        else if(token.startsWith('`') && token.endsWith('`'))p.append(liangNode('code',token.slice(1,-1)));
+        else if(token.startsWith('*') && token.endsWith('*'))p.append(liangNode('em',token.slice(1,-1)));
+        else p.append(document.createTextNode(token));
+      }
+      box.append(p);
+    }
+  });
+  return box;
+}
 /* lyc_0817 · 2026-11-30 13:42:02 · gpt-6.2-astra · 渲染结果 —— 文本节点展示摘要、结构化字段和 JSON 代码块。 */
 function liangRender(row){
   const r=row.result,article=liangNode('article','');
   const product=liangState.products.find(p=>p.id===(row.product_id || row.productId));
   article.append(liangNode('small',product?.name || '商品评价'),liangNode('p',row.content,'liang-user'));
+  if(!/[\p{L}\p{Extended_Pictographic}]/u.test(row.content)){
+    article.append(liangNode('p','这条历史输入缺少商品使用感受。'));
+    liangEl('Output').append(article);
+    return;
+  }
   const reply=liangNode('div','','liang-result');
   reply.append(liangNode('strong',({positive:'正向评价',neutral:'中性评价',negative:'负向评价'})[r.sentiment]),
-    liangNode('p',r.summary),liangNode('p','关注点 · '+(r.aspects.join('、') || '无明确关注点')),
+    liangFormatSummary(r.summary),liangNode('p','关注点 · '+(r.aspects.join('、') || '无明确关注点')),
     liangNode('p','实体 · '+(r.entities.map(e=>e.name).join('、') || '无明确实体')),
     liangNode('small','置信度 '+Math.round(100*r.confidence)+'% · '+(r.need_review?'建议人工复核':'无需复核')));
   article.append(reply,liangNode('small','模型 · '+row.model));
@@ -63,6 +91,9 @@ liangEl('Form').onsubmit=async e=>{
  e.preventDefault();if(liangState.controller)return;
  const content=liangEl('Content').value.trim(),productId=Number(liangEl('Product').value);
  if(!content){liangStatus('请输入评价原文');return;}
+ if(!/[\p{L}\p{Extended_Pictographic}]/u.test(content)){
+   liangStatus('请写一点商品使用感受，例如“穿起来有点紧”。');liangEl('Content').focus();return;
+ }
  ++liangState.version;
  const ctl=new AbortController();liangState.controller=ctl;liangBusy(true);liangStatus('正在分析评价…');
  try{const data=await liangApi('chat','POST',{productId,content,sessionId:liangState.session},ctl.signal);
