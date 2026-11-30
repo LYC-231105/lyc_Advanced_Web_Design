@@ -15,6 +15,8 @@ var goodsId = parseInt(params.get("id"), 10) || 1;
 
 /* lyc_0817 · 2026-11-30 13:42:02 · gpt-6.2-astra · 评价入口 —— 携带当前商品编号。 */
 document.getElementById("liangReviewEntry").href = "frontend/index.html?id=" + goodsId;
+/* lyc_0817 · 2026-11-30 18:05:00 · Claude Opus 5.5 · 导购入口 —— 携带当前商品编号直达 AI 导购标签。 */
+document.getElementById("liangAskEntry").href = "frontend/index.html?id=" + goodsId + "&tab=chat";
 
 /* ---------- 拉取商品数据并渲染 ---------- */
 liangFetchJSON("data/products.json").then(function (res) {

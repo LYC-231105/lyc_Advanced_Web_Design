@@ -15,7 +15,9 @@
 
 首次复现需要 Node.js 24 或以上、MySQL 8.0，以及兼容 chat/completions 的模型账号。将 backend/.env.example 复制为 backend/.env，填写 MySQL 与模型参数。Windows 下双击 start.bat。也可进入 backend，依次运行 npm ci、npm run db:init、npm start。初始化仅建立配置指定的实验库，默认名为 lyc_vipshop_ai。本机已配置私有凭据文件，backend/.env 选择从当前 Windows 用户目录读取。配置真实凭据后使用上述 Express 服务托管项目。
 
-前端从商品目录读取评价，支持手动输入、Enter 发送、Shift+Enter 换行、中断、历史回放、重命名与删除。结果包含情感、置信度、关注点、实体、摘要与人工复核标记，可展开 JSON。每条评价独立分析。浏览器控制台显示请求和实际模型输出，服务端同时记录往返内容。原有九页的静态运行方式见下文。
+前端从商品目录读取评价（全部 51 件商品均已配备至少 5 条模拟评价，共 255 条），支持手动输入、Enter 发送、Shift+Enter 换行、取消分析（含 60 秒前端超时保护）、历史回放、重命名与删除。结果包含情感、置信度、关注点、实体、摘要与人工复核标记，可展开 JSON。每条评价独立分析；若输入商品提问（如「这个多少钱？」），会自动切换至「AI 导购问答」标签页。浏览器控制台显示请求和实际模型输出，服务端同时记录往返内容。
+
+同页新增 **AI 导购问答** 模块（`/api/ai/ask`）：顾客可针对当前商品自由提问，后端结合商品参数、买家评价及最近 10 条历史对话，调用百炼模型流式返回思考过程（`reasoning_content`）与导购答复，思考过程折叠展示并支持随时停止生成、按商品保存与清空对话。原有九页的静态运行方式见下文。
 
 接口及数据库说明分别在 backend/yuan_interface.md 和 backend/yuan_database.md。完整建表和八条样例在 backend/schema.sql。开发记录在 yuanlei_prompt.md，实测截图和提示词对照在 docs/llm。
 

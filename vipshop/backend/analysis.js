@@ -24,7 +24,7 @@ async function analyze(content, signal, trace = console.log) {
     trace('发送给 LLM',body);
     const response=await fetch(LLM_BASE_URL.replace(/\/$/,'')+'/chat/completions',{
       method:'POST',headers:{'Content-Type':'application/json',Authorization:'Bearer '+LLM_API_KEY},
-      redirect:'error',signal:AbortSignal.any([signal,AbortSignal.timeout(60000)]),body:JSON.stringify(body)});
+      redirect:'error',signal:AbortSignal.any([signal,AbortSignal.timeout(25000)]),body:JSON.stringify(body)});
     if(!response.ok) throw Object.assign(Error('模型服务返回 HTTP '+response.status),{status:502});
     const data=await response.json();
     const raw=data.choices?.[0]?.message?.content;

@@ -32,3 +32,18 @@ INSERT IGNORE INTO lyc_sample(id,product_id,content) VALUES
 (5,3,'波点图案很好看，裙摆很有层次。'),(6,5,'按压泵头使用方便，瓶身包装完整。'),
 (7,5,'沐浴露收到了，包装没有破损。'),(8,12,'红黑拼色很经典，收到的款式与图片一致。');
 ```
+
+
+## AI 导购对话表（2026-11-30 新增）
+
+| 表 | 用途 | 主要字段 |
+|---|---|---|
+| lyc_chat_message | 按浏览器标识与商品隔离的 AI 导购多轮对话 | id、owner、product_id、role、content、reasoning、model、created_at |
+
+```sql
+CREATE TABLE IF NOT EXISTS lyc_chat_message (
+ id INT UNSIGNED AUTO_INCREMENT PRIMARY KEY, owner CHAR(36) NOT NULL, product_id BIGINT UNSIGNED NOT NULL,
+ role ENUM('user','assistant') NOT NULL, content TEXT NOT NULL, reasoning MEDIUMTEXT NULL, model VARCHAR(160) NULL,
+ created_at TIMESTAMP DEFAULT CURRENT_TIMESTAMP, INDEX(owner,product_id,id)
+) ENGINE=InnoDB DEFAULT CHARSET=utf8mb4;
+```

@@ -1459,3 +1459,5 @@ button:disabled { opacity: .48; cursor: not-allowed; }
 .liang-page-links summary { cursor: pointer; }
 .liang-page-links nav { display: flex; flex-wrap: wrap; gap: 8px 16px; margin-top: 8px; }
 .liang-page-links a { color: #a41153; }
+.liang-ai-entries { display: flex; flex-wrap: wrap; gap: 14px; margin: 8px 0 4px; font-size: 13px; }
+.liang-ai-entries a { color: var(--liang-pink); font-weight: 600; }

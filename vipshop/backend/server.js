@@ -5,6 +5,7 @@ const path=require('node:path');
 const fs=require('node:fs');
 const {pool}=require('./db');
 const {analyze}=require('./analysis');
+const {loadCatalog,buildSystem,streamAnswer}=require('./chat');
 const root=path.resolve(__dirname,'..');
 
 const app=express();
@@ -81,6 +82,116 @@ router.post('/chat',route(async(req,res)=>{
     await db.commit();
     ok(res,{sessionId:id,...output,traces});
   } catch(e){await db.rollback();throw e;}finally{db.release();}
+}));
+/* lyc_0817 · 2026-11-30 18:00:00 · Claude Opus 5.5 · AI 导购路由 —— 提供商品问答历史查询、清空与 SSE 流式思考回答。 */
+let activeChats=0;
+function sanitizeProductSnapshot(raw){
+  if(!raw || typeof raw!=='object') return null;
+  const clip=(v,max=200)=>typeof v==='string'?v.trim().slice(0,max):'';
+  const name=clip(raw.name,200);
+  if(!name) return null;
+  const priceNum=Number(raw.price);
+  const specs=Array.isArray(raw.specs)?raw.specs.map(s=>clip(String(s),40)).filter(Boolean).slice(0,12):[];
+  return {
+    name,
+    price:Number.isFinite(priceNum)?priceNum:0,
+    desc:clip(raw.desc,200),
+    category:clip(raw.category,60) || '精选好物',
+    specs
+  };
+}
+router.get('/ask',route(async(req,res)=>{
+  const productId=Number(req.query.productId);
+  if(!Number.isSafeInteger(productId) || productId<1) throw fail(400,'请选择有效商品');
+  const [rows]=await pool.execute(
+    'SELECT id,role,content,reasoning,model FROM (SELECT id,role,content,reasoning,model FROM lyc_chat_message WHERE owner=? AND product_id=? ORDER BY id DESC LIMIT 50) t ORDER BY id ASC',
+    [req.owner,productId]
+  );
+  ok(res,rows);
+}));
+router.delete('/ask',route(async(req,res)=>{
+  const productId=Number(req.query.productId);
+  if(!Number.isSafeInteger(productId) || productId<1) throw fail(400,'请选择有效商品');
+  await pool.execute('DELETE FROM lyc_chat_message WHERE owner=? AND product_id=?',[req.owner,productId]);
+  ok(res,null);
+}));
+router.post('/ask',route(async(req,res)=>{
+  const {productId,question,product:rawSnapshot}=req.body || {};
+  if(!Number.isSafeInteger(productId) || productId<1) throw fail(400,'请选择有效商品');
+  if(typeof question!=='string' || !question.trim() || question.trim().length>500) throw fail(400,'问题需为 1 至 500 字');
+  const q=question.trim();
+  const catalog=loadCatalog();
+  const product=catalog.products.find(p=>p.id===productId) || sanitizeProductSnapshot(rawSnapshot);
+  if(!product) throw fail(400,'未找到商品信息');
+  const reviews=catalog.comments.filter(c=>c.productId===productId);
+  const today=new Date().toISOString().slice(0,10);
+  if(today!==budgetDay){budgetDay=today;analysesToday=0;}
+  if(activeChats>=3) throw fail(429,'当前咨询人数较多，请稍后再试');
+  if(analysesToday>=Number(process.env.AI_DAILY_LIMIT || 100)) throw fail(429,'演示服务今日额度已用完');
+  const [historyRows]=await pool.execute(
+    'SELECT role,content FROM (SELECT id,role,content FROM lyc_chat_message WHERE owner=? AND product_id=? ORDER BY id DESC LIMIT 10) t ORDER BY id ASC',
+    [req.owner,productId]
+  );
+  const messages=[
+    {role:'system',content:buildSystem(product,reviews)},
+    ...historyRows.map(r=>({role:r.role,content:r.content})),
+    {role:'user',content:q}
+  ];
+  ++analysesToday;
+  ++activeChats;
+  const controller=new AbortController();
+  res.on('close',()=>{if(!res.writableEnded) controller.abort();});
+  res.setHeader('Content-Type','text/event-stream; charset=utf-8');
+  res.setHeader('Cache-Control','no-cache');
+  res.setHeader('X-Accel-Buffering','no');
+  res.flushHeaders();
+  const send=(event,obj)=>{
+    if(!res.writableEnded && !res.destroyed){
+      res.write('event: '+event+'\ndata: '+JSON.stringify(obj)+'\n\n');
+    }
+  };
+  try {
+    const out=await streamAnswer({
+      messages,
+      signal:controller.signal,
+      onReasoning:text=>send('reasoning',{text}),
+      onAnswer:text=>send('answer',{text})
+    });
+    controller.signal.throwIfAborted();
+    if(!out.answer.trim()) throw Error('模型未返回有效回答');
+    const db=await pool.getConnection();
+    try{
+      await db.beginTransaction();
+      await db.execute(
+        'INSERT INTO lyc_chat_message(owner,product_id,role,content,reasoning,model) VALUES (?,?,?,?,?,?)',
+        [req.owner,productId,'user',q,null,null]
+      );
+      await db.execute(
+        'INSERT INTO lyc_chat_message(owner,product_id,role,content,reasoning,model) VALUES (?,?,?,?,?,?)',
+        [req.owner,productId,'assistant',out.answer,out.reasoning || null,out.model]
+      );
+      controller.signal.throwIfAborted();
+      await db.commit();
+    }catch(dbErr){
+      await db.rollback();
+      throw dbErr;
+    }finally{
+      db.release();
+    }
+    send('done',{model:out.model});
+    if(!res.writableEnded) res.end();
+  }catch(err){
+    if(controller.signal.aborted){
+      if(!res.writableEnded) res.end();
+      return;
+    }
+    console.error('导购请求失败',err.name,err.message);
+    const msg=err.name==='TimeoutError'?'AI 回复超时，请重试':'AI 服务暂时不可用';
+    send('error',{msg});
+    if(!res.writableEnded) res.end();
+  }finally{
+    --activeChats;
+  }
 }));
 app.use('/api',(req,res,next)=>next(fail(404,'接口不存在')));
 app.use((err,req,res,next)=>{
