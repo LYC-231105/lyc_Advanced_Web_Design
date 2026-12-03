@@ -21,7 +21,7 @@ Promise.all([liangFetchJSON("data/categories.json"), liangFetchJSON("data/produc
         }).join("");
         contentEl.innerHTML = categories.map(function (cat, i) {
             var list = products.filter(function (g) {
-                return g.category === cat.name || (g.tags || []).indexOf(cat.name) !== -1;
+                return g.category === cat.name;
             });
             var used = {};
             var groups = (cat.sections || []).map(function (group) {

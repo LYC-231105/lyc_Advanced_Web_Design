@@ -160,13 +160,17 @@ function liangInitGoods() {
         liangToast("商品数据加载失败");
     });
 
-    function doSearch() {
+    async function doSearch() {
         var kw = inputEl.value.trim().toLowerCase();
         if (!kw) {
             render(allGoods);
             return;
         }
-        render(allGoods.filter(function (g) {
+        if(location.protocol!=='file:'){
+            try {const items=await liangAPI('shop/products?q='+encodeURIComponent(kw));
+                if(inputEl.value.trim().toLowerCase()!==kw)return;render(items);
+            }catch(e){liangToast('搜索失败，请重试');return;}
+        }else render(allGoods.filter(function (g) {
             return [g.name, g.brand, g.category].join(" ").toLowerCase().indexOf(kw) > -1;
         }));
         listEl.closest("section").scrollIntoView({ behavior: "smooth", block: "start" });

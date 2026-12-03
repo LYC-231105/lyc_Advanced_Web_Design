@@ -164,7 +164,7 @@ async function liangInit(){
  if(location.protocol==='file:'){liangEl('Local').hidden=false;liangEl('Send').disabled=true;liangStatus('请通过本机实验服务运行 AI 分析。');if(typeof window.liangChatLoad==='function')window.liangChatLoad();return;}
  /* lyc_0817 · 2026-11-30 18:33:41 · gpt-6.2-sol · 商品数据 —— 记录评价分析页使用的本地数据请求。 */
  const [products,comments]=await Promise.all(['products','comments'].map(async name=>{
-   const url='../data/'+name+'.json';
+   const url='/api/shop/'+name;
    console.log('商城数据请求','GET',url);
    const res=await fetch(url);
    const data=await res.json();

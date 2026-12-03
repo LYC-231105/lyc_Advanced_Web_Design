@@ -1,13 +1,4 @@
-/* ============================================================
-   唯品会特卖商城 - 后台管理脚本
-   24001010817 梁钰承
-   JS效果：fetch渲染列表、实体切换、关键词搜索、分页、
-          新增/编辑/删除（localStorage 本地持久化）、
-          canvas 仪表盘图表（柱状图 + 环形图，数据由接口实时计算）
-   数据接口：data/products.json、data/categories.json、data/comments.json
-   ============================================================ */
-
-/* lyc_0817 · 2026-12-01 16:40:00 · DeepSeek-V4.1-Flash · 后台仪表盘与三实体管理 —— 按实体切换数据源，分页与增删改统一走 localStorage，图表由商品接口实时汇总绘制。 */
+/* lyc_0817 · 2026-12-03 16:00:00 · GPT-5 Codex · 商城管理：真实接口分页、增删改及 Canvas 仪表盘。 */
 
 var LiangAdmin = {
     ent: "goods",      /* 当前实体：goods / category / comment */
@@ -17,96 +8,11 @@ var LiangAdmin = {
     editing: null      /* 正在编辑的记录，null 表示新增 */
 };
 
-/* localStorage 键名：每类实体分别保存新增、删除、编辑三份变更 */
-var ADMIN_KEYS = {
-    goodsAdd: "liang_admin_extra",
-    goodsDel: "liang_admin_deleted",
-    goodsEdit: "liang_admin_goods_edit",
-    catAdd: "liang_admin_cat_add",
-    catDel: "liang_admin_cat_del",
-    catEdit: "liang_admin_cat_edit",
-    cmtAdd: "liang_admin_cmt_add",
-    cmtDel: "liang_admin_cmt_del",
-    cmtEdit: "liang_admin_cmt_edit"
-};
-
-/* 接口原始数据 */
-var adminBase = { goods: [], categories: [], comments: [] };
-
-/* ---------- localStorage 读写 ---------- */
-function adminReadList(key) { return liangReadList(key); }
-function adminWriteList(key, arr) { localStorage.setItem(key, JSON.stringify(arr)); }
-function adminReadMap(key) {
-    try { return JSON.parse(localStorage.getItem(key)) || {}; } catch (e) { return {}; }
-}
-function adminWriteMap(key, map) { localStorage.setItem(key, JSON.stringify(map)); }
-
-/* ---------- 商品数据：接口数据 + 本地新增 - 本地删除 + 本地编辑 ---------- */
-function adminGoods() {
-    var edits = adminReadMap(ADMIN_KEYS.goodsEdit);
-    return LiangCatalog.merge(adminBase.goods).map(function (g) {
-        var patch = edits[g.id];
-        if (!patch) return g;
-        return Object.assign({}, g, patch);
-    });
-}
-
-/* ---------- 分类数据：接口数据 + 本地变更，并统计该分类下的商品数与销量 ---------- */
-function adminCategories() {
-    var del = adminReadList(ADMIN_KEYS.catDel);
-    var edits = adminReadMap(ADMIN_KEYS.catEdit);
-    var goods = adminGoods();
-    var list = adminBase.categories.concat(adminReadList(ADMIN_KEYS.catAdd))
-        .filter(function (c) { return c && typeof c.name === "string" && del.indexOf(c.name) === -1; })
-        .map(function (c) {
-            return edits[c.name] ? Object.assign({}, c, { name: edits[c.name] }) : c;
-        });
-    return list.map(function (c) {
-        var own = goods.filter(function (g) { return g.category === c.name; });
-        return {
-            name: c.name,
-            count: own.length,
-            sales: own.reduce(function (s, g) { return s + (g.sales || 0); }, 0),
-            sort: c.sections ? c.sections.length : 0
-        };
-    });
-}
-
-/* ---------- 评价数据：接口数据 + 本地变更 ---------- */
-function adminComments() {
-    var del = adminReadList(ADMIN_KEYS.cmtDel);
-    var edits = adminReadMap(ADMIN_KEYS.cmtEdit);
-    var list = adminBase.comments.map(function (c, i) {
-        return Object.assign({ id: "c" + i }, c);
-    }).concat(adminReadList(ADMIN_KEYS.cmtAdd));
-    return list.filter(function (c) { return del.indexOf(c.id) === -1; }).map(function (c) {
-        return edits[c.id] ? Object.assign({}, c, edits[c.id]) : c;
-    });
-}
-
-/* ---------- 按实体取当前数据 ---------- */
-function adminRows() {
-    if (LiangAdmin.ent === "goods") return adminGoods();
-    if (LiangAdmin.ent === "category") return adminCategories();
-    return adminComments();
-}
-
-/* ---------- 关键词过滤（三个实体各按自己的字段搜索） ---------- */
-function adminFilter(rows) {
-    var kw = LiangAdmin.kw;
-    if (!kw) return rows;
-    if (LiangAdmin.ent === "goods") {
-        return rows.filter(function (g) {
-            return g.name.indexOf(kw) > -1 || g.brand.indexOf(kw) > -1 || (g.category || "").indexOf(kw) > -1;
-        });
-    }
-    if (LiangAdmin.ent === "category") {
-        return rows.filter(function (c) { return c.name.indexOf(kw) > -1; });
-    }
-    return rows.filter(function (c) {
-        return c.content.indexOf(kw) > -1 || (c.user || "").indexOf(kw) > -1;
-    });
-}
+/* lyc_0817 · 2026-12-03 16:00:00 · GPT-5 Codex · 后台列表与图表分别读取分页和聚合接口。 */
+var adminBase={goods:[],categories:[],pageRows:[]}, liangRequest=0;
+function adminCategories(){return adminBase.categories;}
+function adminRows(){return adminBase.pageRows;}
+function adminEntity(){return {goods:'products',category:'categories',comment:'comments'}[LiangAdmin.ent];}
 
 /* ---------- 表格渲染 ---------- */
 var adminListEl = document.getElementById("liangAdminList");
@@ -164,21 +70,19 @@ function adminRowHTML(row) {
         + act + "</div>";
 }
 
-function adminRender() {
-    /* 统计卡与仪表盘始终按全部商品计算，不受搜索影响 */
-    var all = adminGoods();
-    document.getElementById("liangStatCount").textContent = all.length;
-    document.getElementById("liangStatStock").textContent = all.reduce(function (s, g) { return s + (g.stock || 0); }, 0);
-    document.getElementById("liangStatSales").textContent = all.reduce(function (s, g) { return s + (g.sales || 0); }, 0);
-
-    adminHeadEl.innerHTML = ADMIN_HEAD[LiangAdmin.ent];
-    adminSearchEl.placeholder = ADMIN_PLACEHOLDER[LiangAdmin.ent];
-
-    var rows = adminFilter(adminRows());
-    var totalPage = Math.max(1, Math.ceil(rows.length / LiangAdmin.size));
-    if (LiangAdmin.page > totalPage) LiangAdmin.page = totalPage;
-    var start = (LiangAdmin.page - 1) * LiangAdmin.size;
-    var pageRows = rows.slice(start, start + LiangAdmin.size);
+async function adminRender() {
+    var generation=++liangRequest;
+    try {
+        const [data,stats,goods]=await Promise.all([liangAPI('admin/'+adminEntity()+'?'+new URLSearchParams({page:LiangAdmin.page,size:LiangAdmin.size,q:LiangAdmin.kw})),liangAPI('admin/stats'),liangAPI('shop/products')]);
+        if(generation!==liangRequest)return;
+        adminBase.categories=stats.categories;adminBase.goods=goods;
+        var pageRows=data.list.map(r=>LiangAdmin.ent==='category'?Object.assign({},r,stats.categories.find(c=>c.id===r.id)):r);
+        adminBase.pageRows=pageRows;LiangAdmin.page=data.page;
+        var totalPage=Math.max(1,Math.ceil(data.total/data.size));
+        document.getElementById('liangStatCount').textContent=stats.count;
+        document.getElementById('liangStatStock').textContent=stats.stock;
+        document.getElementById('liangStatSales').textContent=stats.sales;
+        adminHeadEl.innerHTML=ADMIN_HEAD[LiangAdmin.ent];adminSearchEl.placeholder=ADMIN_PLACEHOLDER[LiangAdmin.ent];
 
     if (!pageRows.length) {
         adminListEl.innerHTML = '<p class="liang-admin-empty">没有匹配的记录</p>';
@@ -187,11 +91,12 @@ function adminRender() {
     }
 
     document.getElementById("liangPageInfo").textContent = LiangAdmin.page + " / " + totalPage;
-    document.getElementById("liangAdminTip").textContent = "共 " + rows.length + " 条记录，每页 " + LiangAdmin.size + " 条";
+    document.getElementById("liangAdminTip").textContent = "共 " + data.total + " 条记录，每页 " + LiangAdmin.size + " 条";
     document.getElementById("liangPagePrev").disabled = LiangAdmin.page <= 1;
     document.getElementById("liangPageNext").disabled = LiangAdmin.page >= totalPage;
 
     drawCharts();
+    }catch(e){if(generation===liangRequest){adminListEl.textContent='加载失败：'+e.message;adminBase.pageRows=[];}}
 }
 
 /* ---------- 仪表盘图表：canvas 手绘，数据来自商品接口 ---------- */
@@ -331,12 +236,12 @@ function adminFormFields() {
             { key: "price", label: "售价(¥)", type: "number", placeholder: "如：199" },
             { key: "stock", label: "库存(件)", type: "number", placeholder: "如：100" },
             { key: "category", label: "分类", type: "select", options: catNames },
-            {
-                key: "img", label: "商品图", type: "select",
-                options: adminBase.goods.map(function (g) { return g.img; }),
-                labels: adminBase.goods.map(function (g) { return g.brand + " " + g.name; }),
-                skipOnEdit: true
-            }
+            { key: "marketPrice", label: "市场价(¥)", type: "number", placeholder: "留空使用售价" },
+            { key: "img", label: "商品主图", type: "text", placeholder: "img/products/product-1-1.webp" },
+            { key: "gallery", label: "详情图集", type: "textarea", list: true, placeholder: "每行一条本地图片路径" },
+            { key: "desc", label: "详情描述", type: "textarea", placeholder: "填写商品材质、款式等信息" },
+            { key: "specLabel", label: "规格名称", type: "text", placeholder: "如：尺码" },
+            { key: "specs", label: "规格选项", type: "textarea", list: true, placeholder: "每行一个规格，如 37、38" }
         ];
     }
     if (LiangAdmin.ent === "category") {
@@ -361,9 +266,10 @@ function adminOpenSheet(row) {
     var nameMap = { goods: "商品", category: "分类", comment: "评价" };
     document.getElementById("liangSheetTitle").textContent = (isEdit ? "编辑" : "新增") + nameMap[LiangAdmin.ent];
 
-    var fields = adminFormFields().filter(function (f) { return !(isEdit && f.skipOnEdit); });
+    var fields = adminFormFields();
     sheetForm.innerHTML = fields.map(function (f) {
-        var val = isEdit && row[f.key] != null ? row[f.key] : (f.options ? f.options[0] : "");
+        var val = isEdit && row[f.key] != null ? row[f.key] : (f.options ? f.options[0] : f.key === "img" ? (adminBase.goods[0]?.img || "") : "");
+        if(f.list && Array.isArray(val)) val=val.join("\n");
         var input;
         if (f.type === "select") {
             input = '<select id="liangF_' + f.key + '">' + f.options.map(function (o, i) {
@@ -395,111 +301,22 @@ function adminFieldValue(key) {
     return el ? el.value.trim() : "";
 }
 
-/* ---------- 保存：按实体分别校验并写入 localStorage ---------- */
-function adminSave() {
-    var ent = LiangAdmin.ent;
-    var row = LiangAdmin.editing;
-
-    if (ent === "goods") {
-        var brand = adminFieldValue("brand");
-        var name = adminFieldValue("name");
-        var price = Number(adminFieldValue("price"));
-        var stock = Number(adminFieldValue("stock"));
-        if (brand.length < 2) { liangToast("请输入品牌名称"); return; }
-        if (name.length < 2) { liangToast("请输入商品名称"); return; }
-        if (!Number.isFinite(price) || price <= 0 || price > 999999) { liangToast("售价应大于 0 且不超过 999999"); return; }
-        if (!Number.isInteger(stock) || stock < 0 || stock > 999999) { liangToast("库存须为 0 到 999999 的整数"); return; }
-
-        var patch = { brand: brand, name: name, price: price, stock: stock, category: adminFieldValue("category") };
-        if (row) {
-            var edits = adminReadMap(ADMIN_KEYS.goodsEdit);
-            edits[row.id] = patch;
-            adminWriteMap(ADMIN_KEYS.goodsEdit, edits);
-            liangToast("商品已更新");
-        } else {
-            var img = adminFieldValue("img");
-            var source = adminBase.goods.find(function (g) { return g.img === img; });
-            if (!source) { liangToast("请选择有效的本地商品图"); return; }
-            var extra = adminReadList(ADMIN_KEYS.goodsAdd);
-            extra.push(Object.assign({
-                id: Math.max(Date.now(), 1001), marketPrice: Math.round(price * 2.5), img: img, sales: 0,
-                gallery: source.gallery.slice(), specs: source.specs.slice(),
-                specLabel: source.specLabel || "规格", desc: name
-            }, patch));
-            adminWriteList(ADMIN_KEYS.goodsAdd, extra);
-            liangToast("新增成功！");
-        }
-    } else if (ent === "category") {
-        var catName = adminFieldValue("name");
-        if (catName.length < 2) { liangToast("请输入分类名称"); return; }
-        if (row) {
-            if (catName !== row.name) {
-                var catEdits = adminReadMap(ADMIN_KEYS.catEdit);
-                catEdits[row.name] = catName;
-                adminWriteMap(ADMIN_KEYS.catEdit, catEdits);
-            }
-            liangToast("分类已更新");
-        } else {
-            var catAdd = adminReadList(ADMIN_KEYS.catAdd);
-            catAdd.push({ name: catName, sections: [] });
-            adminWriteList(ADMIN_KEYS.catAdd, catAdd);
-            liangToast("分类已新增");
-        }
-    } else {
-        var content = adminFieldValue("content");
-        if (content.length < 4) { liangToast("评价内容至少 4 个字"); return; }
-        var cmt = {
-            productId: Number(adminFieldValue("productId")),
-            user: adminFieldValue("user") || "匿名",
-            stars: Number(adminFieldValue("stars")),
-            content: content,
-            time: adminFieldValue("time") || new Date().toISOString().slice(0, 10)
-        };
-        if (row) {
-            var cmtEdits = adminReadMap(ADMIN_KEYS.cmtEdit);
-            cmtEdits[row.id] = cmt;
-            adminWriteMap(ADMIN_KEYS.cmtEdit, cmtEdits);
-            liangToast("评价已更新");
-        } else {
-            cmt.id = "n" + Date.now();
-            var cmtAdd = adminReadList(ADMIN_KEYS.cmtAdd);
-            cmtAdd.push(cmt);
-            adminWriteList(ADMIN_KEYS.cmtAdd, cmtAdd);
-            liangToast("评价已新增");
-        }
+/* lyc_0817 · 2026-12-03 16:00:00 · GPT-5 Codex · 表单提交成功后重新获取列表和统计。 */
+async function adminSave(){
+    const row=LiangAdmin.editing,btn=document.getElementById('liangSheetSave'),payload={};
+    for(const f of adminFormFields()){
+        const value=adminFieldValue(f.key);
+        payload[f.key]=f.list?(value?value.split(/\r?\n/).map(s=>s.trim()).filter(Boolean):[]):value;
     }
-    adminCloseSheet();
-    adminSearchEl.value = "";
-    LiangAdmin.kw = "";
-    adminRender();
+    if(LiangAdmin.ent==='goods'){payload.marketPrice=payload.marketPrice||payload.price;payload.specLabel=payload.specLabel||'规格';}
+    if(LiangAdmin.ent==='comment'){payload.user=payload.user||'匿名';payload.time=payload.time||new Date().toISOString().slice(0,10);}
+    btn.disabled=true;
+    try{await liangAPI('admin/'+adminEntity()+(row?'/'+row.id:''),row?'PUT':'POST',payload);adminCloseSheet();await adminRender();liangToast('已保存');}
+    catch(e){liangToast(e.message);}finally{btn.disabled=false;}
 }
-
-/* ---------- 删除 ---------- */
-function adminDelete(id) {
-    var ent = LiangAdmin.ent;
-    if (ent === "goods") {
-        var numId = parseInt(id, 10);
-        var extra = adminReadList(ADMIN_KEYS.goodsAdd);
-        if (extra.some(function (g) { return g.id === numId; })) {
-            adminWriteList(ADMIN_KEYS.goodsAdd, extra.filter(function (g) { return g.id !== numId; }));
-        } else {
-            var deleted = adminReadList(ADMIN_KEYS.goodsDel);
-            if (deleted.indexOf(numId) === -1) deleted.push(numId);
-            adminWriteList(ADMIN_KEYS.goodsDel, deleted);
-        }
-        liangToast("商品已删除");
-    } else if (ent === "category") {
-        var catDel = adminReadList(ADMIN_KEYS.catDel);
-        catDel.push(id);
-        adminWriteList(ADMIN_KEYS.catDel, catDel);
-        liangToast("分类已删除");
-    } else {
-        var cmtDel = adminReadList(ADMIN_KEYS.cmtDel);
-        cmtDel.push(id);
-        adminWriteList(ADMIN_KEYS.cmtDel, cmtDel);
-        liangToast("评价已删除");
-    }
-    adminRender();
+async function adminDelete(id){
+    if(!confirm('确认删除这条记录？删除商品也会删除它的评价。'))return;
+    try{await liangAPI('admin/'+adminEntity()+'/'+encodeURIComponent(id),'DELETE');await adminRender();liangToast('已删除');}catch(e){liangToast(e.message);}
 }
 
 function adminFindRow(id) {
@@ -554,17 +371,4 @@ document.getElementById("liangPageNext").addEventListener("click", function () {
 
 window.addEventListener("resize", redrawCharts);
 
-/* ---------- 初始化：依次加载三个接口 ---------- */
-Promise.all([
-    liangLoadJSON("data/products.json"),
-    liangLoadJSON("data/categories.json"),
-    liangLoadJSON("data/comments.json")
-]).then(function (res) {
-    adminBase.goods = res[0].data;
-    adminBase.categories = res[1].data;
-    adminBase.comments = res[2].data;
-    adminRender();
-}).catch(function (err) {
-    console.error(err);
-    liangToast("后台数据加载失败");
-});
+adminRender();

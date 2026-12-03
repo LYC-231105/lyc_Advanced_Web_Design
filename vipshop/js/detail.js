@@ -34,8 +34,8 @@ document.querySelector('.liang-detail-nav').addEventListener('click', function (
     });
     section.scrollIntoView();
 });
-liangFetchJSON("data/products.json").then(function (res) {
-    goods = res.data.find(function (g) { return g.id === goodsId; });
+(location.protocol==='file:' ? liangFetchJSON('data/products.json').then(res=>res.data.find(g=>g.id===goodsId)) : liangAPI('shop/products/'+goodsId)).then(function (product) {
+    goods = product;
     if (!goods) {
         liangToast("商品不存在，已为你返回首页");
         setTimeout(function () { location.href = "index.html"; }, 1500);
@@ -44,7 +44,7 @@ liangFetchJSON("data/products.json").then(function (res) {
     document.title = goods.brand + " " + goods.name + "-唯品会-24001010817梁钰承";
 
     /* 图集 */
-    var gallery = goods.gallery && goods.gallery.length ? goods.gallery : [goods.img];
+    var gallery = Array.from(new Set([goods.img].concat(goods.gallery || [])));
     var mainImg = document.getElementById("liangMainImg");
     var thumbsEl = document.getElementById("liangThumbs");
     var indexEl = document.getElementById("liangGalleryIndex");
@@ -98,16 +98,15 @@ liangFetchJSON("data/products.json").then(function (res) {
     });
 
     /* 评价列表 */
-    return liangFetchJSON("data/comments.json").then(function (cres) {
-        var list = cres.data.filter(function (c) { return c.productId === goods.id; });
+    return (location.protocol==='file:' ? liangFetchJSON('data/comments.json').then(r=>r.data.filter(c=>c.productId===goodsId)) : liangAPI('shop/comments?productId='+goodsId)).then(function (list) {
         document.getElementById("liangReviewCount").textContent = list.length;
         var html = "";
         list.forEach(function (c) {
             html += "<li><div class='liang-review-user'>"
-                + "<span class='liang-review-avatar'>" + c.user.charAt(0) + "</span>"
-                + "<b>" + c.user + "</b><time>" + c.time + "</time></div>"
+                + "<span class='liang-review-avatar'>" + liangEscape(c.user.charAt(0)) + "</span>"
+                + "<b>" + liangEscape(c.user) + "</b><time>" + liangEscape(c.time) + "</time></div>"
                 + "<p class='liang-review-stars'>" + "★".repeat(c.stars) + "☆".repeat(5 - c.stars) + "</p>"
-                + "<p class='liang-review-text'>" + c.content + "</p></li>";
+                + "<p class='liang-review-text'>" + liangEscape(c.content) + "</p></li>";
         });
         document.getElementById("liangReviews").innerHTML = html || "<li style='color:#999;font-size:13px'>暂无评价</li>";
     });

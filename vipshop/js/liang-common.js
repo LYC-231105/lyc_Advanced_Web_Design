@@ -11,6 +11,8 @@
  * 自动回退到内嵌的 LiangMockData，保证离线也能完整浏览。
  * ---------------------------------------------------------- */
 function liangLoadJSON(url) {
+    var table = /^data\/(products|categories|comments)\.json$/.exec(url);
+    if(table && location.protocol !== 'file:') return liangAPI('shop/'+table[1]).then(data=>({data:data}));
     if (location.protocol === "file:" && window.LiangMockData && LiangMockData[url]) {
         return Promise.resolve(JSON.parse(JSON.stringify(LiangMockData[url])));
     }
@@ -37,6 +39,7 @@ function liangReadList(key) {
 
 var LiangCatalog = {
     merge: function (base) {
+        if(location.protocol !== 'file:') return base;
         var deleted = liangReadList("liang_admin_deleted");
         return base.concat(liangReadList("liang_admin_extra")).filter(function (g) {
             return g && Number.isFinite(g.id) && typeof g.name === "string" &&
@@ -186,7 +189,7 @@ function liangInitQuickNavigation() {
     var ai = !!document.querySelector('.liang-review');
     var host = document.querySelector('.liang-home-brand-top, .liang-header-top, .liang-login-topbar, .liang-profile-head, .liang-review header');
     if (!host) return;
-    var entries = [['首页','index.html'],['分类','category.html'],['秒杀','seckill.html'],['商品详情','detail.html?id=1'],['消息','messages.html'],['购物车','cart.html'],['个人中心','profile.html'],['登录','login.html'],['设置','settings.html'],['商品管理','admin.html'],['评价分析与 AI 导购','frontend/index.html']];
+    var entries = [['首页','index.html'],['分类','category.html'],['秒杀','seckill.html'],['商品详情','detail.html?id=1'],['消息','messages.html'],['购物车','cart.html'],['个人中心','profile.html'],['登录','login.html'],['注册','register.html'],['设置','settings.html'],['商品管理','admin.html'],['评价分析与 AI 导购','frontend/index.html']];
     var menu = document.createElement('details'); menu.className = 'liang-quick-nav';
     var trigger = document.createElement('summary'); trigger.textContent = '•••'; trigger.setAttribute('aria-label','更多页面'); trigger.title = '更多页面'; menu.appendChild(trigger);
     var nav = document.createElement('nav'); nav.setAttribute('aria-label','更多页面');
@@ -224,6 +227,28 @@ var LiangUser = {
         if (user.phone) localStorage.setItem("liang_profile_" + user.phone, JSON.stringify(user));
     }
 };
+
+/* lyc_0817 · 2026-12-03 16:00:00 · GPT-5 Codex · JSON 请求与鉴权：仅向本站接口发送会话，匿名浏览不强制登录。 */
+async function liangAPI(path, method, body) {
+    const token=sessionStorage.getItem('liang_token'),headers={'Content-Type':'application/json'};
+    if(token) headers.Authorization='Bearer '+token;
+    const res=await fetch('/api/'+path,{method:method||'GET',headers,body:body && JSON.stringify(body),cache:'no-store'});
+    const packet=await res.json();
+    if(!res.ok){
+        if(res.status===401 && (path==='auth/me'||path.startsWith('admin/'))){
+            sessionStorage.removeItem('liang_token');localStorage.removeItem(LiangUser.KEY);
+            if(path.startsWith('admin/'))location.replace('/login.html?next=admin');
+        }
+        throw Object.assign(Error(packet.message||packet.msg),{status:res.status});
+    }
+    return packet.data;
+}
+async function liangCurrentUser(){
+    try {const account=await liangAPI('auth/me');let profile={};
+        try {profile=JSON.parse(localStorage.getItem('liang_profile_'+account.phone))||{};}catch(e){}
+        const user=Object.assign({nickname:'用户'+account.phone.slice(-4)},profile,account);LiangUser.write(user);return user;
+    } catch(e){if(e.status!==401)liangToast('无法读取登录状态');return null;}
+}
 
 /* ---------- 页面加载完成后的公共初始化 ---------- */
 document.addEventListener("DOMContentLoaded", function () {

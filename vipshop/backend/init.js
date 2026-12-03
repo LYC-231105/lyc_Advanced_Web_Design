@@ -8,6 +8,22 @@ async function init() {
     await conn.query('CREATE DATABASE IF NOT EXISTS `' + database + '` CHARACTER SET utf8mb4');
     await conn.changeUser({...config, database});
     await conn.query(fs.readFileSync(path.join(__dirname,'schema.sql'),'utf8'));
+    await conn.query(fs.readFileSync(path.join(__dirname,'shop.sql'),'utf8'));
+    // lyc_0817 · 2026-12-03 16:00:00 · GPT-5 Codex · 种子版本与数据在同一事务提交，重复启动不会复活已删除商品。
+    await conn.beginTransaction();
+    const [seed]=await conn.query('INSERT IGNORE INTO shop_seed(version) VALUES (1)');
+    if(seed.affectedRows){
+      const cats=new Map();
+      for(const c of require('../data/categories.json').data){
+        const [r]=await conn.execute('INSERT INTO shop_category(name,sections) VALUES (?,?)',[c.name,JSON.stringify(c.sections)]);
+        cats.set(c.name,r.insertId);
+      }
+      for(const {id,name,brand,price,stock,sales,category,...detail} of require('../data/products.json').data)
+        await conn.execute('INSERT INTO shop_product(id,name,brand,price,stock,sales,category_id,detail) VALUES (?,?,?,?,?,?,?,?)',[id,name,brand,price,stock,sales,cats.get(category),JSON.stringify(detail)]);
+      for(const {productId,user,stars,content,time} of require('../data/comments.json').data)
+        await conn.execute('INSERT INTO shop_comment(productId,user,stars,content,time) VALUES (?,?,?,?,?)',[productId,user,stars,content,time]);
+    }
+    await conn.commit();
     const [rows] = await conn.query('SELECT COUNT(*) AS total FROM lyc_sample');
     console.log('实验库已就绪', database, '样例数', rows[0].total);
   } finally { await conn.end(); }

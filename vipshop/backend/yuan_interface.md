@@ -60,3 +60,25 @@ data: {"msg":"错误提示"}
 参数校验失败返回 HTTP 400 JSON；与评价分析共用每日额度（`AI_DAILY_LIMIT`），导购并发上限为 3，超限返回 HTTP 429 JSON。
 
 导购模型流式请求的上游超时为 90 秒，浏览器整次等待上限为 120 秒。收到模型流结束标记后，服务端事务保存本轮问答并发送 done 事件。流提前结束时提示重试。浏览器控制台记录发出的提问、接收的回复及结束状态，并记录历史查询与清空的 JSON 响应。服务端终端记录传给模型的请求体及回答。日志字段不含密钥和鉴权头。
+
+## 商城接口（同源 /api）
+
+JSON 响应统一含 `code`、`message`、`data`，`msg` 为兼容别名。以下写法省略 `/api`。分页从 1 起；`size` 为 1 至 100。
+
+| 方法与路径 | 参数 | 成功时的 data 示例或结构 |
+|---|---|---|
+| GET shop/products | 可选 q、page、size | 不分页为商品数组；分页为 `{list,total,page,size}` |
+| GET shop/products/1 | 路径中的 id | `{id:1,name:"黑色露趾高跟凉鞋",price:199,...}` |
+| GET shop/search | q、page、size | `{list:[...],total:1,page:1,size:10}` |
+| GET shop/categories | 无 | `[{id:1,name:"女装",sections:[...]}]` |
+| GET shop/comments | 可选 productId | `[{id,productId,user,stars,content,time}]` |
+| POST auth/register、auth/login | `{phone,password}` | `{token,user:{id,phone,role}}` |
+| GET auth/me、POST auth/logout | Bearer 令牌或本站会话 Cookie | 用户对象、null |
+| GET admin/stats | 管理员令牌 | `{count,stock,sales,categories:[{id,name,count,stock,sales,sort}]}` |
+| GET admin/:entity | q、page、size | `{list,total,page,size}` |
+| POST admin/:entity、PUT admin/:entity/:id | 见下方实体字段 | `{id:52}` |
+| DELETE admin/:entity/:id | 记录 id | `null` |
+
+entity 可为 products、categories、comments。商品写入 name、brand、price、stock、category，新增还需本地 img；新建和编辑都接受市场价 marketPrice、描述 desc、规格名称 specLabel、规格数组 specs、图集数组 gallery，图片必须是已存在的商城资源。例如 `{"name":"露趾凉鞋","brand":"示例品牌","price":199,"marketPrice":399,"stock":8,"category":"鞋包","img":"img/products/product-1-1.webp","gallery":["img/products/product-1-2.webp"],"desc":"黑色细跟凉鞋","specLabel":"尺码","specs":["37","38"]}`。编辑时省略某个详情字段则保留原值。
+
+分类用 name；评价用 productId、user、stars、content、time。未登录返回 401，非管理员 403，记录不存在 404，重复账号或删除非空分类 409。页面请求后台与 API 均由服务器校验身份。

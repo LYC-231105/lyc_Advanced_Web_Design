@@ -1,0 +1,78 @@
+<!DOCTYPE html>
+<!--
+  唯品会特卖商城 - 登录/注册页（移动端 m.vip.com 1:1 布局还原）
+  高级网页设计I · 课程实践（选题：唯品会）
+  个人信息：lyc-24001010817（梁钰承）
+  lyc_0817 · 2026-12-03 15:12:00 · Gemini 4 Carbon · 登录页重构 —— 居中唯品红品牌标志、圆角浅灰输入框、+86 区号与渐变登录胶囊。
+-->
+<!-- lyc_0817 · 2026-12-03 16:00:00 · GPT-5 Codex · 独立注册入口，共用商城身份表单。 -->
+<html lang="zh-CN">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0, viewport-fit=cover">
+    <title>唯品会特卖商城-注册-24001010817梁钰承</title>
+    <link rel="stylesheet" href="css/liang.css">
+    <link rel="icon" href="img/vip-favicon.ico">
+<link rel="stylesheet" href="css/liang-navigation.css"></head>
+<body>
+    <div class="liang-app liang-login">
+
+        <div class="liang-login-topbar">
+            <a href="index.html" aria-label="返回商城首页">
+                <svg class="liang-svg-icon" aria-hidden="true"><use href="#liang-icon-close"></use></svg>
+            </a>
+            <a href="index.html">先逛逛 ›</a>
+        </div>
+
+        <header class="liang-login-brand">
+            <div class="liang-login-logo-row">
+                <img src="img/vip-favicon.ico" alt="唯品会">
+                <h1>唯品会</h1>
+            </div>
+            <p>全球精选 · 品牌特卖 · 100%正品</p>
+        </header>
+
+        <div class="liang-login-panel" role="main">
+            <!-- 登录/注册切换 -->
+            <div class="liang-login-tabs">
+                <button data-tab="login" type="button">登录</button>
+                <button class="liang-active" data-tab="register" type="button">注册</button>
+            </div>
+
+            <form id="liangLoginForm" novalidate>
+                <!-- 手机号 -->
+                <div class="liang-login-field">
+                    <svg class="liang-svg-icon" aria-hidden="true"><use href="#liang-icon-phone"></use></svg>
+                    <span class="liang-login-prefix">+86</span>
+                    <input type="tel" id="liangPhone" placeholder="请输入手机号" maxlength="11">
+                </div>
+
+                <!-- 密码 / 验证码 -->
+                <div class="liang-login-field" id="liangPwdField">
+                    <svg class="liang-svg-icon" aria-hidden="true"><use href="#liang-icon-lock"></use></svg>
+                    <input type="password" id="liangPwd" placeholder="请输入密码（8-64位）" maxlength="64" autocomplete="new-password">
+                </div>
+
+                <!-- 错误提示 -->
+                <p class="liang-login-err" id="liangErr"></p>
+
+                <button class="liang-login-submit" id="liangSubmitBtn" type="submit">注 册</button>
+
+                <footer class="liang-login-links">
+                    <a href="index.html">游客先逛逛 ›</a>
+                </footer>
+
+                <label class="liang-login-agree">
+                    <input type="checkbox" id="liangAgree" checked>
+                    <span>已阅读并同意《唯品会服务条款》与《隐私政策》（lyc-24001010817）</span>
+                </label>
+            </form>
+        </div>
+    </div>
+
+    <script src="js/liang-icons.js"></script>
+    <script src="js/liang-mock.js"></script>
+    <script src="js/liang-common.js"></script>
+    <script src="js/login.js"></script>
+</body>
+</html>

@@ -1,5 +1,13 @@
 # 唯品会特卖商城（vipshop）
 
+## 当前验收入口：路径 A
+
+完整课程源码见 [Advanced Web Design](https://github.com/LYC-231105/lyc_Advanced_Web_Design)。商城 SQL 样例导出位于 `backend/24001010817-liangyucheng.sql`，在新建空库中导入。该文件不含本机账号、会话或模型数据。维护者可运行 `node export-demo.js` 从独立样例库重新生成并校验恢复。
+
+双击 `start.bat`，打开 `http://127.0.0.1:8817/`。不要用 Live Server 验收登录或后台。当前共有 12 页，含独立注册页和受保护的管理页。商品、分类、评价、账号与登录会话由 MySQL 持久化；购物车和头像等个性化资料保留在本机。下面历史章节中的模拟账号、验证码和本地后台不再适用于此版本。
+
+后台开通：先在 `register.html` 注册自己的账号，再在本机 `backend` 目录运行 `node grant-admin.js 你的注册手机号`，刷新后打开 `admin.html`。无默认管理员。普通账号仍可在个人中心使用原有功能。
+
 > 高级网页设计 I 期末试题 —— 手机 APP 模仿与设计（选题：唯品会）
 > 作者：梁钰承　学号：24001010817　院校：大连东软信息学院
 

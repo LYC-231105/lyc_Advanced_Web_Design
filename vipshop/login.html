@@ -31,7 +31,7 @@
             <p>全球精选 · 品牌特卖 · 100%正品</p>
         </header>
 
-        <div class="liang-login-panel">
+        <div class="liang-login-panel" role="main">
             <!-- 登录/注册切换 -->
             <div class="liang-login-tabs">
                 <button class="liang-active" data-tab="login" type="button">登录</button>
@@ -49,12 +49,7 @@
                 <!-- 密码 / 验证码 -->
                 <div class="liang-login-field" id="liangPwdField">
                     <svg class="liang-svg-icon" aria-hidden="true"><use href="#liang-icon-lock"></use></svg>
-                    <input type="password" id="liangPwd" placeholder="请输入密码（6-16位）" maxlength="16">
-                </div>
-                <div class="liang-login-field" id="liangCodeField" style="display:none">
-                    <svg class="liang-svg-icon" aria-hidden="true"><use href="#liang-icon-shield"></use></svg>
-                    <input type="text" id="liangCode" placeholder="请输入验证码" maxlength="6">
-                    <button class="liang-login-code-btn" id="liangCodeBtn" type="button">获取验证码</button>
+                    <input type="password" id="liangPwd" placeholder="请输入密码（8-64位）" maxlength="64" autocomplete="current-password">
                 </div>
 
                 <!-- 错误提示 -->
@@ -62,10 +57,9 @@
 
                 <button class="liang-login-submit" id="liangSubmitBtn" type="submit">登 录</button>
 
-                <div class="liang-login-links">
-                    <button type="button" id="liangLoginHelp">演示登录说明</button>
+                <footer class="liang-login-links">
                     <a href="index.html">游客先逛逛 ›</a>
-                </div>
+                </footer>
 
                 <label class="liang-login-agree">
                     <input type="checkbox" id="liangAgree" checked>

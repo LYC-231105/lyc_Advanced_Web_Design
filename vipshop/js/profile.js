@@ -4,7 +4,7 @@
    JS效果：登录态读取与展示（localStorage）、关于弹层
    ============================================================ */
 
-var user = LiangUser.read();
+liangCurrentUser().then(function(user){
 
 if (user) {
     document.getElementById("liangNickname").textContent = user.nickname || "唯品会用户";
@@ -17,7 +17,7 @@ if (user) {
     if (user.avatar) {
         document.getElementById("liangAvatar").src = user.avatar;
     }
-} 
+} });
 
 /* ---------- 关于弹层（JS效果13：自定义弹窗） ---------- */
 document.getElementById("liangAbout").addEventListener("click", function () {
