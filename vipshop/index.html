@@ -1,13 +1,14 @@
 <!DOCTYPE html>
 <!--
-  唯品会特卖商城 - 首页（一级页面）
-  高级网页设计I 期末试题：手机APP模仿与设计（选题：唯品会）
-  24001010817 梁钰承
+  唯品会特卖商城 - 首页（移动端 m.vip.com 1:1 布局还原）
+  高级网页设计I · 课程实践（选题：唯品会）
+  个人信息：lyc-24001010817（梁钰承）
+  lyc_0817 · 2026-12-03 14:56:00 · Gemini 4 Carbon · 首页重构 —— 复刻大促玫红顶区、三栏补贴橱窗、今日特卖四列爆款、三大频道十宫格、品牌专场流与悬浮 AI 消息入口。
 -->
 <html lang="zh-CN">
 <head>
     <meta charset="UTF-8">
-    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0, viewport-fit=cover">
     <title>唯品会特卖商城-首页-24001010817梁钰承</title>
     <link rel="stylesheet" href="css/liang.css">
     <link rel="icon" href="img/vip-favicon.ico">
@@ -15,91 +16,225 @@
 <body>
     <div class="liang-app liang-home">
 
-        <div class="liang-home-brand">
-            <a class="liang-home-wordmark" href="index.html">唯品会 <span>VIP.com</span></a>
-            <h1>品牌特卖 <span>100%正品</span></h1>
-            <p>精选大牌 · 每日上新 · 惊喜好价</p>
-        </div>
-
-        <!-- 顶部：logo + 搜索框（fetch 热搜词） -->
-        <header class="liang-header">
-            <div class="liang-search">
-                <div class="liang-search-box">
-                    <svg viewBox="0 0 24 24" fill="none" stroke="#bbb" stroke-width="2">
-                        <circle cx="11" cy="11" r="7"/><path d="M20 20l-3.5-3.5"/>
-                    </svg>
-                    <input type="search" id="liangSearchInput" placeholder="搜索商品，当前热搜：运动鞋">
+        <!-- 顶部大促品红沉浸区 -->
+            <div class="liang-home-brand">
+                <div class="liang-home-brand-top">
+                    <a class="liang-home-wordmark" href="index.html">唯品会 <span>品牌特卖</span></a>
                 </div>
-                <button class="liang-search-btn" id="liangSearchBtn">搜索</button>
+                <p class="liang-home-slogan">首单38元免邮 · 顺丰配送 · 退换无忧</p>
             </div>
-            <nav class="liang-channel-nav" aria-label="商品频道">
-                <a class="liang-active" aria-current="page" href="index.html">推荐</a>
-                <a href="category.html?cat=女装">女装</a>
-                <a href="category.html?cat=美妆">美妆</a>
-                <a href="category.html?cat=运动">运动</a>
-                <a href="category.html?cat=男装">男装</a>
-                <a href="category.html?cat=鞋包">鞋包</a>
-            </nav>
-        </header>
 
-        <main class="liang-main">
+            <!-- 吸顶搜索栏 + 横向频道导航 -->
+            <header class="liang-header">
+                <div class="liang-search">
+                    <div class="liang-search-box">
+                        <svg class="liang-svg-icon" aria-hidden="true"><use href="#liang-icon-search"></use></svg>
+                        <input type="search" id="liangSearchInput" placeholder="搜索大牌特卖，当前热搜：运动鞋">
+                        <button class="liang-search-btn" id="liangSearchBtn" type="button">搜索</button>
+                    </div>
+                    <a class="liang-allowance-btn" href="seckill.html" aria-label="领取特卖津贴">
+                        <span class="liang-allowance-badge">¥</span>
+                        <span>领津贴</span>
+                    </a>
+                </div>
+                <nav class="liang-channel-nav" aria-label="商品频道">
+                    <a class="liang-active" aria-current="page" href="index.html">推荐</a>
+                    <a href="category.html?cat=女装">女装</a>
+                    <a href="category.html?cat=美妆">美妆</a>
+                    <a href="category.html?cat=运动">运动</a>
+                    <a href="category.html?cat=男装">男装</a>
+                    <a href="category.html?cat=鞋包">鞋包</a>
+                    <a href="category.html">全部分类</a>
+                </nav>
+            </header>
 
-            <!-- 轮播图：JS 效果1 自动轮播+圆点+触摸滑动 -->
+        <div class="liang-home-hero">
+            <!-- 大促轮播横幅 -->
             <div class="liang-banner" id="liangBanner">
                 <ul class="liang-banner-list" id="liangBannerList"></ul>
                 <div class="liang-banner-dots" id="liangBannerDots"></div>
             </div>
 
-            <!-- 金刚区导航 -->
-            <nav class="liang-nav">
-                <a class="liang-nav-item" href="category.html?cat=女装"><img src="img/products/product-3-1.webp" alt="女装"><p>女装</p></a>
-                <a class="liang-nav-item" href="category.html?cat=美妆"><img src="img/products/product-2-1.webp" alt="美妆"><p>美妆</p></a>
-                <a class="liang-nav-item" href="category.html?cat=鞋包"><img src="img/products/product-12-1.webp" alt="鞋包"><p>鞋包</p></a>
-                <a class="liang-nav-item" href="category.html?cat=男装"><img src="img/products/product-7-1.webp" alt="男装"><p>男装</p></a>
-                <a class="liang-nav-item" href="seckill.html"><img src="img/products/product-8-1.webp" alt="秒杀"><p>限时秒杀</p></a>
-            </nav>
-
-            <section class="liang-deal-channels" aria-label="特卖频道">
-                <a href="seckill.html"><h2><span>◷</span>限时狂秒</h2><p>限时好价</p><img src="img/products/product-10-1.webp" alt="essence 黑色睫毛膏"></a>
-                <a href="category.html?cat=女装"><h2><span>♧</span>衣橱特卖</h2><p>换季好搭配</p><img src="img/products/product-9-1.webp" alt="黑白格纹连衣裙"></a>
-                <a href="category.html?cat=男装"><h2><span>ϟ</span>天天低价</h2><p>又好又划算</p><img src="img/products/product-7-1.webp" alt="蓝黑格纹长袖衬衫"></a>
+            <!-- 首屏三栏补贴尖货橱窗（超值尖货 / 限量爆款 / 平台补贴金） -->
+            <section class="liang-subsidy-grid" aria-label="补贴尖货橱窗">
+                <article class="liang-subsidy-card">
+                    <h2 class="liang-subsidy-title">超值尖货</h2>
+                    <a class="liang-subsidy-item" href="detail.html?id=1">
+                        <img src="img/products/product-1-1.webp" alt="Calvin Klein 高跟凉鞋">
+                        <p class="liang-subsidy-sub">Calvin Klein</p>
+                        <div class="liang-price-pill">
+                            <span class="liang-price-pill-tag">⚡限量</span>
+                            <span class="liang-price-pill-val">¥199</span>
+                        </div>
+                    </a>
+                </article>
+                <article class="liang-subsidy-card liang-subsidy-card-hot">
+                    <h2 class="liang-subsidy-title">✦ 限量爆款 ✦</h2>
+                    <div class="liang-subsidy-pair">
+                        <a class="liang-subsidy-item" href="detail.html?id=2">
+                            <img src="img/products/product-2-1.webp" alt="经典红色唇膏">
+                            <p class="liang-subsidy-sub">彩妆精选</p>
+                            <div class="liang-price-pill">
+                                <span class="liang-price-pill-tag">⚡限量</span>
+                                <span class="liang-price-pill-val">¥49</span>
+                            </div>
+                        </a>
+                        <a class="liang-subsidy-item" href="detail.html?id=10">
+                            <img src="img/products/product-10-1.webp" alt="essence 黑色睫毛膏">
+                            <p class="liang-subsidy-sub">essence</p>
+                            <div class="liang-price-pill">
+                                <span class="liang-price-pill-tag">⚡限量</span>
+                                <span class="liang-price-pill-val">¥39</span>
+                            </div>
+                        </a>
+                    </div>
+                </article>
+                <article class="liang-subsidy-card">
+                    <h2 class="liang-subsidy-title">平台补贴金</h2>
+                    <a class="liang-subsidy-item" href="detail.html?id=3">
+                        <img src="img/products/product-3-1.webp" alt="蓝色波点无袖连衣裙">
+                        <p class="liang-subsidy-sub">已补¥40</p>
+                        <div class="liang-price-pill liang-price-pill-solid">
+                            <span class="liang-price-pill-val">¥159</span>
+                        </div>
+                    </a>
+                </article>
             </section>
+        </div>
 
-            <!-- 限时秒杀楼层：JS 效果2 倒计时 -->
+        <main class="liang-main">
+
+            <!-- 今日特卖 · 四列横排爆款卡（与 verify.cjs 严格对齐） -->
             <section class="liang-seckill">
                 <div class="liang-seckill-head">
-                    <h2>限时狂秒</h2>
-                    <div class="liang-seckill-time">
-                        <span id="liangSeckillLabel">20点场</span>
-                        <b id="liangHour">00</b>:<b id="liangMinute">00</b>:<b id="liangSecond">00</b>
-                        <a href="seckill.html">更多 &gt;</a>
+                    <div class="liang-seckill-titlewrap">
+                        <h2>今日特卖</h2>
+                        <svg class="liang-svg-icon liang-seckill-fire" aria-hidden="true"><use href="#liang-icon-fire"></use></svg>
+                        <span class="liang-seckill-sub">爆款直降，天天好货推荐</span>
                     </div>
+                    <a class="liang-seckill-more" href="seckill.html">查看更多 <svg class="liang-svg-icon" aria-hidden="true"><use href="#liang-icon-arrow-right"></use></svg></a>
+                </div>
+                <div class="liang-seckill-timebar">
+                    <div class="liang-seckill-time">
+                        <span id="liangSeckillLabel">20点结束</span>
+                        <b id="liangHour">00</b>:<b id="liangMinute">00</b>:<b id="liangSecond">00</b>
+                    </div>
+                    <span style="font-size:10px;color:var(--liang-pink);font-weight:600">限时官方补贴</span>
                 </div>
                 <ul class="liang-seckill-list" id="liangSeckillList"></ul>
             </section>
 
-            <!-- 品牌特卖楼层 -->
-            <section class="liang-floor">
+            <!-- 联合白卡：三大特卖瓷片 + 十宫格分类导航 -->
+            <div class="liang-combo-card">
+                <section class="liang-deal-channels" aria-label="特卖频道">
+                    <a href="seckill.html">
+                        <div class="liang-deal-copy">
+                            <h2><span>限时</span><br>狂秒</h2>
+                            <p>官方补贴</p>
+                            <em>¥39</em>
+                        </div>
+                        <img src="img/products/product-10-1.webp" alt="essence 黑色睫毛膏">
+                    </a>
+                    <a href="category.html?cat=女装">
+                        <div class="liang-deal-copy">
+                            <h2><span>3折</span><br>疯抢</h2>
+                            <p>3折抢大牌</p>
+                            <em>¥299</em>
+                        </div>
+                        <img src="img/products/product-9-1.webp" alt="黑白格纹连衣裙">
+                    </a>
+                    <a href="category.html?cat=男装">
+                        <div class="liang-deal-copy">
+                            <h2><span>天天</span><br>低价</h2>
+                            <p>又好又划算</p>
+                            <em>¥159</em>
+                        </div>
+                        <img src="img/products/product-7-1.webp" alt="蓝黑格纹长袖衬衫">
+                    </a>
+                </section>
+
+                <!-- 5×2 十宫格金刚区导航 -->
+                <nav class="liang-nav" aria-label="分类金刚区">
+                    <a class="liang-nav-item" href="category.html?cat=女装"><img src="img/products/product-3-1.webp" alt="时尚女装"><p>时尚女装</p></a>
+                    <a class="liang-nav-item" href="category.html?cat=美妆"><img src="img/products/product-2-1.webp" alt="美妆护肤"><p>美妆护肤</p></a>
+                    <a class="liang-nav-item" href="category.html?cat=鞋包"><img src="img/products/product-16-1.webp" alt="潮流鞋包"><p>潮流鞋包</p></a>
+                    <a class="liang-nav-item" href="category.html?cat=男装"><img src="img/products/product-11-1.webp" alt="品质男装"><p>品质男装</p></a>
+                    <a class="liang-nav-item" href="category.html?cat=运动"><img src="img/products/product-8-1.webp" alt="运动户外"><p>运动户外</p></a>
+                    <a class="liang-nav-item" href="seckill.html"><img src="img/products/product-12-1.webp" alt="唯品快抢"><p>唯品快抢</p></a>
+                    <a class="liang-nav-item" href="category.html?cat=美妆"><img src="img/products/product-27-1.webp" alt="人气彩妆"><p>人气彩妆</p></a>
+                    <a class="liang-nav-item" href="category.html?cat=美妆"><img src="img/products/product-31-1.webp" alt="大牌香水"><p>大牌香水</p></a>
+                    <a class="liang-nav-item" href="category.html?cat=运动"><img src="img/products/product-46-1.webp" alt="球类装备"><p>球类装备</p></a>
+                    <a class="liang-nav-item" href="frontend/index.html?tab=chat"><img src="img/products/product-5-1.webp" alt="AI导购"><p>AI导购</p></a>
+                </nav>
+            </div>
+
+            <!-- 品牌特卖专场大图流（唯品会核心心智模块） -->
+            <section class="liang-floor" aria-label="品牌特卖专场">
                 <div class="liang-floor-head">
-                    <h2>今日特卖</h2>
-                    <a href="category.html">全部品牌 &gt;</a>
+                    <h2>品牌特卖专场</h2>
+                    <a href="category.html">全部专场 <svg class="liang-svg-icon" aria-hidden="true"><use href="#liang-icon-arrow-right"></use></svg></a>
                 </div>
-                <p class="liang-floor-subtitle">精选大牌，发现每日好价</p>
-                <div class="liang-brand-floor">
-                    <a href="category.html?q=PUMA"><img src="img/products/product-8-1.webp" alt="PUMA 撞色运动鞋"><b>PUMA 彪马</b><span>活力出街</span></a>
-                    <a href="category.html?q=NIKE"><img src="img/products/product-12-1.webp" alt="NIKE 红黑运动鞋"><b>NIKE 耐克</b><span>经典运动</span></a>
-                    <a href="category.html?q=OLAY"><img src="img/products/product-5-1.webp" alt="OLAY 沐浴露"><b>OLAY 玉兰油</b><span>日常护理</span></a>
+                <div class="liang-brand-streams">
+                    <a class="liang-brand-stream-card" href="category.html?cat=美妆">
+                        <div class="liang-brand-cover">
+                            <img src="img/banner3.jpg" alt="大牌美妆全球精选专场">
+                            <span class="liang-brand-badge">品牌专场 · 正在热卖</span>
+                        </div>
+                        <div class="liang-brand-meta">
+                            <div class="liang-brand-meta-left">
+                                <h3>大牌美妆 · 全球精选护肤专场</h3>
+                                <p>100%正品直采 · 顺丰包邮 · 满减直降</p>
+                            </div>
+                            <div class="liang-brand-meta-right">
+                                <b>2.5折起</b>
+                                <span>剩2天</span>
+                            </div>
+                        </div>
+                    </a>
+                    <a class="liang-brand-stream-card" href="category.html?cat=女装">
+                        <div class="liang-brand-cover">
+                            <img src="img/banner1.jpg" alt="超级大牌日女装特卖专场">
+                            <span class="liang-brand-badge">超级大牌日</span>
+                        </div>
+                        <div class="liang-brand-meta">
+                            <div class="liang-brand-meta-left">
+                                <h3>超级大牌日 · 当季服饰限时特卖</h3>
+                                <p>衣橱焕新好价 · 7天无理由上门退换</p>
+                            </div>
+                            <div class="liang-brand-meta-right">
+                                <b>1.3折起</b>
+                                <span>剩1天</span>
+                            </div>
+                        </div>
+                    </a>
+                    <a class="liang-brand-stream-card" href="category.html?q=PUMA">
+                        <div class="liang-brand-cover">
+                            <img src="img/login-bg.jpg" alt="箱包鞋履奥莱特卖专场">
+                            <span class="liang-brand-badge">奥莱直降</span>
+                        </div>
+                        <div class="liang-brand-meta">
+                            <div class="liang-brand-meta-left">
+                                <h3>大牌鞋包 · 运动休闲专场</h3>
+                                <p>PUMA / NIKE / Calvin Klein 联合放价</p>
+                            </div>
+                            <div class="liang-brand-meta-right">
+                                <b>3.1折起</b>
+                                <span>剩3天</span>
+                            </div>
+                        </div>
+                    </a>
                 </div>
             </section>
 
-            <!-- 服务承诺 -->
-            <div class="liang-service-strip" aria-label="购物服务"><span>✓ 正品保障</span><span>✓ 品牌特卖</span><span>✓ 售后无忧</span></div>
+            <!-- 正品保障条 + 官方保障图标横幅 -->
+            <div class="liang-service-strip" aria-label="购物服务">
+                <span><svg class="liang-svg-icon" aria-hidden="true"><use href="#liang-icon-shield"></use></svg> 100%正品保障</span>
+                <span><svg class="liang-svg-icon" aria-hidden="true"><use href="#liang-icon-flash"></use></svg> 顺丰包邮</span>
+                <span><svg class="liang-svg-icon" aria-hidden="true"><use href="#liang-icon-order-refund"></use></svg> 7天无忧退换</span>
+            </div>
+            <img class="liang-rights-banner" src="img/vip-rights.png" alt="正品货源、全球直采、自营仓储、入仓检验、保险保障、无忧退换、万千信赖">
 
-            <!-- 楼层促销图 -->
-            <a class="liang-promo-strip" href="category.html?cat=女装"><div><h2>衣橱焕新</h2><p>连衣裙精选 · 发现日常好搭配</p></div><span>去看看 ›</span></a>
-            <a class="liang-promo-strip liang-promo-beauty" href="category.html?cat=美妆"><div><h2>美妆好物</h2><p>彩妆与个护 · 精致每一天</p></div><span>立即逛 ›</span></a>
-
-            <!-- 猜你喜欢：fetch 商品接口 + JS 效果3 搜索过滤 -->
+            <!-- 猜你喜欢：双列瀑布流单品卡片 -->
             <section class="liang-floor">
                 <div class="liang-floor-head">
                     <h2>猜你喜欢</h2>
@@ -108,34 +243,54 @@
                 <ul class="liang-goods" id="liangGoodsList"></ul>
             </section>
 
-            <!-- 页脚 -->
+            <!-- 页脚（含课程个人信息与 AI 评价分析入口） -->
             <footer class="liang-footer">
-                <p>唯品会特卖商城 · 24001010817 梁钰承</p>
-                <p><a href="frontend/index.html">商品评价 AI 分析 / AI 导购 ›</a></p>
-                <p>课程设计展示 · 商品与价格为模拟数据</p>
+                <p>唯品会特卖商城 · lyc-24001010817 梁钰承</p>
+                <p><a href="frontend/index.html">商品评价 AI 分析 / AI 智能导购 ›</a></p>
+                <p>高级网页设计I课程实践 · 商品与价格为模拟演示数据</p>
             </footer>
         </main>
 
-        <!-- 底部导航栏 -->
-        <nav class="liang-tabbar">
+        <!-- 固定底部自适应宽度导航栏（iconfont SVG Symbol + 角标 + 红点） -->
+        <nav class="liang-tabbar" aria-label="底部导航">
             <a class="liang-active" href="index.html">
-                <img class="liang-nav-icon" src="img/icons/home.svg" width="22" height="22" alt="" aria-hidden="true">首页
+                <span class="liang-tab-iconwrap">
+                    <svg class="liang-svg-icon liang-tab-svg" aria-hidden="true"><use href="#liang-icon-home"></use></svg>
+                </span>
+                <span>首页</span>
             </a>
             <a href="category.html">
-                <img class="liang-nav-icon" src="img/icons/category.svg" width="22" height="22" alt="" aria-hidden="true">分类
+                <span class="liang-tab-iconwrap">
+                    <svg class="liang-svg-icon liang-tab-svg" aria-hidden="true"><use href="#liang-icon-category"></use></svg>
+                </span>
+                <span>分类</span>
             </a>
+            <a href="messages.html"><span class="liang-tab-iconwrap"><span class="liang-message-icon" aria-hidden="true"></span></span><span>消息</span></a>
             <a href="cart.html">
-                <img class="liang-nav-icon" src="img/icons/cart.svg" width="22" height="22" alt="" aria-hidden="true">购物车<span class="liang-cart-badge" style="display:none"></span>
+                <span class="liang-tab-iconwrap">
+                    <svg class="liang-svg-icon liang-tab-svg" aria-hidden="true"><use href="#liang-icon-cart"></use></svg>
+                    <span class="liang-cart-badge" style="display:none"></span>
+                </span>
+                <span>购物车</span>
             </a>
             <a href="profile.html">
-                <img class="liang-nav-icon" src="img/icons/profile.svg" width="22" height="22" alt="" aria-hidden="true">我的
+                <span class="liang-tab-iconwrap">
+                    <svg class="liang-svg-icon liang-tab-svg" aria-hidden="true"><use href="#liang-icon-profile"></use></svg>
+                    <i class="liang-tab-dot" aria-hidden="true"></i>
+                </span>
+                <span>我的</span>
             </a>
         </nav>
 
-        <!-- 返回顶部：JS 效果4 -->
-        <button class="liang-backtop">顶部<br>▲</button>
+
+        <!-- 返回顶部按钮 -->
+        <button class="liang-backtop" type="button" aria-label="返回顶部">
+            <svg class="liang-svg-icon" aria-hidden="true"><use href="#liang-icon-top"></use></svg>
+            <span>顶部</span>
+        </button>
     </div>
 
+    <script src="js/liang-icons.js"></script>
     <script src="js/liang-mock.js"></script>
     <script src="js/liang-common.js"></script>
     <script src="js/index.js"></script>

@@ -17,8 +17,23 @@ var goodsId = parseInt(params.get("id"), 10) || 1;
 document.getElementById("liangReviewEntry").href = "frontend/index.html?id=" + goodsId;
 /* lyc_0817 · 2026-11-30 18:05:00 · Claude Opus 5.5 · 导购入口 —— 携带当前商品编号直达 AI 导购标签。 */
 document.getElementById("liangAskEntry").href = "frontend/index.html?id=" + goodsId + "&tab=chat";
+var barChatEl = document.getElementById("liangBarChat");
+if (barChatEl) barChatEl.href = "frontend/index.html?id=" + goodsId + "&tab=chat";
 
 /* ---------- 拉取商品数据并渲染 ---------- */
+/* lyc_0817 · 2026-12-03 15:40:00 · GPT-5（Codex） · 页内定位不增加历史记录，使顶部返回仍然回到商品列表。 */
+document.querySelector('.liang-detail-nav').addEventListener('click', function (e) {
+    var link = e.target.closest('a[href^="#"]');
+    if (!link) return;
+    var section = document.getElementById(link.hash.slice(1));
+    if (!section) return;
+    e.preventDefault();
+    this.querySelectorAll('a').forEach(function (item) {
+        item.classList.toggle('liang-active', item === link);
+        if (item === link) item.setAttribute('aria-current', 'location'); else item.removeAttribute('aria-current');
+    });
+    section.scrollIntoView();
+});
 liangFetchJSON("data/products.json").then(function (res) {
     goods = res.data.find(function (g) { return g.id === goodsId; });
     if (!goods) {
@@ -32,8 +47,10 @@ liangFetchJSON("data/products.json").then(function (res) {
     var gallery = goods.gallery && goods.gallery.length ? goods.gallery : [goods.img];
     var mainImg = document.getElementById("liangMainImg");
     var thumbsEl = document.getElementById("liangThumbs");
+    var indexEl = document.getElementById("liangGalleryIndex");
     mainImg.src = gallery[0];
     mainImg.alt = goods.brand + " " + goods.name;
+    if (indexEl) indexEl.textContent = "1/" + gallery.length;
     thumbsEl.innerHTML = gallery.map(function (src, i) {
         return "<button type='button' aria-label='查看商品第" + (i + 1) + "张图片'><img src='" + liangEscape(src) + "' alt='" + liangEscape(goods.name) + " 视角" + (i + 1) + "' class='" + (i === 0 ? "liang-active" : "") + "'></button>";
     }).join("");
@@ -44,6 +61,9 @@ liangFetchJSON("data/products.json").then(function (res) {
         if (!button) return;
         var image = button.querySelector("img");
         mainImg.src = image.src;
+        var buttons = Array.prototype.slice.call(thumbsEl.querySelectorAll("button"));
+        var idx = buttons.indexOf(button);
+        if (indexEl && idx >= 0) indexEl.textContent = (idx + 1) + "/" + gallery.length;
         thumbsEl.querySelectorAll("img").forEach(function (t) {
             t.classList.toggle("liang-active", t === image);
         });

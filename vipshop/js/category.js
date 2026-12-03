@@ -41,7 +41,9 @@ Promise.all([liangFetchJSON("data/categories.json"), liangFetchJSON("data/produc
                     return '<li><a href="detail.html?id=' + g.id + '"><img loading="lazy" src="' + liangEscape(g.img) + '" alt="' + liangEscape(g.name) + '"><p>' + liangEscape(g.name) + '</p></a></li>';
                 }).join("") + '</ul></div>';
             }).join("");
-            return '<section class="liang-category-section" id="liangCatSec' + i + '"><h3>' + liangEscape(cat.name) + '精选</h3>' +
+            return '<section class="liang-category-section" id="liangCatSec' + i + '">' +
+                '<div class="liang-cat-promo"><div><b>' + liangEscape(cat.name) + ' · 大牌特卖专场</b><span>官方正品 · 顺丰包邮 · 每日上新</span></div><span class="liang-cat-promo-tag">低至2折</span></div>' +
+                '<h3>' + liangEscape(cat.name) + '精选</h3>' +
                 (body || '<p class="liang-empty">新品筹备中，先逛逛其他分类吧。</p>') + '</section>';
         }).join("");
         function highlight(index) {

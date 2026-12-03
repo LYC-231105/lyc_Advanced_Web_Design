@@ -140,6 +140,26 @@ liangEl('Product').onchange=liangChoose;
 liangEl('New').onclick=()=>{++liangState.version;liangState.session=null;liangEl('Output').replaceChildren();liangEl('Content').value='';liangStatus('新会话将在首次分析后保存');liangEl('Content').focus();};
 async function liangInit(){
  const qs=new URLSearchParams(location.search);
+ /* lyc_0817 · 2026-12-03 15:34:43 · GPT-5（Codex） · 返回来源商品：保留进入时的商品编号，不受标签或下拉选择影响。 */
+ const liangOriginId=qs.get('id');
+ if(!liangOriginId && qs.get('from')==='messages'){liangEl('Back').href='../messages.html';liangEl('Back').textContent='‹ 返回消息列表';}
+ if(/^[1-9]\d*$/.test(liangOriginId)){
+   liangEl('Back').href='../detail.html?id='+liangOriginId;
+   liangEl('Back').textContent='‹ 返回商品详情';
+   /* lyc_0817 · 2026-12-03 15:40:00 · GPT-5（Codex） · 原路返回：退回已有详情记录，不再叠加详情与导购页面。 */
+   liangEl('Back').addEventListener('click',function(e){
+     if(e.button!==0 || e.ctrlKey || e.metaKey || e.shiftKey || e.altKey)return;
+     e.preventDefault();
+     const target=new URL(this.href);
+     const source=document.referrer ? new URL(document.referrer) : null;
+     if(source && source.origin===target.origin && source.pathname===target.pathname &&
+        (source.searchParams.get('id') || '1')===liangOriginId && history.length>1){history.back();}
+     else{location.replace(target.href);}
+   });
+ }
+ document.querySelector('a[href="#liangHistory"]').addEventListener('click',function(e){
+   e.preventDefault();liangSwitchTab('review');liangEl('History').scrollIntoView();
+ });
  if(qs.get('tab')==='chat' || location.hash==='#liangChat')liangSwitchTab('chat');
  if(location.protocol==='file:'){liangEl('Local').hidden=false;liangEl('Send').disabled=true;liangStatus('请通过本机实验服务运行 AI 分析。');if(typeof window.liangChatLoad==='function')window.liangChatLoad();return;}
  /* lyc_0817 · 2026-11-30 18:33:41 · gpt-6.2-sol · 商品数据 —— 记录评价分析页使用的本地数据请求。 */

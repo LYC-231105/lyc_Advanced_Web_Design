@@ -1,13 +1,14 @@
 <!DOCTYPE html>
 <!--
-  唯品会特卖商城 - 商品详情页（三级页面）
-  高级网页设计I 期末试题：手机APP模仿与设计（选题：唯品会）
-  24001010817 梁钰承
+  唯品会特卖商城 - 商品详情页（移动端 PDP 1:1 布局还原 + AI 导购保留）
+  高级网页设计I · 课程实践（选题：唯品会）
+  个人信息：lyc-24001010817（梁钰承）
+  lyc_0817 · 2026-12-03 15:04:00 · Gemini 4 Carbon · 详情页重构 —— 唯品红价格通栏、SVIP 黑金条、正品背书、规格步进与保留 AI 导购评价区。
 -->
 <html lang="zh-CN">
 <head>
     <meta charset="UTF-8">
-    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0, viewport-fit=cover">
     <title>唯品会特卖商城-商品详情-24001010817梁钰承</title>
     <link rel="stylesheet" href="css/liang.css">
     <link rel="icon" href="img/vip-favicon.ico">
@@ -17,43 +18,74 @@
 
         <header class="liang-header">
             <div class="liang-header-top">
-                <button class="liang-header-back" type="button" aria-label="返回上一页">‹</button>
-                <h1 class="liang-header-title">商品详情</h1>
-                <a class="liang-header-right" href="cart.html">购物车</a>
+                <button class="liang-header-back" type="button" aria-label="返回上一页">
+                    <svg class="liang-svg-icon" aria-hidden="true"><use href="#liang-icon-back"></use></svg>
+                </button>
+                <nav class="liang-header-title liang-detail-nav" aria-label="详情页锚点">
+                    <a class="liang-active" aria-current="location" href="#liangDetailGallery">商品</a>
+                    <a href="#liangReviewBlock">评价</a>
+                    <a href="#liangServiceBlock">服务</a>
+                </nav>
+                <a class="liang-header-right" href="cart.html" aria-label="前往购物车">
+                    <svg class="liang-svg-icon" style="font-size:18px" aria-hidden="true"><use href="#liang-icon-cart"></use></svg>
+                </a>
             </div>
         </header>
 
-        <main class="liang-main" style="padding-bottom:70px">
+        <main class="liang-main" style="padding-bottom:calc(72px + var(--liang-safe-bottom))">
 
-            <!-- 商品图集：JS 效果 缩略图切换主图 -->
-            <div class="liang-detail-gallery">
-                <img class="liang-detail-mainimg" id="liangMainImg" src="img/products/product-1-1.webp" alt="商品主图">
+            <!-- 商品图集：缩略图切换主图 + 右下角页码胶囊 -->
+            <div class="liang-detail-gallery" id="liangDetailGallery">
+                <img class="liang-detail-mainimg" id="liangMainImg" alt="" fetchpriority="high">
+                <span class="liang-gallery-index" id="liangGalleryIndex"></span>
                 <div class="liang-detail-thumbs" id="liangThumbs"></div>
             </div>
 
-            <!-- 价格与名称 -->
-            <div class="liang-detail-info" id="liangDetailInfo">
-                <p class="liang-detail-price">
-                    <em>¥</em><strong id="liangPrice">0</strong>
-                    <del id="liangMarketPrice">¥0</del>
-                    <span class="liang-detail-tag" id="liangOffTag">2折</span>
-                </p>
-                <h2 class="liang-detail-name" id="liangName">加载中...</h2>
-                <p class="liang-detail-desc" id="liangDesc"></p>
-                <div class="liang-detail-service">
-                    <span>正品保障</span><span>顺丰包邮</span><span>7天退换</span><span>假一赔十</span>
+            <!-- 唯品红大字报特卖价格通栏 -->
+            <div class="liang-detail-price-bar">
+                <div class="liang-detail-price">
+                    <span class="liang-detail-price-badge">特卖价</span>
+                    <em>¥</em><strong id="liangPrice"></strong>
+                    <del id="liangMarketPrice"></del>
+                    <span class="liang-detail-tag" id="liangOffTag"></span>
+                </div>
+                <div class="liang-detail-flash">
+                    <svg class="liang-svg-icon" aria-hidden="true"><use href="#liang-icon-flash"></use></svg>限时特卖
                 </div>
             </div>
 
-            <!-- 规格：JS 效果 规格选择 -->
+            <!-- 黑金 SVIP 超级会员权益条 -->
+            <div class="liang-detail-svip">
+                <div class="liang-detail-svip-left">
+                    <svg class="liang-svg-icon" aria-hidden="true"><use href="#liang-icon-vip"></use></svg>
+                    <span class="liang-ellipsis">超级VIP尊享折上9.5折 · 全年无限次顺丰免邮</span>
+                </div>
+                <a class="liang-detail-svip-cta" href="profile.html">查看 ›</a>
+            </div>
+
+            <!-- 品牌标签、商品名与中检正品保障 -->
+            <div class="liang-detail-info" id="liangDetailInfo">
+                <div class="liang-detail-labels">
+                    <span class="liang-label-pink">唯品自营</span>
+                    <span class="liang-label-light">100%正品保障</span>
+                </div>
+                <h2 class="liang-detail-name" id="liangName">加载中...</h2>
+                <p class="liang-detail-desc" id="liangDesc"></p>
+                <div class="liang-detail-service">
+                    <span><svg class="liang-svg-icon" aria-hidden="true"><use href="#liang-icon-shield"></use></svg> 中检鉴定</span>
+                    <span><svg class="liang-svg-icon" aria-hidden="true"><use href="#liang-icon-flash"></use></svg> 顺丰包邮</span>
+                    <span><svg class="liang-svg-icon" aria-hidden="true"><use href="#liang-icon-order-refund"></use></svg> 7天上门退换</span>
+                </div>
+            </div>
+
+            <!-- 规格选择与数量步进器 -->
             <div class="liang-detail-block">
                 <div class="liang-detail-row">
-                    <span>选择<b id="liangSpecName">规格</b></span>
+                    <span>已选 <b id="liangSpecName">规格</b></span>
                     <span id="liangStock" class="liang-cell-extra">库存 --</span>
                 </div>
                 <div class="liang-detail-specs" id="liangSpecs"></div>
 
-                <!-- 购买数量：JS 效果 数量增减 -->
                 <div class="liang-detail-count">
                     <span>购买数量</span>
                     <div class="liang-detail-count-box">
@@ -64,10 +96,13 @@
                 </div>
             </div>
 
-            <!-- 商品评价：fetch 评价接口 -->
-            <div class="liang-detail-block">
+            <!-- 商品评价与保留的 AI 智能评价/导购入口 -->
+            <div class="liang-detail-block" id="liangReviewBlock">
                 <div class="liang-detail-row">
-                    <span>商品评价(<b id="liangReviewCount">0</b>)</span>
+                    <span class="liang-detail-row-title">
+                        <i class="iconfont icon-pinglun" aria-hidden="true"></i>
+                        商品评价(<b id="liangReviewCount">0</b>)
+                    </span>
                     <span class="liang-cell-extra">好评率 99%</span>
                 </div>
                 <div class="liang-ai-entries">
@@ -77,17 +112,35 @@
                 <ul class="liang-detail-reviews" id="liangReviews"></ul>
             </div>
 
-            <!-- 服务承诺图 -->
-            <div class="liang-service-strip" aria-label="购物服务"><span>✓ 正品保障</span><span>✓ 品牌特卖</span><span>✓ 售后无忧</span></div>
+            <!-- 唯品会正品服务背书图 -->
+            <div id="liangServiceBlock">
+                <div class="liang-service-strip" aria-label="购物服务">
+                    <span><svg class="liang-svg-icon" aria-hidden="true"><use href="#liang-icon-shield"></use></svg> 正品保障</span>
+                    <span><svg class="liang-svg-icon" aria-hidden="true"><use href="#liang-icon-flash"></use></svg> 品牌特卖</span>
+                    <span><svg class="liang-svg-icon" aria-hidden="true"><use href="#liang-icon-order-refund"></use></svg> 售后无忧</span>
+                </div>
+                <img class="liang-rights-banner" src="img/vip-rights.png" alt="正品货源、全球直采、自营仓储、入仓检验、保险保障、无忧退换、万千信赖">
+            </div>
+
+            <footer class="liang-footer">
+                <p>唯品会特卖商城 · lyc-24001010817 梁钰承</p>
+            </footer>
         </main>
 
-        <!-- 底部操作栏 -->
+        <!-- 底部操作栏（三图标 + 加入购物车/立即抢购双色胶囊） -->
         <div class="liang-detail-bar">
             <a class="liang-bar-icon" href="index.html">
-                <img class="liang-nav-icon" src="img/icons/home.svg" width="22" height="22" alt="" aria-hidden="true">首页
+                <svg class="liang-svg-icon" aria-hidden="true"><use href="#liang-icon-home"></use></svg>
+                <span>首页</span>
+            </a>
+            <a class="liang-bar-icon" id="liangBarChat" href="frontend/index.html?tab=chat">
+                <i class="iconfont icon-message" aria-hidden="true"></i>
+                <span>客服</span>
             </a>
             <a class="liang-bar-icon" href="cart.html">
-                <img class="liang-nav-icon" src="img/icons/cart.svg" width="22" height="22" alt="" aria-hidden="true">购物车<span class="liang-cart-badge" style="display:none"></span>
+                <svg class="liang-svg-icon" aria-hidden="true"><use href="#liang-icon-cart"></use></svg>
+                <span>购物车</span>
+                <span class="liang-cart-badge" style="display:none"></span>
             </a>
             <button class="liang-bar-cart" id="liangAddCart" type="button">加入购物车</button>
             <button class="liang-bar-buy" id="liangBuyNow" type="button">立即抢购</button>
@@ -96,16 +149,19 @@
         <!-- 加购结果提示浮层 -->
         <div class="liang-sheet-mask" id="liangSheetMask"></div>
         <div class="liang-sheet" id="liangSheet">
-            <button class="liang-sheet-close" id="liangSheetClose" type="button">×</button>
+            <button class="liang-sheet-close" id="liangSheetClose" type="button" aria-label="关闭弹窗">
+                <svg class="liang-svg-icon" aria-hidden="true"><use href="#liang-icon-close"></use></svg>
+            </button>
             <h3 style="font-size:15px">加入购物车成功</h3>
             <p style="font-size:13px;color:#888;margin-top:6px" id="liangSheetMsg"></p>
             <div style="display:flex;gap:10px;margin-top:16px">
-                <a href="cart.html" style="flex:1;height:40px;line-height:40px;text-align:center;border:1px solid var(--liang-pink);color:var(--liang-pink);border-radius:20px">去购物车结算</a>
-                <a href="index.html" style="flex:1;height:40px;line-height:40px;text-align:center;color:#fff;background:var(--liang-pink);border-radius:20px">继续逛逛</a>
+                <a href="cart.html" style="flex:1;height:40px;line-height:40px;text-align:center;border:1px solid var(--liang-pink);color:var(--liang-pink);border-radius:20px;font-weight:600">去购物车结算</a>
+                <a href="index.html" style="flex:1;height:40px;line-height:40px;text-align:center;color:#fff;background:var(--liang-pink);border-radius:20px;font-weight:600">继续逛逛</a>
             </div>
         </div>
     </div>
 
+    <script src="js/liang-icons.js"></script>
     <script src="js/liang-mock.js"></script>
     <script src="js/liang-common.js"></script>
     <script src="js/detail.js"></script>

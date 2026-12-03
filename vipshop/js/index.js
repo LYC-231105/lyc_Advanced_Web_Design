@@ -12,15 +12,21 @@ function liangInitBanner() {
     var listEl = document.getElementById("liangBannerList");
     var dotsEl = document.getElementById("liangBannerDots");
 
-    liangFetchJSON("data/banners.json").then(function (res) {
-        var banners = res.data;
+    Promise.all([liangFetchJSON("data/banners.json"), liangFetchJSON("data/products.json")]).then(function (liangResults) {
+        var banners = liangResults[0].data;
+        var liangGoods = liangResults[1].data;
         var html = "";
         var dots = "";
+        /* lyc_0817 · 2026-12-03 15:28:00 · GPT-5（Codex） · 活动橱窗 —— 每屏优先展示主推款和同类商品，图片、价格与详情链接取自同一条记录。 */
         banners.forEach(function (b, i) {
-            html += '<li><a class="liang-banner-card" href="' + b.link + '">' +
-                '<div class="liang-banner-copy"><small>唯品会 · 品牌特卖</small><h2>' + liangEscape(b.title) +
-                '</h2><p>' + liangEscape(b.subtitle) + '</p><span>立即选购 ›</span></div>' +
-                '<img src="' + b.img + '" alt="' + liangEscape(b.subtitle) + '"></a></li>';
+            var liangLead = liangGoods.find(function (item) { return item.id === b.productId; });
+            var liangRest = liangGoods.filter(function (item) { return item !== liangLead; });
+            var liangTiles = liangLead ? [liangLead].concat(liangRest.filter(function (item) { return item.category === liangLead.category; }),
+                liangRest.filter(function (item) { return item.category !== liangLead.category; })) : liangRest;
+            html += '<li class="liang-banner-card"><a class="liang-banner-copy" href="' + liangEscape(b.link) + '"><h2>' + liangEscape(b.title) +
+                '</h2><p>' + liangEscape(b.subtitle) + ' ›</p></a><div class="liang-banner-tiles">' + liangTiles.slice(0, 4).map(function (item) {
+                    return '<a href="detail.html?id=' + encodeURIComponent(item.id) + '"><img src="' + liangEscape(item.img) + '" alt="' + liangEscape(item.name) + '"><b>¥' + liangEscape(item.price) + '</b></a>';
+                }).join('') + '</div></li>';
             dots += "<button type='button' aria-label='切换到第" + (i + 1) + "张轮播' class='" + (i === 0 ? "liang-active" : "") + "'></button>";
         });
         listEl.innerHTML = html;
@@ -33,6 +39,7 @@ function liangInitBanner() {
         function go(n) {
             index = (n + total) % total;
             listEl.style.transform = "translateX(-" + index * 100 + "%)";
+            Array.prototype.forEach.call(listEl.children, function (slide, i) { slide.inert = i !== index; });
             dotsEl.querySelectorAll("button").forEach(function (dot, i) {
                 dot.classList.toggle("liang-active", i === index);
                 dot.setAttribute("aria-pressed", String(i === index));
@@ -110,12 +117,15 @@ function liangInitSeckill() {
 
         /* 渲染秒杀商品 */
         var html = "";
-        /* 首页按唯品会首页的横向商品带展示四件，四列均完整落在当前视口内。 */
+        /* 首页按唯品会移动端“今日特卖”四列爆款带展示，四列均完整落在当前视口内。 */
         res.data.slice(0, 4).forEach(function (item) {
             var percent = Math.min(100, Math.round(item.sold / item.total * 100));
             html += '<li class="liang-seckill-item">'
-                + '<a href="detail.html?id=' + item.id + '"><img src="' + item.img + '" alt="' + liangEscape(item.name) + '"><p class="liang-seckill-name">' + liangEscape(item.name) + '</p></a>'
-                + '<p class="liang-price"><em>¥</em><strong>' + item.price + '</strong></p>'
+                + '<a href="detail.html?id=' + item.id + '">'
+                + '<img src="' + item.img + '" alt="' + liangEscape(item.name) + '">'
+                + '<p class="liang-seckill-name">' + liangEscape(item.name) + '</p>'
+                + '<div class="liang-price-pill"><span class="liang-price-pill-tag">特卖⚡</span><span class="liang-price-pill-val">¥' + item.price + '</span></div>'
+                + '</a>'
                 + '<del>¥' + item.originalPrice + '</del>'
                 + '<div class="liang-seckill-progress" style="--liang-progress:' + percent + '%">已抢' + percent + '%</div>'
                 + '</li>';

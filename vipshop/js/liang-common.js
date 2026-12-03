@@ -75,13 +75,14 @@ function liangDiscount(price, marketPrice) {
     return marketPrice > 0 ? Math.min(10, price / marketPrice * 10).toFixed(1).replace(/\.0$/, "") : "10";
 }
 
+/* lyc_0817 · 2026-12-03 14:55:00 · Gemini 4 Carbon · 双列特卖商品卡片模板 —— 渲染唯品会品牌自营标签、单行省略标题、特卖价与折扣角标。 */
 function liangProductCard(g) {
     return '<li class="liang-goods-card"><a href="detail.html?id=' + g.id + '">' +
         '<img loading="lazy" src="' + liangEscape(g.img) + '" alt="' + liangEscape(g.name) + '">' +
         '<span class="liang-goods-discount">' + liangDiscount(g.price, g.marketPrice) + '折</span>' +
-        '<div class="liang-goods-info"><p class="liang-goods-brand">' + liangEscape(g.brand) + '</p>' +
+        '<div class="liang-goods-info"><p class="liang-goods-brand"><span class="liang-goods-self">自营</span>' + liangEscape(g.brand) + '</p>' +
         '<p class="liang-goods-name">' + liangEscape(g.name) + '</p>' +
-        '<p class="liang-goods-price"><em>¥</em><strong>' + g.price + '</strong><del>¥' +
+        '<p class="liang-goods-price"><span class="liang-goods-price-tag">特卖价</span><em>¥</em><strong>' + g.price + '</strong><del>¥' +
         g.marketPrice + '</del></p></div></a></li>';
 }
 
@@ -209,34 +210,7 @@ var LiangUser = {
 };
 
 /* ---------- 页面加载完成后的公共初始化 ---------- */
-/* lyc_0817 · 2026-11-30 15:15:00 · gpt-6.2-astra · 页面导航 —— 展开后可直达任一商城页面。 */
-function liangInitPageLinks() {
-    var liangContainer = document.querySelector('main') || document.querySelector('.liang-app');
-    if (!liangContainer) return;
-    var liangPath = document.querySelector('.liang-review') ? '../' : '';
-    var liangPages = [
-        ['首页','index.html'], ['分类','category.html'], ['秒杀','seckill.html'],
-        ['商品详情','detail.html?id=1'], ['购物车','cart.html'], ['个人中心','profile.html'],
-        ['设置','settings.html'], ['登录','login.html'], ['商品管理','admin.html'],
-        ['商品评价分析','frontend/index.html']
-    ];
-    var liangMenu = document.createElement('details');
-    liangMenu.className = 'liang-page-links';
-    var liangTitle = document.createElement('summary');
-    liangTitle.textContent = '页面导航';
-    var liangNav = document.createElement('nav');
-    liangNav.setAttribute('aria-label', '商城页面');
-    liangPages.forEach(function (liangPage) {
-        var liangLink = document.createElement('a');
-        liangLink.href = liangPath + liangPage[1];
-        liangLink.textContent = liangPage[0];
-        liangNav.appendChild(liangLink);
-    });
-    liangMenu.append(liangTitle, liangNav);
-    liangContainer.appendChild(liangMenu);
-}
 document.addEventListener("DOMContentLoaded", function () {
-    liangInitPageLinks();
     LiangCart.refreshBadge();
     liangInitBacktop();
     liangInitHeaderBack();

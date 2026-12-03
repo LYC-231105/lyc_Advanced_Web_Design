@@ -10,18 +10,21 @@ var listEl = document.getElementById("liangCartList");
 var totalEl = document.getElementById("liangCartTotal");
 var settleEl = document.getElementById("liangSettleBtn");
 var checkAllEl = document.getElementById("liangCheckAll");
+var shipNoticeEl = document.getElementById("liangCartShipNotice");
+var shipTextEl = document.getElementById("liangCartShipText");
+var shopHeadEl = document.getElementById("liangCartShopHead");
 
 /* ---------- 渲染购物车 ---------- */
 function render() {
     var list = LiangCart.read();
+    if (shipNoticeEl) shipNoticeEl.hidden = list.length === 0;
+    if (shopHeadEl) shopHeadEl.hidden = list.length === 0;
     if (list.length === 0) {
         listEl.innerHTML =
             '<li class="liang-cart-empty">'
-            + '<svg viewBox="0 0 24 24" fill="none" stroke="#ddd" stroke-width="1.5">'
-            + '<path d="M3 4h2l2.5 12h11L21 8H6"/><circle cx="9" cy="20" r="1.6"/><circle cx="17" cy="20" r="1.6"/>'
-            + '</svg>'
-            + '<p>购物车还是空的，快去逛逛吧~</p>'
-            + '<a href="index.html" style="display:inline-block;margin-top:14px;padding:8px 26px;color:#fff;background:var(--liang-pink);border-radius:18px">去逛逛</a>'
+            + '<svg class="liang-svg-icon" aria-hidden="true"><use href="#liang-icon-cart"></use></svg>'
+            + '<p>购物袋还是空的，大牌特卖等你来逛~</p>'
+            + '<a href="index.html" style="display:inline-block;margin-top:14px;padding:8px 28px;color:#fff;background:linear-gradient(90deg,var(--liang-crimson),var(--liang-pink));border-radius:18px;font-weight:600">去逛逛</a>'
             + '</li>';
         totalEl.textContent = "¥0";
         settleEl.textContent = "去结算(0)";
@@ -39,7 +42,7 @@ function render() {
             + '<input type="checkbox" class="liang-cart-check liang-cart-item-check" data-key="' + liangEscape(key) + '"' + (checked ? " checked" : "") + '>'
             + '<a href="detail.html?id=' + g.id + '"><img src="' + liangEscape(g.img) + '" alt="' + liangEscape(g.name) + '"></a>'
             + '<div class="liang-cart-body">'
-            + '<h4>' + liangEscape(g.brand) + '</h4>'
+            + '<h4 class="liang-ellipsis">' + liangEscape(g.brand) + '</h4>'
             + '<p class="liang-cart-spec">' + liangEscape(g.name) + ' | ' + liangEscape(g.spec) + '</p>'
             + '<div class="liang-cart-price-row">'
             + '<p class="liang-cart-price"><em>¥</em>' + g.price + '</p>'
@@ -48,7 +51,7 @@ function render() {
             + '<span>' + g.count + '</span>'
             + '<button type="button" data-act="plus" data-key="' + liangEscape(key) + '">+</button>'
             + '</div></div></div>'
-            + '<button class="liang-cart-del" type="button" data-act="del" data-key="' + liangEscape(key) + '">✕</button>'
+            + '<button class="liang-cart-del" type="button" data-act="del" data-key="' + liangEscape(key) + '" aria-label="删除商品"><svg class="liang-svg-icon" aria-hidden="true"><use href="#liang-icon-delete"></use></svg></button>'
             + '</li>';
     });
     listEl.innerHTML = html;
@@ -68,9 +71,15 @@ function calcTotal() {
             count += g.count;
         }
     });
-    totalEl.textContent = "¥" + (total / 100).toFixed(2);
+    var yuan = total / 100;
+    totalEl.textContent = "¥" + yuan.toFixed(2);
     settleEl.textContent = "去结算(" + count + ")";
     settleEl.disabled = count === 0;
+    if (shipTextEl) {
+        shipTextEl.textContent = yuan >= 88
+            ? "已享自营满88元顺丰包邮 · 极速发货"
+            : "再买 ¥" + Math.max(0, 88 - yuan).toFixed(2) + " 即享自营满88元顺丰免邮";
+    }
 }
 
 /* ---------- 事件委托：增减 / 删除 / 勾选 ---------- */

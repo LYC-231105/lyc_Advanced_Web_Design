@@ -1,20 +1,50 @@
 /* ============================================================
-   唯品会特卖商城 - 全局公共样式
-   高级网页设计I 期末试题
-   24001010817 梁钰承
-   布局选择器命名规范：liang_ + 功能名（liang_header / liang_main ...）
+   唯品会特卖商城 - 全局公共样式（移动端 1:1 视觉与布局还原）
+   高级网页设计I · 课程综合实践（选题：唯品会 m.vip.com）
+   个人信息：lyc-24001010817（梁钰承）
+   lyc_0817 · 2026-12-03 14:52:00 · Gemini 4 Carbon · 全局样式表 —— 复刻移动端唯品会品红视觉规范、Flex/Grid 布局、iconfont 字体与 SVG Symbol 图标修饰。
    ============================================================ */
 
-/* ---------- 全局变量与重置 ---------- */
+/* ---------- 引入本地 iconfont 字体图标（@font-face） ---------- */
+@font-face {
+    font-family: "iconfont";
+    src: url("iconfont/iconfont.woff2?t=1790573470833") format("woff2"),
+         url("iconfont/iconfont.woff?t=1790573470833") format("woff"),
+         url("iconfont/iconfont.ttf?t=1790573470833") format("truetype");
+}
+
+.iconfont {
+    font-family: "iconfont" !important;
+    font-size: 16px;
+    font-style: normal;
+    line-height: 1;
+    -webkit-font-smoothing: antialiased;
+    -moz-osx-font-smoothing: grayscale;
+}
+
+.icon-message:before { content: "\e601"; }
+.icon-sound:before { content: "\e605"; }
+.icon-pinglun:before { content: "\1023b"; }
+
+/* ---------- 全局 CSS 变量与基础重置 ---------- */
 :root {
-    --liang-pink: #f10180;        /* 唯品会主色 品红 */
+    --liang-pink: #f10180;          /* 唯品会主色：品红 */
+    --liang-crimson: #ff0d57;       /* 大促主视觉亮红 */
+    --liang-rose: #ff2a70;          /* 渐变辅助玫红 */
     --liang-pink-light: #ff5bac;
+    --liang-pink-bg: #fff0f6;
     --liang-red: #e60012;
     --liang-price: #f10180;
+    --liang-svip-bg: #2b2421;       /* SVIP 黑金底色 */
+    --liang-svip-gold: #f5d399;     /* SVIP 金色 */
     --liang-text: #222222;
+    --liang-text-sec: #555555;
     --liang-text-sub: #999999;
-    --liang-bg: #f4f4f8;
-    --liang-line: #ededed;
+    --liang-bg: #f3f4f6;
+    --liang-card: #ffffff;
+    --liang-line: #ececef;
+    --liang-safe-bottom: env(safe-area-inset-bottom, 0px);
+    --liang-tab-height: calc(54px + var(--liang-safe-bottom));
 }
 
 * {
@@ -26,45 +56,87 @@
 
 html, body {
     width: 100%;
-    height: 100%;
+    min-height: 100%;
 }
 
 body {
     font-family: "PingFang SC", "Hiragino Sans GB", "Microsoft YaHei", Arial, sans-serif;
     font-size: 14px;
     color: var(--liang-text);
-    background: #e9e9ee;
+    background: #e9eaee;
     -webkit-font-smoothing: antialiased;
 }
 
 ul, ol { list-style: none; }
 a { text-decoration: none; color: inherit; }
 img { display: block; max-width: 100%; border: 0; }
-button, input, select, textarea { font-family: inherit; font-size: inherit; border: 0; outline: none; }
+button, input, select, textarea { font-family: inherit; font-size: inherit; border: 0; outline: none; min-width: 0; }
 button { cursor: pointer; background: none; }
 em, i { font-style: normal; }
 
-/* ---------- APP 容器：模仿手机 APP 视口 ---------- */
+button:focus-visible, a:focus-visible, input:focus-visible, select:focus-visible, textarea:focus-visible {
+    outline: 2px solid #9c1258;
+    outline-offset: 2px;
+}
+
+button:disabled {
+    opacity: .48;
+    cursor: not-allowed;
+}
+
+/* ---------- 公共矢量图标与省略号类 ---------- */
+.liang-svg-icon {
+    width: 1em;
+    height: 1em;
+    display: inline-block;
+    vertical-align: middle;
+    fill: currentColor;
+    flex-shrink: 0;
+}
+
+.liang-ellipsis {
+    white-space: nowrap;
+    overflow: hidden;
+    text-overflow: ellipsis;
+}
+
+.liang-empty {
+    width: 100% !important;
+    padding: 28px 12px;
+    text-align: center;
+    font-size: 12px;
+    line-height: 1.8;
+    color: var(--liang-text-sub);
+}
+
+/* ---------- 手机端居中视口容器（最大 420px） ---------- */
 .liang-app {
     position: relative;
     max-width: 420px;
     min-height: 100vh;
     margin: 0 auto;
     background: var(--liang-bg);
-    box-shadow: 0 0 18px rgba(0, 0, 0, .12);
+    box-shadow: 0 0 22px rgba(0, 0, 0, .10);
 }
 
 .liang-main {
-    padding-bottom: 60px;   /* 给底部 tabbar 留出空间 */
+    padding-bottom: calc(62px + var(--liang-safe-bottom));
 }
 
-/* ---------- 顶部导航 ---------- */
+/* ---------- 通用子页吸顶白底顶栏（符合唯品会 App 子页规范） ---------- */
 .liang-header {
     position: sticky;
     top: 0;
     z-index: 100;
-    background: linear-gradient(90deg, #ff1e8c, var(--liang-pink));
-    color: #fff;
+    background: #ffffff;
+    color: var(--liang-text);
+    border-bottom: 1px solid var(--liang-line);
+}
+
+.liang-header-pink {
+    background: linear-gradient(125deg, var(--liang-crimson), var(--liang-pink));
+    color: #ffffff;
+    border-bottom: 0;
 }
 
 .liang-header-top {
@@ -75,28 +147,43 @@ em, i { font-style: normal; }
 }
 
 .liang-header-back {
-    width: 28px;
-    height: 28px;
-    font-size: 20px;
-    color: #fff;
+    width: 32px;
+    height: 32px;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    font-size: 18px;
+    color: inherit;
+    flex-shrink: 0;
 }
 
 .liang-header-title {
     flex: 1;
     text-align: center;
     font-size: 16px;
-    font-weight: bold;
-    letter-spacing: 1px;
+    font-weight: 600;
+    letter-spacing: .5px;
+    white-space: nowrap;
+    overflow: hidden;
+    text-overflow: ellipsis;
 }
 
 .liang-header-right {
-    min-width: 28px;
-    text-align: right;
+    min-width: 32px;
+    display: flex;
+    align-items: center;
+    justify-content: flex-end;
+    gap: 4px;
     font-size: 13px;
-    color: #fff;
+    color: var(--liang-text-sec);
+    flex-shrink: 0;
 }
 
-/* ---------- 搜索栏 ---------- */
+.liang-header-pink .liang-header-right {
+    color: #ffffff;
+}
+
+/* ---------- 通用搜索栏 ---------- */
 .liang-search {
     display: flex;
     align-items: center;
@@ -104,30 +191,22 @@ em, i { font-style: normal; }
     padding: 6px 12px 10px;
 }
 
-.liang-search-logo {
-    width: 30px;
-    height: 30px;
-    border-radius: 6px;
-    overflow: hidden;
-    background: #fff;
-    flex-shrink: 0;
-}
-
 .liang-search-box {
     flex: 1;
+    min-width: 0;
     display: flex;
     align-items: center;
     gap: 6px;
-    height: 32px;
-    padding: 0 12px;
-    border-radius: 16px;
-    background: #fff;
+    height: 34px;
+    padding: 0 6px 0 12px;
+    border-radius: 17px;
+    background: #f5f5f7;
 }
 
-.liang-search-box svg {
-    width: 14px;
-    height: 14px;
-    flex-shrink: 0;
+.liang-search-box .liang-svg-icon {
+    width: 15px;
+    height: 15px;
+    color: var(--liang-pink);
 }
 
 .liang-search-box input {
@@ -138,141 +217,376 @@ em, i { font-style: normal; }
     background: transparent;
 }
 
-.liang-search-box input::placeholder { color: #bbb; }
+.liang-search-box input::placeholder {
+    color: #9e9ea6;
+}
 
 .liang-search-btn {
     flex-shrink: 0;
-    font-size: 13px;
-    color: #fff;
+    height: 26px;
+    padding: 0 12px;
+    border-radius: 13px;
+    font-size: 12px;
+    font-weight: 600;
+    color: #ffffff;
+    background: linear-gradient(90deg, var(--liang-pink), var(--liang-rose));
 }
 
-/* ---------- 轮播图 ---------- */
-.liang-banner {
-    position: relative;
-    overflow: hidden;
+/* ============================================================
+   1. 首页 index.html —— 1:1 复刻 m.vip.com 大促特卖场
+   ============================================================ */
+.liang-home {
+    background: #f3f3f6;
 }
 
-.liang-banner-list {
+.liang-home-hero {
+    background: radial-gradient(circle at 85% 12%, #ff5192 0%, transparent 46%),
+                linear-gradient(180deg, #ff0b5e 0%, #f10180 62%, #ff478d 92%, #f3f3f6 100%);
+    padding-bottom: 10px;
+}
+
+.liang-home-brand {
+    padding: 10px 12px 6px;
+    background: #ff0044;
+    color: #ffffff;
+}
+
+.liang-home-brand-top {
     display: flex;
-    transition: transform .45s ease;
+    align-items: center;
+    justify-content: space-between;
+    gap: 8px;
 }
 
-.liang-banner-list li { flex-shrink: 0; width: 100%; }
-.liang-banner-list img { width: 100%; height: auto; }
+.liang-home-wordmark {
+    display: flex;
+    align-items: baseline;
+    gap: 6px;
+    font-size: 19px;
+    font-weight: 800;
+    letter-spacing: -.3px;
+    color: #ffffff;
+}
+
+.liang-home-wordmark span {
+    font-size: 11px;
+    font-weight: 700;
+    padding: 1px 6px;
+    border-radius: 9px;
+    background: rgba(255, 255, 255, .2);
+}
+
+
+.liang-home-slogan {
+    margin-top: 3px;
+    font-size: 11px;
+    color: rgba(255, 255, 255, .88);
+    letter-spacing: .2px;
+}
+
+/* 首页吸顶搜索栏与频道导航 */
+.liang-home .liang-header {
+    background: #ff0044;
+    color: #ffffff;
+    border-bottom: 0;
+}
+
+.liang-home .liang-search {
+    padding: 6px 10px 6px;
+    gap: 8px;
+}
+
+.liang-home .liang-search-box {
+    height: 36px;
+    border-radius: 18px;
+    background: #ffffff;
+    box-shadow: 0 2px 8px rgba(170, 0, 74, .18);
+}
+
+.liang-allowance-btn {
+    flex-shrink: 0;
+    display: flex;
+    flex-direction: column;
+    align-items: center;
+    justify-content: center;
+    width: 40px;
+    color: #ffffff;
+    font-size: 9px;
+    line-height: 1.2;
+}
+
+.liang-allowance-badge {
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    width: 24px;
+    height: 20px;
+    border-radius: 5px;
+    background: linear-gradient(180deg, #ffe29a, #ffae2c);
+    color: #c8083a;
+    font-size: 12px;
+    font-weight: 800;
+    margin-bottom: 2px;
+}
+
+.liang-channel-nav {
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+    padding: 0 8px;
+    overflow-x: auto;
+    scrollbar-width: none;
+}
+
+.liang-channel-nav::-webkit-scrollbar { display: none; }
+
+.liang-channel-nav a {
+    position: relative;
+    flex: 1 0 auto;
+    text-align: center;
+    padding: 6px 10px 10px;
+    font-size: 14px;
+    color: rgba(255, 255, 255, .9);
+    white-space: nowrap;
+}
+
+.liang-channel-nav .liang-active {
+    font-size: 16px;
+    font-weight: 700;
+    color: #ffffff;
+}
+
+.liang-channel-nav .liang-active::after {
+    content: "";
+    position: absolute;
+    bottom: 4px;
+    left: 50%;
+    transform: translateX(-50%);
+    width: 20px;
+    height: 3px;
+    border-radius: 2px;
+    background: #ffffff;
+}
+
+/* 首页大促舞台轮播图 */
+.liang-banner { position: relative; overflow: hidden; background: #ff0044; }
+.liang-banner-list { display: flex; transition: transform .45s ease; }
+.liang-banner-card { flex: 0 0 100%; min-width: 0; padding: 4px 4.3% 18px; }
+.liang-banner-copy { display: block; text-align: center; color: white; padding: 6px 0 12px; }
+.liang-banner-copy h2 { font-size: 24px; line-height: 1.2; }
+.liang-banner-copy p { margin-top: 3px; font-size: 12px; }
+.liang-banner-tiles { display: grid; grid-template-columns: repeat(4, minmax(0, 1fr)); gap: 5px; }
+.liang-banner-tiles a { background: white; border-radius: 6px; overflow: hidden; text-align: center; }
+.liang-banner-tiles img { width: 100%; aspect-ratio: 1; object-fit: contain; }
+.liang-banner-tiles b { display: block; padding: 3px 0; color: var(--liang-price); font-size: 13px; }
 
 .liang-banner-dots {
     position: absolute;
     left: 0;
     right: 0;
-    bottom: 8px;
+    bottom: 6px;
     display: flex;
     justify-content: center;
-    gap: 6px;
+    gap: 5px;
 }
 
 .liang-banner-dots button {
     width: 6px;
     height: 6px;
     border-radius: 3px;
-    background: rgba(255, 255, 255, .6);
+    background: rgba(255, 255, 255, .55);
     transition: all .3s;
 }
 
 .liang-banner-dots button.liang-active {
     width: 16px;
-    background: #fff;
+    background: #ffffff;
 }
 
-/* ---------- 金刚区导航 ---------- */
-.liang-nav {
+/* 首页三栏补贴尖货橱窗（超值尖货 / 限量爆款 / 平台补贴金） */
+.liang-subsidy-grid {
+    display: grid;
+    grid-template-columns: repeat(3, minmax(0, 1fr));
+    gap: 6px;
+    padding: 8px 10px 0;
+}
+
+.liang-subsidy-card {
+    background: #ffffff;
+    border-radius: 10px;
+    padding: 7px 6px 6px;
+    min-width: 0;
     display: flex;
-    flex-wrap: wrap;
-    background: #fff;
-    padding: 12px 0 6px;
+    flex-direction: column;
+    justify-content: space-between;
 }
 
-.liang-nav-item {
-    width: 20%;
-    margin-bottom: 10px;
+.liang-subsidy-card-hot {
+    background: linear-gradient(180deg, #fff8eb 0%, #ffffff 34%);
+}
+
+.liang-subsidy-title {
+    text-align: center;
+    font-size: 12px;
+    font-weight: 800;
+    color: var(--liang-text);
+    margin-bottom: 5px;
+    white-space: nowrap;
+}
+
+.liang-subsidy-card-hot .liang-subsidy-title {
+    color: #9e4800;
+}
+
+.liang-subsidy-pair {
+    display: grid;
+    grid-auto-flow: column;
+    grid-auto-columns: 100%;
+    overflow-x: auto;
+    scroll-snap-type: x mandatory;
+    gap: 6px;
+}
+
+.liang-subsidy-pair > a { scroll-snap-align: start; }
+
+.liang-subsidy-item {
+    display: flex;
+    flex-direction: column;
+    align-items: center;
+    min-width: 0;
     text-align: center;
 }
 
-.liang-nav-item img {
-    width: 44px;
-    height: 44px;
-    margin: 0 auto;
-    border-radius: 50%;
-}
-
-.liang-nav-item p {
-    margin-top: 4px;
-    font-size: 12px;
-    color: #444;
-}
-
-/* ---------- 通用楼层标题 ---------- */
-.liang-floor-head {
-    display: flex;
-    align-items: center;
-    justify-content: space-between;
-    padding: 12px;
-}
-
-.liang-floor-head h2 {
-    display: flex;
-    align-items: center;
-    gap: 8px;
-    font-size: 16px;
-    font-weight: bold;
-}
-
-.liang-floor-head h2::before {
-    content: "";
-    width: 4px;
-    height: 16px;
-    border-radius: 2px;
-    background: var(--liang-pink);
-}
-
-.liang-floor-head a { font-size: 12px; color: var(--liang-text-sub); }
-
-.liang-floor-img {
-    display: block;
+.liang-subsidy-item img {
     width: 100%;
+    aspect-ratio: 1 / 1;
+    object-fit: contain;
+    background: #fafafa;
+    border-radius: 6px;
+    padding: 3px;
 }
 
-/* ---------- 秒杀模块 ---------- */
+.liang-subsidy-sub {
+    margin-top: 3px;
+    width: 100%;
+    font-size: 10px;
+    color: #666;
+    white-space: nowrap;
+    overflow: hidden;
+    text-overflow: ellipsis;
+}
+
+/* 唯品会标志性双色特卖价格胶囊（暖米前缀 + 品红售价） */
+.liang-price-pill {
+    margin-top: 4px;
+    width: 100%;
+    display: flex;
+    align-items: stretch;
+    border-radius: 9px;
+    overflow: hidden;
+    font-size: 10px;
+    line-height: 17px;
+    background: #fff0e6;
+}
+
+.liang-price-pill-tag {
+    padding: 0 3px;
+    color: #d03800;
+    font-size: 9px;
+    font-weight: 600;
+    white-space: nowrap;
+    flex-shrink: 0;
+}
+
+.liang-price-pill-val {
+    flex: 1;
+    min-width: 0;
+    text-align: center;
+    color: #ffffff;
+    font-weight: 700;
+    background: linear-gradient(90deg, #ff2a73, #f10180);
+    white-space: nowrap;
+    overflow: hidden;
+}
+
+.liang-price-pill-solid {
+    background: linear-gradient(90deg, #ff2a73, #e6005c);
+    justify-content: center;
+}
+
+/* 今日特卖 · 四列横排爆款卡 */
 .liang-seckill {
-    background: #fff;
-    margin-top: 10px;
+    background: #ffffff;
+    margin: 8px 10px 0;
+    border-radius: 12px;
+    overflow: hidden;
 }
 
 .liang-seckill-head {
     display: flex;
     align-items: center;
-    gap: 10px;
-    padding: 12px;
+    justify-content: space-between;
+    gap: 6px;
+    padding: 10px 10px 8px;
+}
+
+.liang-seckill-titlewrap {
+    display: flex;
+    align-items: center;
+    gap: 5px;
+    min-width: 0;
 }
 
 .liang-seckill-head h2 {
     font-size: 16px;
-    font-weight: bold;
-    color: var(--liang-pink);
+    font-weight: 800;
+    color: var(--liang-text);
+    white-space: nowrap;
+}
+
+.liang-seckill-fire {
+    font-size: 15px;
+    color: var(--liang-crimson);
+}
+
+.liang-seckill-sub {
+    font-size: 11px;
+    color: #777;
+    white-space: nowrap;
+    overflow: hidden;
+    text-overflow: ellipsis;
+}
+
+.liang-seckill-more {
+    flex-shrink: 0;
+    display: flex;
+    align-items: center;
+    gap: 2px;
+    font-size: 11px;
+    color: #666;
+    white-space: nowrap;
+}
+
+.liang-seckill-timebar {
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+    padding: 0 10px 8px;
 }
 
 .liang-seckill-time {
     display: flex;
     align-items: center;
-    gap: 4px;
-    font-size: 12px;
-    color: var(--liang-text-sub);
+    gap: 3px;
+    font-size: 11px;
+    color: var(--liang-text-sec);
 }
 
 .liang-seckill-time b {
-    min-width: 20px;
+    min-width: 18px;
     padding: 1px 3px;
-    font-size: 12px;
-    color: #fff;
+    font-size: 10px;
+    color: #ffffff;
     text-align: center;
     background: var(--liang-text);
     border-radius: 3px;
@@ -281,12 +595,19 @@ em, i { font-style: normal; }
 .liang-seckill-list {
     display: grid;
     grid-template-columns: repeat(4, minmax(0, 1fr));
-    gap: 8px;
-    padding: 0 12px 12px;
+    gap: 6px;
+    padding: 0 8px 10px;
     overflow: hidden;
 }
 
 .liang-seckill-item {
+    min-width: 0;
+    display: flex;
+    flex-direction: column;
+}
+
+.liang-seckill-item a {
+    display: block;
     min-width: 0;
 }
 
@@ -294,100 +615,452 @@ em, i { font-style: normal; }
     width: 100%;
     aspect-ratio: 1 / 1;
     height: auto;
-    object-fit: cover;
+    object-fit: contain;
+    background: #f9f9fb;
     border-radius: 8px;
-    background: #f7f7f7;
+    padding: 4px;
 }
 
-.liang-seckill-item .liang-price {
+.liang-seckill-name {
     margin-top: 4px;
-    color: var(--liang-price);
-    font-weight: bold;
-}
-
-.liang-seckill-item .liang-price em { font-size: 12px; }
-.liang-seckill-item .liang-price strong { font-size: 16px; }
-.liang-seckill-item del { display: block; font-size: 11px; color: #bbb; }
-.liang-seckill-progress {
-    margin-top: 4px;
-    height: 14px;
-    line-height: 14px;
     font-size: 10px;
-    color: #fff;
+    color: #555;
+    white-space: nowrap;
+    overflow: hidden;
+    text-overflow: ellipsis;
+}
+
+.liang-seckill-item del {
+    display: block;
+    margin-top: 2px;
+    font-size: 10px;
+    color: #b5b5bd;
     text-align: center;
-    background: #ffe3ef;
+}
+
+.liang-seckill-progress {
+    margin-top: 3px;
+    height: 13px;
+    line-height: 13px;
+    font-size: 9px;
+    color: #7c1444;
+    text-align: center;
+    background: linear-gradient(90deg, #ffb4d3 var(--liang-progress, 0%), #fff0f6 var(--liang-progress, 0%));
     border-radius: 7px;
     overflow: hidden;
 }
 
-/* ---------- 商品卡片网格 ---------- */
+/* 联合频道卡（三大特卖瓷片 + 十宫格分类导航） */
+.liang-combo-card {
+    background: #ffffff;
+    margin: 8px 10px 0;
+    border-radius: 12px;
+    padding: 10px 8px 6px;
+}
+
+.liang-deal-channels {
+    display: grid;
+    grid-template-columns: repeat(3, minmax(0, 1fr));
+    gap: 6px;
+    padding-bottom: 10px;
+    border-bottom: 1px solid #f2f2f5;
+}
+
+.liang-deal-channels a {
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+    gap: 4px;
+    padding: 6px;
+    border-radius: 8px;
+    background: #faf9fb;
+    min-width: 0;
+}
+
+.liang-deal-copy {
+    flex: 1;
+    min-width: 0;
+}
+
+.liang-deal-copy h2 {
+    font-size: 13px;
+    font-weight: 800;
+    line-height: 1.15;
+    color: var(--liang-text);
+}
+
+.liang-deal-copy h2 span {
+    color: var(--liang-pink);
+}
+
+.liang-deal-copy p {
+    margin-top: 3px;
+    font-size: 10px;
+    color: #888;
+    white-space: nowrap;
+    overflow: hidden;
+    text-overflow: ellipsis;
+}
+
+.liang-deal-copy em {
+    display: block;
+    margin-top: 2px;
+    font-size: 11px;
+    font-weight: 700;
+    color: var(--liang-crimson);
+}
+
+.liang-deal-channels img {
+    width: 44px;
+    height: 44px;
+    object-fit: contain;
+    background: #ffffff;
+    border-radius: 6px;
+    padding: 2px;
+    flex-shrink: 0;
+}
+
+/* 十宫格金刚区导航（5列×2行） */
+.liang-nav {
+    display: flex;
+    flex-wrap: wrap;
+    padding: 10px 0 2px;
+}
+
+.liang-nav-item {
+    width: 20%;
+    margin-bottom: 10px;
+    text-align: center;
+    padding: 0 2px;
+}
+
+.liang-nav-item img {
+    width: 42px;
+    height: 42px;
+    margin: 0 auto;
+    border-radius: 50%;
+    object-fit: contain;
+    background: #f6f6fa;
+    padding: 4px;
+}
+
+.liang-nav-item p {
+    margin-top: 4px;
+    font-size: 11px;
+    color: #333;
+    white-space: nowrap;
+    overflow: hidden;
+    text-overflow: ellipsis;
+}
+
+/* 通用楼层标题 */
+.liang-floor {
+    scroll-margin-top: 96px;
+}
+
+.liang-floor-head {
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+    padding: 12px 12px 6px;
+}
+
+.liang-floor-head h2 {
+    display: flex;
+    align-items: center;
+    gap: 7px;
+    font-size: 16px;
+    font-weight: 700;
+    color: var(--liang-text);
+}
+
+.liang-floor-head h2::before {
+    content: "";
+    width: 4px;
+    height: 15px;
+    border-radius: 2px;
+    background: linear-gradient(180deg, var(--liang-crimson), var(--liang-pink));
+}
+
+.liang-floor-head a,
+.liang-floor-head span {
+    font-size: 12px;
+    color: var(--liang-text-sub);
+}
+
+/* 品牌特卖专场大图流（唯品会核心“品牌专场”模块） */
+.liang-brand-streams {
+    display: flex;
+    flex-direction: column;
+    gap: 10px;
+    padding: 4px 10px 0;
+}
+
+.liang-brand-stream-card {
+    display: block;
+    background: #ffffff;
+    border-radius: 12px;
+    overflow: hidden;
+    box-shadow: 0 2px 8px rgba(0, 0, 0, .03);
+}
+
+.liang-brand-cover {
+    position: relative;
+    height: 146px;
+    overflow: hidden;
+    background: #fcebf3;
+}
+
+.liang-brand-cover img {
+    width: 100%;
+    height: 100%;
+    object-fit: cover;
+}
+
+.liang-brand-badge {
+    position: absolute;
+    top: 10px;
+    left: 10px;
+    padding: 2px 8px;
+    border-radius: 10px;
+    font-size: 10px;
+    color: #ffffff;
+    background: rgba(0, 0, 0, .52);
+}
+
+.liang-brand-meta {
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+    gap: 10px;
+    padding: 10px 12px;
+}
+
+.liang-brand-meta-left {
+    flex: 1;
+    min-width: 0;
+}
+
+.liang-brand-meta-left h3 {
+    font-size: 14px;
+    font-weight: 700;
+    color: var(--liang-text);
+    white-space: nowrap;
+    overflow: hidden;
+    text-overflow: ellipsis;
+}
+
+.liang-brand-meta-left p {
+    margin-top: 2px;
+    font-size: 11px;
+    color: var(--liang-text-sub);
+}
+
+.liang-brand-meta-right {
+    flex-shrink: 0;
+    text-align: right;
+}
+
+.liang-brand-meta-right b {
+    display: block;
+    font-size: 14px;
+    color: var(--liang-pink);
+}
+
+.liang-brand-meta-right span {
+    font-size: 10px;
+    color: #999;
+}
+
+/* 商品双列瀑布流卡片 */
 .liang-goods {
     display: flex;
     flex-wrap: wrap;
     gap: 8px;
-    padding: 10px;
-    background: var(--liang-bg);
+    padding: 6px 10px 10px;
 }
 
 .liang-goods-card {
     position: relative;
     width: calc(50% - 4px);
-    background: #fff;
+    background: #ffffff;
     border-radius: 10px;
     overflow: hidden;
+    box-shadow: 0 1px 6px rgba(0, 0, 0, .03);
 }
 
 .liang-goods-card img {
     width: 100%;
-    height: 172px;
-    object-fit: cover;
-    background: #f7f7f7;
+    aspect-ratio: 1 / 1;
+    height: auto;
+    object-fit: contain;
+    background: #ffffff;
+    padding: 10px;
 }
 
-.liang-goods-info { padding: 8px 10px 12px; }
+.liang-goods-discount {
+    position: absolute;
+    top: 8px;
+    left: 0;
+    padding: 2px 7px;
+    font-size: 10px;
+    font-weight: 600;
+    color: #ffffff;
+    background: linear-gradient(90deg, var(--liang-crimson), var(--liang-pink));
+    border-radius: 0 10px 10px 0;
+}
+
+.liang-goods-info {
+    padding: 4px 10px 12px;
+}
 
 .liang-goods-brand {
-    font-size: 13px;
-    font-weight: bold;
+    font-size: 12px;
+    font-weight: 700;
     color: var(--liang-text);
+    overflow-wrap: anywhere;
+}
+
+.liang-goods-self {
+    display: inline-block;
+    margin-right: 4px;
+    padding: 0 4px;
+    font-size: 10px;
+    font-weight: 600;
+    line-height: 15px;
+    color: var(--liang-pink);
+    background: var(--liang-pink-bg);
+    border-radius: 3px;
+    vertical-align: middle;
 }
 
 .liang-goods-name {
-    margin-top: 2px;
+    margin-top: 3px;
     font-size: 12px;
-    color: var(--liang-text-sub);
-    display: -webkit-box;
-    -webkit-line-clamp: 1;      /* 单行溢出省略（实验预习考点） */
-    -webkit-box-orient: vertical;
+    color: var(--liang-text-sec);
+    white-space: nowrap;
     overflow: hidden;
     text-overflow: ellipsis;
-    white-space: nowrap;
 }
 
 .liang-goods-price {
     margin-top: 6px;
     display: flex;
     align-items: baseline;
-    gap: 6px;
+    flex-wrap: wrap;
+    gap: 4px;
     color: var(--liang-price);
 }
 
-.liang-goods-price em { font-size: 12px; }
-.liang-goods-price strong { font-size: 18px; }
-.liang-goods-price del { font-size: 11px; color: #bbb; }
-
-.liang-goods-discount {
-    position: absolute;
-    top: 8px;
-    left: 0;
-    padding: 2px 8px;
-    font-size: 11px;
-    color: #fff;
-    background: linear-gradient(90deg, var(--liang-pink), var(--liang-pink-light));
-    border-radius: 0 10px 10px 0;
+.liang-goods-price-tag {
+    font-size: 10px;
+    padding: 1px 4px;
+    border-radius: 3px;
+    background: var(--liang-pink-bg);
+    color: var(--liang-pink);
+    font-weight: 600;
 }
 
-/* ---------- 底部 tabbar ---------- */
+.liang-goods-price em { font-size: 12px; font-weight: 700; }
+.liang-goods-price strong { font-size: 18px; line-height: 1; font-weight: 800; }
+.liang-goods-price del { font-size: 11px; color: #b4b4bc; }
+
+/* 服务承诺条 */
+.liang-service-strip {
+    display: flex;
+    justify-content: space-around;
+    align-items: center;
+    gap: 6px;
+    padding: 11px 10px;
+    margin: 8px 10px 0;
+    background: #ffffff;
+    border-radius: 10px;
+    font-size: 11px;
+    color: #6d475a;
+}
+
+.liang-service-strip span {
+    display: flex;
+    align-items: center;
+    gap: 4px;
+}
+
+.liang-service-strip .liang-svg-icon {
+    color: var(--liang-pink);
+    font-size: 13px;
+}
+
+.liang-rights-banner {
+    width: calc(100% - 20px);
+    margin: 10px auto 0;
+    border-radius: 8px;
+    background: #ffffff;
+    padding: 6px;
+}
+
+/* 悬浮消息 / AI 导购圆钮与返回顶部 */
+.liang-float-msg {
+    position: fixed;
+    right: max(12px, calc(50% - 196px));
+    bottom: calc(114px + var(--liang-safe-bottom));
+    z-index: 150;
+    width: 42px;
+    height: 42px;
+    border-radius: 50%;
+    background: rgba(255, 255, 255, .96);
+    border: 1px solid #ececef;
+    box-shadow: 0 3px 10px rgba(0, 0, 0, .12);
+    display: flex;
+    flex-direction: column;
+    align-items: center;
+    justify-content: center;
+    color: #333;
+    font-size: 9px;
+    line-height: 1.2;
+}
+
+.liang-float-msg .iconfont {
+    font-size: 17px;
+    color: #222;
+}
+
+.liang-float-msg-dot {
+    position: absolute;
+    top: 4px;
+    right: 6px;
+    width: 7px;
+    height: 7px;
+    border-radius: 50%;
+    background: var(--liang-crimson);
+}
+
+.liang-backtop {
+    position: fixed;
+    right: max(12px, calc(50% - 196px));
+    bottom: calc(66px + var(--liang-safe-bottom));
+    z-index: 150;
+    width: 40px;
+    height: 40px;
+    border-radius: 50%;
+    background: rgba(255, 255, 255, .96);
+    border: 1px solid #e5e5ea;
+    box-shadow: 0 3px 10px rgba(0, 0, 0, .10);
+    color: #555;
+    font-size: 9px;
+    line-height: 1.1;
+    display: none;
+    flex-direction: column;
+    align-items: center;
+    justify-content: center;
+    gap: 1px;
+}
+
+.liang-backtop.liang-show { display: flex; }
+.liang-backtop .liang-svg-icon { font-size: 13px; }
+
+/* ============================================================
+   固定底部自适应宽度导航栏（iconfont SVG Symbol + 徽章 + 红点）
+   ============================================================ */
 .liang-tabbar {
     position: fixed;
     bottom: 0;
@@ -395,11 +1068,13 @@ em, i { font-style: normal; }
     transform: translateX(-50%);
     z-index: 200;
     display: flex;
+    align-items: stretch;
     width: 100%;
     max-width: 420px;
-    height: 54px;
-    background: #fff;
+    height: var(--liang-tab-height);
+    background: rgba(255, 255, 255, .98);
     border-top: 1px solid var(--liang-line);
+    padding-bottom: env(safe-area-inset-bottom);
 }
 
 .liang-tabbar a {
@@ -410,77 +1085,71 @@ em, i { font-style: normal; }
     justify-content: center;
     gap: 2px;
     font-size: 11px;
-    color: #666;
+    color: #555555;
     position: relative;
 }
 
-/* iconfont 下载原图保存在 img/icons，滤镜只统一显示颜色，不改变 SVG 路径。 */
-.liang-nav-icon {
-    display: block;
-    width: 22px;
-    height: 22px;
-    flex-shrink: 0;
-    object-fit: contain;
-    filter: brightness(0) saturate(100%);
-    opacity: .6;
+.liang-tabbar a.liang-active {
+    color: var(--liang-pink);
+    font-weight: 600;
 }
 
-.liang-tabbar a.liang-active .liang-nav-icon {
-    filter: brightness(0) saturate(100%) invert(16%) sepia(100%) saturate(5900%) hue-rotate(318deg) brightness(96%) contrast(110%);
-    opacity: 1;
+.liang-tab-iconwrap {
+    position: relative;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    width: 24px;
+    height: 24px;
 }
 
-.liang-tabbar a.liang-active { color: var(--liang-pink); }
+.liang-tab-svg {
+    width: 21px;
+    height: 21px;
+    fill: currentColor;
+}
 
 .liang-cart-badge {
     position: absolute;
-    top: 4px;
-    right: calc(50% - 20px);
+    top: -4px;
+    right: -10px;
     min-width: 16px;
     height: 16px;
     padding: 0 4px;
     font-size: 10px;
+    font-weight: 700;
     line-height: 16px;
-    color: #fff;
+    color: #ffffff;
     text-align: center;
-    background: var(--liang-red);
+    background: var(--liang-crimson);
     border-radius: 8px;
+    box-shadow: 0 0 0 1.5px #ffffff;
 }
 
-/* ---------- 返回顶部 ---------- */
-.liang-backtop {
-    position: fixed;
-    right: calc(50% - 195px);
-    bottom: 90px;
-    z-index: 150;
-    width: 38px;
-    height: 38px;
-    line-height: 14px;
-    text-align: center;
-    font-size: 10px;
-    color: #666;
-    background: rgba(255, 255, 255, .95);
-    border: 1px solid var(--liang-line);
+.liang-tab-dot {
+    position: absolute;
+    top: -1px;
+    right: -4px;
+    width: 7px;
+    height: 7px;
     border-radius: 50%;
-    box-shadow: 0 2px 8px rgba(0, 0, 0, .08);
-    display: none;
+    background: var(--liang-crimson);
+    box-shadow: 0 0 0 1.5px #ffffff;
 }
 
-.liang-backtop.liang-show { display: block; }
-
-/* ---------- Toast ---------- */
+/* ---------- Toast 提示 ---------- */
 .liang-toast {
     position: fixed;
     left: 50%;
     top: 45%;
     transform: translate(-50%, -50%);
     z-index: 999;
-    max-width: 70%;
+    max-width: 76%;
     padding: 10px 18px;
     font-size: 13px;
-    color: #fff;
+    color: #ffffff;
     text-align: center;
-    background: rgba(0, 0, 0, .75);
+    background: rgba(24, 24, 28, .82);
     border-radius: 8px;
     opacity: 0;
     transition: opacity .25s;
@@ -490,49 +1159,125 @@ em, i { font-style: normal; }
 .liang-toast.liang-show { opacity: 1; }
 
 /* ============================================================
-   分类页 category.html
+   2. 分类页 category.html —— 唯品会树状分类 + 品牌专场卡
    ============================================================ */
 .liang-category {
     display: flex;
-    background: #fff;
+    background: #ffffff;
     height: min(560px, calc(100svh - 150px));
     min-height: 300px;
 }
 
 .liang-category-aside {
     flex: 0 0 88px;
-    background: var(--liang-bg);
+    background: #f6f7f9;
     overflow-y: auto;
 }
 
 .liang-category-aside li {
-    height: 46px;
-    line-height: 46px;
+    height: 48px;
+    position: relative;
     text-align: center;
     font-size: 13px;
     color: #555;
-    border-left: 3px solid transparent;
+}
+
+.liang-category-aside button {
+    display: block;
+    width: 100%;
+    height: 100%;
+    color: inherit;
+    padding: 0 6px;
 }
 
 .liang-category-aside li.liang-active {
-    background: #fff;
+    background: #ffffff;
     color: var(--liang-pink);
-    font-weight: bold;
-    border-left-color: var(--liang-pink);
+    font-weight: 700;
 }
 
-.liang-category-content { flex: 1; min-width: 0; overflow-y: auto; overscroll-behavior: contain; }
+.liang-category-aside li.liang-active::before {
+    content: "";
+    position: absolute;
+    left: 0;
+    top: 14px;
+    bottom: 14px;
+    width: 3px;
+    border-radius: 0 2px 2px 0;
+    background: var(--liang-pink);
+}
 
-.liang-category-section { padding: 12px; }
+.liang-category-content {
+    flex: 1;
+    min-width: 0;
+    overflow-y: auto;
+    overscroll-behavior: contain;
+    background: #ffffff;
+}
+
+.liang-category-section {
+    padding: 12px;
+}
+
+.liang-category-section:last-child {
+    min-height: 100%;
+}
+
+.liang-cat-promo {
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+    padding: 10px 12px;
+    margin-bottom: 12px;
+    border-radius: 10px;
+    background: linear-gradient(100deg, #fff0f6, #fce7f3);
+    color: #9e1554;
+}
+
+.liang-cat-promo b {
+    display: block;
+    font-size: 13px;
+}
+
+.liang-cat-promo span {
+    font-size: 11px;
+    color: #b84a7c;
+}
+
+.liang-cat-promo-tag {
+    flex-shrink: 0;
+    padding: 2px 8px;
+    border-radius: 10px;
+    font-size: 10px;
+    font-weight: 700;
+    color: #ffffff;
+    background: var(--liang-pink);
+}
 
 .liang-category-section h3 {
     font-size: 14px;
-    margin-bottom: 10px;
+    font-weight: 700;
+    margin-bottom: 8px;
+    color: var(--liang-text);
 }
 
-.liang-category-group + .liang-category-group { margin-top: 22px; }
-.liang-category-group h4 { display: flex; align-items: center; justify-content: space-between; font-size: 12px; color: #555; margin: 14px 0 10px; }
-.liang-category-group h4 span { font-size: 10px; color: #999; font-weight: normal; }
+.liang-category-group + .liang-category-group { margin-top: 18px; }
+
+.liang-category-group h4 {
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+    font-size: 12px;
+    font-weight: 700;
+    color: #333;
+    margin: 10px 0 8px;
+}
+
+.liang-category-group h4 span {
+    font-size: 10px;
+    color: #999;
+    font-weight: 400;
+}
 
 .liang-category-grid {
     display: flex;
@@ -547,151 +1292,500 @@ em, i { font-style: normal; }
 
 .liang-category-grid img {
     width: 100%;
-    height: 62px;
-    object-fit: cover;
+    height: 64px;
+    object-fit: contain;
+    background: #f9f9fb;
     border-radius: 8px;
-    background: #f7f7f7;
+    padding: 4px;
 }
 
 .liang-category-grid p {
     margin-top: 4px;
     font-size: 11px;
-    color: #666;
+    line-height: 1.4;
+    min-height: 30px;
+    color: #555;
 }
 
 /* ============================================================
-   商品详情页 detail.html
+   3. 唯品快抢 seckill.html —— 时间轴 Tab + 左图右文抢购卡片
    ============================================================ */
+.liang-seckill-hero {
+    background: linear-gradient(135deg, #ff1163, #f10180);
+    color: #ffffff;
+}
+
+.liang-seckill-broadcast {
+    display: flex;
+    align-items: center;
+    gap: 6px;
+    margin: 0 12px 8px;
+    padding: 5px 10px;
+    border-radius: 14px;
+    background: rgba(255, 255, 255, .16);
+    font-size: 11px;
+    color: #fff8fa;
+}
+
+.liang-seckill-broadcast .iconfont {
+    font-size: 14px;
+    color: #ffe48f;
+}
+
+.liang-seckill-timeline {
+    display: flex;
+    align-items: stretch;
+    padding: 4px 6px 8px;
+    gap: 4px;
+}
+
+.liang-seckill-slot {
+    flex: 1;
+    min-width: 0;
+    text-align: center;
+    padding: 6px 2px;
+    border-radius: 8px;
+    color: rgba(255, 255, 255, .82);
+}
+
+.liang-seckill-slot b {
+    display: block;
+    font-size: 14px;
+    line-height: 1.2;
+}
+
+.liang-seckill-slot span {
+    display: block;
+    font-size: 10px;
+    margin-top: 2px;
+}
+
+.liang-seckill-slot.liang-active {
+    background: #ffffff;
+    color: var(--liang-pink);
+    box-shadow: 0 2px 8px rgba(150, 0, 62, .22);
+}
+
+.liang-seckill-countdown-bar {
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+    padding: 10px 12px;
+    background: #ffffff;
+    border-bottom: 1px solid var(--liang-line);
+    font-size: 12px;
+    color: #444;
+}
+
+.liang-seckill-cards {
+    display: flex;
+    flex-direction: column;
+    gap: 10px;
+    padding: 10px;
+}
+
+.liang-seckill-card {
+    position: relative;
+    display: flex;
+    align-items: stretch;
+    gap: 12px;
+    padding: 10px;
+    background: #ffffff;
+    border-radius: 12px;
+    box-shadow: 0 2px 8px rgba(0, 0, 0, .03);
+}
+
+.liang-seckill-card-thumb {
+    position: relative;
+    flex: 0 0 104px;
+    width: 104px;
+    height: 104px;
+    border-radius: 8px;
+    background: #fafafa;
+    overflow: hidden;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+}
+
+.liang-seckill-card-thumb img {
+    width: 100%;
+    height: 100%;
+    object-fit: contain;
+    padding: 6px;
+}
+
+.liang-seckill-card-body {
+    flex: 1;
+    min-width: 0;
+    display: flex;
+    flex-direction: column;
+    justify-content: space-between;
+}
+
+.liang-seckill-card-title {
+    font-size: 13px;
+    font-weight: 700;
+    color: var(--liang-text);
+    line-height: 1.35;
+}
+
+.liang-seckill-card-sub {
+    margin-top: 2px;
+    font-size: 12px;
+    color: var(--liang-text-sec);
+}
+
+.liang-seckill-card-foot {
+    display: flex;
+    align-items: flex-end;
+    justify-content: space-between;
+    gap: 8px;
+    margin-top: 6px;
+}
+
+.liang-seckill-card-cta {
+    flex-shrink: 0;
+    padding: 6px 12px;
+    border-radius: 16px;
+    font-size: 12px;
+    font-weight: 700;
+    color: #ffffff;
+    background: linear-gradient(90deg, var(--liang-crimson), var(--liang-pink));
+}
+
+/* ============================================================
+   4. 商品详情页 detail.html —— PDP 唯品特卖风格 + AI 导购
+   ============================================================ */
+.liang-detail-nav {
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    gap: 16px;
+    font-size: 13px;
+    color: #666;
+}
+
+.liang-detail-nav a.liang-active {
+    color: var(--liang-pink);
+    font-weight: 700;
+}
+
 .liang-detail-gallery {
     position: relative;
-    background: #fff;
+    background: #ffffff;
 }
 
 .liang-detail-mainimg {
     width: 100%;
-    height: 380px;
-    object-fit: cover;
+    aspect-ratio: 1 / 1;
+    height: auto;
+    object-fit: contain;
+    background: #ffffff;
+    padding: 18px;
+}
+
+.liang-gallery-index {
+    position: absolute;
+    right: 12px;
+    bottom: 78px;
+    padding: 2px 9px;
+    border-radius: 10px;
+    font-size: 11px;
+    color: #ffffff;
+    background: rgba(0, 0, 0, .48);
 }
 
 .liang-detail-thumbs {
+    min-height: 73px;
     display: flex;
     gap: 8px;
-    padding: 10px 12px;
+    padding: 8px 12px 12px;
+    overflow-x: auto;
+    border-top: 1px solid #f4f4f6;
 }
+
+.liang-detail-thumbs button {
+    flex-shrink: 0;
+}
+
+.liang-detail-mainimg:not([src]), .liang-gallery-index:empty,
+.liang-detail-tag:empty, .liang-detail-price:has(#liangPrice:empty) { visibility: hidden; }
 
 .liang-detail-thumbs img {
-    width: 56px;
-    height: 56px;
-    object-fit: cover;
+    width: 52px;
+    height: 52px;
+    object-fit: contain;
+    background: #ffffff;
     border-radius: 6px;
-    border: 2px solid transparent;
-    cursor: pointer;
+    border: 1.5px solid #ececef;
+    padding: 2px;
 }
 
-.liang-detail-thumbs img.liang-active { border-color: var(--liang-pink); }
+.liang-detail-thumbs img.liang-active {
+    border-color: var(--liang-pink);
+}
 
-.liang-detail-info { background: #fff; padding: 12px; }
+/* 唯品红大字报特卖价格通栏 */
+.liang-detail-price-bar {
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+    gap: 8px;
+    padding: 10px 14px;
+    background: linear-gradient(90deg, #ff1163, #f10180 65%, #ff3e8d);
+    color: #ffffff;
+}
 
 .liang-detail-price {
     display: flex;
     align-items: baseline;
-    gap: 8px;
-    color: var(--liang-price);
+    flex-wrap: wrap;
+    gap: 6px;
 }
 
-.liang-detail-price em { font-size: 14px; }
-.liang-detail-price strong { font-size: 26px; }
-.liang-detail-price del { color: #999; font-size: 12px; }
+.liang-detail-price-badge {
+    font-size: 11px;
+    font-weight: 600;
+    padding: 1px 6px;
+    border-radius: 4px;
+    background: rgba(255, 255, 255, .2);
+}
+
+.liang-detail-price em { font-size: 14px; font-weight: 700; }
+.liang-detail-price strong { font-size: 28px; line-height: 1; font-weight: 800; }
+.liang-detail-price del { color: rgba(255, 255, 255, .75); font-size: 12px; }
 
 .liang-detail-tag {
     display: inline-block;
-    margin-left: auto;
-    padding: 2px 8px;
+    padding: 2px 7px;
     font-size: 11px;
-    color: #fff;
-    background: var(--liang-pink);
-    border-radius: 10px;
+    font-weight: 700;
+    color: var(--liang-pink);
+    background: #ffffff;
+    border-radius: 9px;
 }
 
-.liang-detail-name { margin-top: 6px; font-size: 16px; font-weight: bold; line-height: 1.45; }
-.liang-detail-desc { margin-top: 4px; font-size: 12px; color: var(--liang-text-sub); }
+.liang-detail-flash {
+    flex-shrink: 0;
+    text-align: right;
+    font-size: 11px;
+    color: #ffeaf2;
+}
+
+.liang-detail-flash .liang-svg-icon {
+    font-size: 14px;
+    margin-right: 2px;
+}
+
+/* 黑金 SVIP 引导条 */
+.liang-detail-svip {
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+    gap: 8px;
+    padding: 9px 14px;
+    background: linear-gradient(90deg, #332925, #1e1917);
+    color: var(--liang-svip-gold);
+    font-size: 12px;
+}
+
+.liang-detail-svip-left {
+    display: flex;
+    align-items: center;
+    gap: 6px;
+    min-width: 0;
+}
+
+.liang-detail-svip-cta {
+    flex-shrink: 0;
+    padding: 2px 9px;
+    border-radius: 10px;
+    font-size: 11px;
+    font-weight: 700;
+    color: #2b211a;
+    background: linear-gradient(90deg, #f8e0b2, #e9bb73);
+}
+
+.liang-detail-info {
+    background: #ffffff;
+    padding: 12px 14px;
+}
+
+.liang-detail-labels {
+    display: flex;
+    align-items: center;
+    gap: 6px;
+    margin-bottom: 6px;
+}
+
+.liang-label-pink {
+    font-size: 10px;
+    font-weight: 700;
+    padding: 1px 6px;
+    border-radius: 4px;
+    color: #ffffff;
+    background: var(--liang-pink);
+}
+
+.liang-label-light {
+    font-size: 10px;
+    padding: 1px 6px;
+    border-radius: 4px;
+    color: var(--liang-pink);
+    background: var(--liang-pink-bg);
+}
+
+.liang-detail-name {
+    font-size: 16px;
+    font-weight: 700;
+    line-height: 1.45;
+    color: var(--liang-text);
+}
+
+.liang-detail-desc {
+    margin-top: 5px;
+    font-size: 12px;
+    line-height: 1.5;
+    color: var(--liang-text-sub);
+}
 
 .liang-detail-service {
     display: flex;
-    gap: 14px;
+    flex-wrap: wrap;
+    gap: 10px 14px;
     margin-top: 10px;
     padding-top: 10px;
     border-top: 1px solid var(--liang-line);
-    font-size: 12px;
-    color: #666;
+    font-size: 11px;
+    color: #555;
 }
 
-.liang-detail-service span::before { content: "✓ "; color: var(--liang-pink); }
+.liang-detail-service span {
+    display: flex;
+    align-items: center;
+    gap: 3px;
+}
+
+.liang-detail-service .liang-svg-icon {
+    color: var(--liang-pink);
+    font-size: 13px;
+}
 
 .liang-detail-block {
-    margin-top: 10px;
-    background: #fff;
-    padding: 12px;
+    margin-top: 8px;
+    background: #ffffff;
+    padding: 12px 14px;
+    scroll-margin-top: 52px;
 }
 
 .liang-detail-row {
     display: flex;
     justify-content: space-between;
     align-items: center;
+    gap: 8px;
     font-size: 13px;
-    color: #555;
+    color: #333;
 }
 
-.liang-detail-row .liang-arrow { color: #ccc; }
+.liang-detail-row-title {
+    display: flex;
+    align-items: center;
+    gap: 6px;
+    font-weight: 700;
+}
 
-.liang-detail-specs { display: flex; flex-wrap: wrap; gap: 8px; margin-top: 10px; }
+.liang-detail-row-title .iconfont {
+    color: var(--liang-pink);
+    font-size: 16px;
+}
+
+.liang-cell-extra {
+    margin-left: auto;
+    font-size: 12px;
+    color: var(--liang-text-sub);
+}
+
+.liang-detail-specs {
+    display: flex;
+    flex-wrap: wrap;
+    gap: 8px;
+    margin-top: 10px;
+}
 
 .liang-detail-specs button {
     padding: 6px 14px;
     font-size: 12px;
-    color: #444;
-    background: #f4f4f4;
-    border: 1px solid #eee;
-    border-radius: 14px;
+    color: #333;
+    background: #f5f5f7;
+    border: 1px solid #e6e6eb;
+    border-radius: 15px;
 }
 
 .liang-detail-specs button.liang-active {
     color: var(--liang-pink);
-    background: #fff0f7;
+    font-weight: 600;
+    background: var(--liang-pink-bg);
     border-color: var(--liang-pink);
 }
 
 .liang-detail-count {
     display: flex;
     align-items: center;
+    justify-content: space-between;
     gap: 12px;
     margin-top: 12px;
+    padding-top: 12px;
+    border-top: 1px solid #f4f4f6;
     font-size: 13px;
-    color: #555;
+    color: #444;
 }
 
 .liang-detail-count-box {
     display: flex;
     align-items: center;
-    border: 1px solid #ddd;
-    border-radius: 4px;
+    border: 1px solid #dcdce2;
+    border-radius: 15px;
     overflow: hidden;
 }
 
 .liang-detail-count-box button {
     width: 28px;
-    height: 28px;
-    font-size: 16px;
-    color: #555;
-    background: #f7f7f7;
+    height: 26px;
+    font-size: 15px;
+    color: #444;
+    background: #f7f7fa;
 }
 
 .liang-detail-count-box span {
-    min-width: 36px;
-    height: 28px;
-    line-height: 28px;
+    min-width: 34px;
+    height: 26px;
+    line-height: 26px;
     text-align: center;
     font-size: 13px;
+    font-weight: 600;
+}
+
+/* 保留的 AI 导购评价入口美化 */
+.liang-ai-entries {
+    display: grid;
+    grid-template-columns: repeat(2, minmax(0, 1fr));
+    gap: 8px;
+    margin: 10px 0 6px;
+}
+
+.liang-ai-entries a {
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    gap: 5px;
+    padding: 8px 10px;
+    border-radius: 10px;
+    font-size: 12px;
+    font-weight: 700;
+    color: var(--liang-pink);
+    background: linear-gradient(120deg, #fff2f8, #fce8f4);
+    border: 1px solid #f9cbe0;
 }
 
 .liang-detail-reviews li {
@@ -708,18 +1802,80 @@ em, i { font-style: normal; }
     height: 28px;
     line-height: 28px;
     text-align: center;
-    font-size: 13px;
-    color: #fff;
-    background: var(--liang-pink-light);
+    font-size: 12px;
+    font-weight: 700;
+    color: #ffffff;
+    background: linear-gradient(135deg, var(--liang-pink), var(--liang-pink-light));
     border-radius: 50%;
 }
 
 .liang-review-user b { font-size: 13px; }
-.liang-review-user time { font-size: 11px; color: #bbb; }
-.liang-review-stars { color: var(--liang-pink); font-size: 12px; }
-.liang-review-text { margin-top: 6px; font-size: 13px; color: #444; line-height: 1.5; }
+.liang-review-user time { font-size: 11px; color: #b4b4bc; margin-left: auto; }
+.liang-review-stars { color: var(--liang-pink); font-size: 12px; margin-top: 4px; }
+.liang-review-text { margin-top: 4px; font-size: 13px; color: #444; line-height: 1.5; }
 
-/* 规格弹层 */
+/* 详情页吸底操作栏（三图标 + 双色胶囊按钮） */
+.liang-detail-bar {
+    position: fixed;
+    left: 50%;
+    bottom: 0;
+    transform: translateX(-50%);
+    z-index: 200;
+    display: flex;
+    align-items: center;
+    width: 100%;
+    max-width: 420px;
+    height: var(--liang-tab-height);
+    padding: 0 8px var(--liang-safe-bottom) 4px;
+    background: #ffffff;
+    border-top: 1px solid var(--liang-line);
+}
+
+.liang-detail-bar .liang-bar-icon {
+    position: relative;
+    flex: 0 0 46px;
+    display: flex;
+    flex-direction: column;
+    align-items: center;
+    justify-content: center;
+    gap: 2px;
+    font-size: 10px;
+    color: #555;
+}
+
+.liang-detail-bar .liang-bar-icon .liang-svg-icon,
+.liang-detail-bar .liang-bar-icon .iconfont {
+    font-size: 19px;
+}
+
+.liang-detail-bar .liang-cart-badge {
+    top: -2px;
+    right: 2px;
+}
+
+.liang-bar-cart {
+    flex: 1;
+    height: 38px;
+    margin-left: 6px;
+    color: var(--liang-pink);
+    font-size: 13px;
+    font-weight: 700;
+    background: #fff0f6;
+    border: 1px solid #f9bfd8;
+    border-radius: 19px 0 0 19px;
+}
+
+.liang-bar-buy {
+    flex: 1;
+    height: 38px;
+    color: #ffffff;
+    font-size: 13px;
+    font-weight: 700;
+    background: linear-gradient(90deg, var(--liang-crimson), var(--liang-pink));
+    border-radius: 0 19px 19px 0;
+}
+
+/* 通用底部抽屉弹层 */
 .liang-sheet-mask {
     position: fixed;
     inset: 0;
@@ -740,9 +1896,11 @@ em, i { font-style: normal; }
     z-index: 310;
     width: 100%;
     max-width: 420px;
-    background: #fff;
-    border-radius: 14px 14px 0 0;
-    padding: 14px 14px calc(14px + 54px);
+    max-height: 88vh;
+    overflow-y: auto;
+    background: #ffffff;
+    border-radius: 16px 16px 0 0;
+    padding: 16px 16px calc(26px + var(--liang-safe-bottom));
     transition: transform .28s ease;
     visibility: hidden;
 }
@@ -751,100 +1909,92 @@ em, i { font-style: normal; }
 
 .liang-sheet-close {
     position: absolute;
-    top: 10px;
+    top: 12px;
     right: 12px;
     font-size: 18px;
     color: #999;
-}
-
-.liang-sheet-btns {
-    position: fixed;
-    left: 50%;
-    bottom: 0;
-    transform: translateX(-50%);
-    z-index: 310;
-    display: none;
-    width: 100%;
-    max-width: 420px;
-    height: 54px;
-}
-
-.liang-sheet-btns { display: none; }
-
-.liang-detail-bar {
-    position: fixed;
-    left: 50%;
-    bottom: 0;
-    transform: translateX(-50%);
-    z-index: 200;
-    display: flex;
-    width: 100%;
-    max-width: 420px;
-    height: 54px;
-    background: #fff;
-    border-top: 1px solid var(--liang-line);
-}
-
-.liang-detail-bar .liang-bar-icon {
-    flex: 0 0 56px;
-    display: flex;
-    flex-direction: column;
-    align-items: center;
-    justify-content: center;
-    gap: 1px;
-    font-size: 10px;
-    color: #666;
-}
-
-.liang-detail-bar .liang-bar-icon .liang-nav-icon { width: 20px; height: 20px; }
-
-.liang-bar-cart {
-    flex: 1;
-    margin: 8px 4px;
-    color: #fff;
-    font-size: 14px;
-    background: linear-gradient(90deg, #ffb03a, #ff8b26);
-    border-radius: 22px;
-}
-
-.liang-bar-buy {
-    flex: 1;
-    margin: 8px 10px 8px 4px;
-    color: #fff;
-    font-size: 14px;
-    background: linear-gradient(90deg, var(--liang-pink), var(--liang-pink-light));
-    border-radius: 22px;
+    padding: 4px;
 }
 
 /* ============================================================
-   购物车 cart.html
+   5. 购物车 cart.html —— 满88免邮提示 + 自营仓分组 + 结算栏
    ============================================================ */
-.liang-cart-list { padding: 10px; }
+.liang-cart-ship-bar {
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+    gap: 8px;
+    padding: 9px 12px;
+    background: #fff5f9;
+    border-bottom: 1px solid #fde1ee;
+    font-size: 12px;
+    color: #8f1d51;
+}
+
+.liang-cart-ship-bar a {
+    flex-shrink: 0;
+    color: var(--liang-pink);
+    font-weight: 700;
+}
+
+.liang-cart-shop-head {
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+    margin: 10px 10px 0;
+    padding: 10px 12px;
+    background: #ffffff;
+    border-radius: 12px 12px 0 0;
+    border-bottom: 1px solid #f4f4f7;
+    font-size: 13px;
+    font-weight: 700;
+}
+
+.liang-cart-shop-head[hidden],
+.liang-cart-ship-bar[hidden] {
+    display: none;
+}
+
+.liang-cart-list {
+    padding: 0 10px 10px;
+}
 
 .liang-cart-empty {
-    padding: 80px 0;
+    padding: 76px 16px;
     text-align: center;
     color: var(--liang-text-sub);
 }
 
-.liang-cart-empty svg { width: 64px; height: 64px; margin: 0 auto 12px; }
+.liang-cart-empty .liang-svg-icon {
+    font-size: 54px;
+    color: #d6d6de;
+    margin-bottom: 12px;
+}
 
 .liang-cart-item {
     display: flex;
     align-items: center;
     gap: 10px;
-    background: #fff;
-    border-radius: 10px;
-    padding: 10px;
-    margin-bottom: 8px;
+    background: #ffffff;
+    padding: 12px;
+    border-bottom: 1px solid #f4f4f7;
+}
+
+.liang-cart-item:first-child {
+    border-radius: 0;
+}
+
+.liang-cart-item:last-child {
+    border-bottom: 0;
+    border-radius: 0 0 12px 12px;
 }
 
 .liang-cart-check {
-    width: 18px;
-    height: 18px;
+    width: 19px;
+    height: 19px;
     flex-shrink: 0;
     appearance: none;
-    border: 1px solid #ccc;
+    border: 1.5px solid #c8c8d0;
     border-radius: 50%;
     position: relative;
     cursor: pointer;
@@ -859,24 +2009,39 @@ em, i { font-style: normal; }
     content: "✓";
     position: absolute;
     inset: 0;
-    color: #fff;
+    color: #ffffff;
     font-size: 12px;
+    font-weight: 700;
     text-align: center;
     line-height: 17px;
 }
 
 .liang-cart-item img {
-    width: 76px;
-    height: 76px;
-    object-fit: cover;
+    width: 78px;
+    height: 78px;
+    object-fit: contain;
     border-radius: 8px;
-    background: #f7f7f7;
+    background: #f9f9fb;
+    padding: 4px;
     flex-shrink: 0;
 }
 
 .liang-cart-body { flex: 1; min-width: 0; }
-.liang-cart-body h4 { font-size: 13px; font-weight: bold; }
-.liang-cart-spec { font-size: 11px; color: #999; margin-top: 2px; }
+.liang-cart-body h4 { font-size: 13px; font-weight: 700; color: var(--liang-text); }
+
+.liang-cart-spec {
+    display: inline-block;
+    max-width: 100%;
+    margin-top: 4px;
+    padding: 2px 8px;
+    border-radius: 4px;
+    background: #f5f5f7;
+    font-size: 11px;
+    color: #777;
+    white-space: nowrap;
+    overflow: hidden;
+    text-overflow: ellipsis;
+}
 
 .liang-cart-price-row {
     display: flex;
@@ -885,52 +2050,54 @@ em, i { font-style: normal; }
     margin-top: 8px;
 }
 
-.liang-cart-price { color: var(--liang-price); font-weight: bold; }
+.liang-cart-price { color: var(--liang-price); font-weight: 800; font-size: 16px; }
 .liang-cart-price em { font-size: 12px; }
 
 .liang-cart-count-box {
     display: flex;
     align-items: center;
-    border: 1px solid #e3e3e3;
-    border-radius: 4px;
+    border: 1px solid #e3e3e8;
+    border-radius: 13px;
+    overflow: hidden;
 }
 
 .liang-cart-count-box button {
     width: 24px;
     height: 24px;
     font-size: 14px;
-    color: #666;
-    background: #f7f7f7;
+    color: #555;
+    background: #f7f7fa;
 }
 
 .liang-cart-count-box span {
-    min-width: 30px;
+    min-width: 28px;
     line-height: 24px;
     text-align: center;
     font-size: 12px;
+    font-weight: 600;
 }
 
 .liang-cart-del {
     flex-shrink: 0;
     align-self: flex-start;
-    font-size: 16px;
-    color: #ccc;
-    padding: 2px;
+    font-size: 15px;
+    color: #b4b4be;
+    padding: 4px;
 }
 
 .liang-cart-footer {
     position: fixed;
     left: 50%;
-    bottom: 54px;
+    bottom: var(--liang-tab-height);
     transform: translateX(-50%);
     z-index: 190;
     display: flex;
     align-items: center;
     width: 100%;
     max-width: 420px;
-    height: 50px;
+    height: 52px;
     padding: 0 12px;
-    background: #fff;
+    background: #ffffff;
     border-top: 1px solid var(--liang-line);
     font-size: 13px;
 }
@@ -939,95 +2106,194 @@ em, i { font-style: normal; }
     display: flex;
     align-items: center;
     gap: 6px;
-    color: #666;
+    color: #555;
+    cursor: pointer;
 }
 
 .liang-cart-total { flex: 1; text-align: right; color: #333; }
 .liang-cart-total b { color: var(--liang-price); font-size: 17px; }
 
 .liang-cart-settle {
-    margin-left: 12px;
-    width: 110px;
+    margin-left: 10px;
+    min-width: 106px;
     height: 36px;
-    color: #fff;
-    font-size: 14px;
-    background: linear-gradient(90deg, var(--liang-pink), var(--liang-pink-light));
+    padding: 0 14px;
+    color: #ffffff;
+    font-size: 13px;
+    font-weight: 700;
+    background: linear-gradient(90deg, var(--liang-crimson), var(--liang-pink));
     border-radius: 18px;
 }
 
 /* ============================================================
-   我的 / 个人设置 profile.html settings.html
+   6. 个人中心 profile.html & 设置 settings.html
    ============================================================ */
+.liang-profile-top {
+    background: linear-gradient(150deg, #ffe2ef 0%, #fff0f7 56%, #f3f4f6 100%);
+    padding: 16px 14px 44px;
+}
+
 .liang-profile-head {
     display: flex;
     align-items: center;
-    gap: 14px;
-    padding: 22px 16px;
-    background: linear-gradient(120deg, var(--liang-pink), #ff5bac);
-    color: #fff;
+    gap: 12px;
+    color: var(--liang-text);
 }
 
 .liang-profile-avatar {
-    width: 62px;
-    height: 62px;
+    width: 58px;
+    height: 58px;
     border-radius: 50%;
-    border: 2px solid rgba(255, 255, 255, .8);
+    border: 2px solid #ffffff;
+    box-shadow: 0 2px 8px rgba(241, 1, 128, .16);
     object-fit: cover;
-    background: #fff;
+    background: #ffffff;
+    flex-shrink: 0;
 }
 
-.liang-profile-name { font-size: 17px; font-weight: bold; }
-.liang-profile-sign { margin-top: 4px; font-size: 12px; opacity: .85; }
+.liang-profile-info {
+    flex: 1;
+    min-width: 0;
+}
+
+.liang-profile-name {
+    font-size: 17px;
+    font-weight: 700;
+    color: var(--liang-text);
+}
+
+.liang-profile-sign {
+    margin-top: 3px;
+    font-size: 12px;
+    color: #7a5c6c;
+}
 
 .liang-profile-level {
-    margin-left: auto;
-    padding: 4px 10px;
+    flex-shrink: 0;
+    padding: 5px 11px;
     font-size: 11px;
-    background: rgba(0, 0, 0, .18);
-    border-radius: 12px;
+    font-weight: 600;
+    color: #ffffff;
+    background: linear-gradient(90deg, var(--liang-pink), var(--liang-rose));
+    border-radius: 14px;
 }
 
-.liang-order-nav {
+/* 黑金 SVIP 超级会员叠压卡片 */
+.liang-svip-card {
     display: flex;
-    background: #fff;
-    padding: 14px 0;
+    align-items: center;
+    justify-content: space-between;
+    gap: 10px;
+    margin: -30px 10px 0;
+    padding: 12px 14px;
+    border-radius: 12px;
+    background: linear-gradient(115deg, #3b302b, #231c19);
+    color: var(--liang-svip-gold);
+    box-shadow: 0 4px 14px rgba(35, 28, 25, .18);
 }
 
-.liang-order-nav a {
-    flex: 1;
-    text-align: center;
-    font-size: 12px;
-    color: #555;
+.liang-svip-card h2 {
+    display: flex;
+    align-items: center;
+    gap: 6px;
+    font-size: 14px;
+    font-weight: 700;
 }
 
-.liang-order-nav a svg {
-    width: 24px;
-    height: 24px;
-    margin: 0 auto 4px;
-    display: block;
+.liang-svip-card p {
+    margin-top: 3px;
+    font-size: 11px;
+    color: rgba(245, 211, 153, .82);
+}
+
+.liang-svip-card a {
+    flex-shrink: 0;
+    padding: 5px 11px;
+    border-radius: 14px;
+    font-size: 11px;
+    font-weight: 700;
+    color: #2b211a;
+    background: linear-gradient(90deg, #fae2b6, #e6b86a);
 }
 
 .liang-profile-assets {
     display: flex;
     text-align: center;
-    background: #fff;
-    margin-top: 10px;
-    padding: 14px 0;
+    background: #ffffff;
+    margin: 10px 10px 0;
+    border-radius: 12px;
+    padding: 12px 0;
 }
 
 .liang-profile-assets div { flex: 1; }
-.liang-profile-assets b { display: block; font-size: 17px; }
-.liang-profile-assets span { font-size: 12px; color: var(--liang-text-sub); }
-
-.liang-profile-img {
-    display: block;
-    width: 100%;
-    margin-top: 10px;
-}
+.liang-profile-assets b { display: block; font-size: 16px; color: var(--liang-text); }
+.liang-profile-assets span { font-size: 11px; color: var(--liang-text-sub); }
 
 .liang-cell-group {
-    margin-top: 10px;
-    background: #fff;
+    margin: 10px 10px 0;
+    background: #ffffff;
+    border-radius: 12px;
+    overflow: hidden;
+}
+
+.liang-order-nav {
+    display: flex;
+    background: #ffffff;
+    padding: 12px 4px;
+}
+
+.liang-order-nav button {
+    flex: 1;
+    display: flex;
+    flex-direction: column;
+    align-items: center;
+    gap: 5px;
+    font-size: 11px;
+    color: #444;
+}
+
+.liang-order-nav button .liang-svg-icon {
+    font-size: 22px;
+    color: #333;
+}
+
+.liang-orders-panel {
+    background: #ffffff;
+    margin: 10px 10px 0;
+    border-radius: 12px;
+    padding-bottom: 10px;
+    scroll-margin-top: 10px;
+}
+
+.liang-orders-panel[hidden] { display: none; }
+
+.liang-order-card {
+    padding: 12px;
+    margin: 0 10px 8px;
+    border: 1px solid var(--liang-line);
+    border-radius: 8px;
+    font-size: 12px;
+}
+
+.liang-order-product {
+    display: flex;
+    align-items: center;
+    gap: 10px;
+    padding: 6px 0;
+}
+
+.liang-order-product img {
+    width: 44px;
+    height: 44px;
+    object-fit: contain;
+    background: #f8f8fa;
+    border-radius: 6px;
+}
+
+.liang-order-card small {
+    color: #888;
+    display: block;
+    margin-top: 4px;
 }
 
 .liang-cell {
@@ -1038,18 +2304,18 @@ em, i { font-style: normal; }
     padding: 0 14px;
     font-size: 14px;
     color: #333;
-    border-bottom: 1px solid var(--liang-line);
+    border-bottom: 1px solid #f4f4f6;
 }
 
 .liang-cell:last-child { border-bottom: 0; }
-.liang-cell svg { width: 20px; height: 20px; flex-shrink: 0; }
-.liang-cell .liang-arrow { margin-left: auto; color: #ccc; }
-.liang-cell .liang-cell-extra { margin-left: auto; font-size: 12px; color: #999; }
+.liang-cell .liang-svg-icon { font-size: 18px; }
+.liang-cell .liang-arrow { margin-left: auto; color: #ccc; font-size: 13px; }
 
 /* 个人设置表单 */
 .liang-form {
-    margin-top: 10px;
-    background: #fff;
+    margin: 10px 10px 0;
+    background: #ffffff;
+    border-radius: 12px;
     padding: 0 14px;
 }
 
@@ -1058,82 +2324,139 @@ em, i { font-style: normal; }
     align-items: center;
     gap: 10px;
     min-height: 52px;
-    border-bottom: 1px solid var(--liang-line);
+    border-bottom: 1px solid #f2f2f5;
     font-size: 14px;
 }
 
 .liang-form-item:last-child { border-bottom: 0; }
-.liang-form-item label { flex: 0 0 76px; color: #555; }
-.liang-form-item input[type="text"] { flex: 1; height: 100%; color: #333; background: transparent; }
-.liang-form-item input::placeholder { color: #bbb; }
+.liang-form-item label { flex: 0 0 74px; color: #555; font-size: 13px; }
+.liang-form-item input, .liang-form-item select, .liang-form-item textarea {
+    flex: 1;
+    min-width: 0;
+    max-width: 100%;
+    color: #222;
+    background: transparent;
+}
+.liang-form-item input::placeholder, .liang-form-item textarea::placeholder { color: #bbb; }
 
-.liang-form-radio-group { display: flex; gap: 18px; }
+.liang-form-radio-group { display: flex; gap: 16px; }
+.liang-form-radio-group label { flex: none; display: flex; align-items: center; gap: 4px; color: #333; }
 
-.liang-avatar-picker { display: flex; align-items: center; gap: 10px; }
+.liang-avatar-picker {
+    display: flex;
+    align-items: center;
+    flex-wrap: wrap;
+    gap: 10px;
+    padding: 10px 0;
+    min-width: 0;
+}
 
 .liang-avatar-picker img {
-    width: 52px;
-    height: 52px;
+    width: 42px;
+    height: 42px;
     border-radius: 50%;
-    object-fit: cover;
-    border: 2px solid #fff;
+    object-fit: contain;
+    background: #ffffff;
+    border: 2px solid #ffffff;
     outline: 1px solid #ddd;
     cursor: pointer;
 }
 
+.liang-avatar-picker img[hidden] { display: none; }
 .liang-avatar-picker img.liang-active { outline: 2px solid var(--liang-pink); }
 
 .liang-avatar-upload {
     font-size: 12px;
     color: var(--liang-pink);
-    background: #fff0f7;
+    background: var(--liang-pink-bg);
     padding: 6px 12px;
     border-radius: 14px;
     cursor: pointer;
+    white-space: nowrap;
 }
 
 .liang-avatar-upload input { display: none; }
 
 .liang-save-btn {
     display: block;
-    width: calc(100% - 28px);
+    width: calc(100% - 20px);
     height: 44px;
     margin: 18px auto 0;
-    color: #fff;
+    color: #ffffff;
     font-size: 15px;
+    font-weight: 700;
     letter-spacing: 2px;
-    background: linear-gradient(90deg, var(--liang-pink), var(--liang-pink-light));
+    background: linear-gradient(90deg, var(--liang-crimson), var(--liang-pink));
     border-radius: 22px;
 }
 
 /* ============================================================
-   登录页 login.html
+   7. 登录页 login.html —— 极简唯品红品牌登录风格
    ============================================================ */
 .liang-login {
     position: relative;
     min-height: 100vh;
-    background: linear-gradient(180deg, #ffd9ec, var(--liang-bg) 46%);
+    background: linear-gradient(180deg, #ffe3f0 0%, #fff8fb 36%, #ffffff 70%);
+}
+
+.liang-login-topbar {
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+    padding: 14px 18px;
+    color: #555;
+    font-size: 13px;
+}
+
+.liang-login-topbar .liang-svg-icon {
+    font-size: 18px;
+}
+
+.liang-login-brand {
+    padding: 18px 28px 18px;
+    text-align: center;
+    color: var(--liang-pink);
+}
+
+.liang-login-logo-row {
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    gap: 10px;
+}
+
+.liang-login-brand img {
+    width: 34px;
+    height: 34px;
+    border-radius: 8px;
+}
+
+.liang-login-brand h1 {
+    font-size: 28px;
+    font-weight: 800;
+}
+
+.liang-login-brand p {
+    margin-top: 8px;
+    font-size: 12px;
+    color: #9e567a;
 }
 
 .liang-login-panel {
-    position: absolute;
-    top: 190px;
-    left: 0;
-    right: 0;
-    padding: 0 28px;
+    padding: 14px 26px 36px;
 }
 
 .liang-login-tabs {
     display: flex;
-    gap: 26px;
+    gap: 28px;
     font-size: 17px;
     color: #888;
-    margin-bottom: 18px;
+    margin-bottom: 20px;
 }
 
 .liang-login-tabs button.liang-active {
     color: var(--liang-text);
-    font-weight: bold;
+    font-weight: 700;
     position: relative;
 }
 
@@ -1143,7 +2466,7 @@ em, i { font-style: normal; }
     left: 50%;
     bottom: -6px;
     transform: translateX(-50%);
-    width: 22px;
+    width: 24px;
     height: 3px;
     border-radius: 2px;
     background: var(--liang-pink);
@@ -1152,10 +2475,26 @@ em, i { font-style: normal; }
 .liang-login-field {
     display: flex;
     align-items: center;
-    gap: 8px;
-    height: 46px;
-    margin-bottom: 14px;
-    border-bottom: 1px solid #e5e5e5;
+    gap: 10px;
+    height: 48px;
+    margin-bottom: 12px;
+    padding: 0 12px;
+    border-radius: 24px;
+    background: #f7f7fa;
+    border: 1px solid #ececf0;
+}
+
+.liang-login-field .liang-svg-icon {
+    font-size: 17px;
+    color: #9a9aa6;
+}
+
+.liang-login-prefix {
+    font-size: 13px;
+    font-weight: 600;
+    color: #333;
+    padding-right: 8px;
+    border-right: 1px solid #e0e0e6;
 }
 
 .liang-login-field input {
@@ -1165,18 +2504,35 @@ em, i { font-style: normal; }
     background: transparent;
 }
 
-.liang-login-field input::placeholder { color: #bbb; }
-.liang-login-field .liang-login-code-btn { font-size: 12px; color: var(--liang-pink); }
-.liang-login-err { min-height: 18px; font-size: 12px; color: var(--liang-red); margin-bottom: 6px; }
+.liang-login-field input::placeholder { color: #b5b5be; }
+
+.liang-login-code-btn {
+    flex-shrink: 0;
+    font-size: 12px;
+    font-weight: 600;
+    color: var(--liang-pink);
+    padding: 4px 10px;
+    border-radius: 12px;
+    background: var(--liang-pink-bg);
+}
+
+.liang-login-err {
+    min-height: 18px;
+    font-size: 12px;
+    color: var(--liang-red);
+    margin: 4px 0 8px 8px;
+}
 
 .liang-login-submit {
     width: 100%;
     height: 44px;
-    color: #fff;
+    color: #ffffff;
     font-size: 15px;
-    letter-spacing: 4px;
-    background: linear-gradient(90deg, var(--liang-pink), var(--liang-pink-light));
+    font-weight: 700;
+    letter-spacing: 3px;
+    background: linear-gradient(90deg, var(--liang-crimson), var(--liang-pink));
     border-radius: 22px;
+    box-shadow: 0 4px 12px rgba(241, 1, 128, .22);
 }
 
 .liang-login-links {
@@ -1186,6 +2542,8 @@ em, i { font-style: normal; }
     font-size: 12px;
     color: #888;
 }
+
+.liang-login-links button { color: inherit; font-size: inherit; }
 
 .liang-login-agree {
     display: flex;
@@ -1199,29 +2557,73 @@ em, i { font-style: normal; }
 .liang-login-agree input { accent-color: var(--liang-pink); }
 
 /* ============================================================
-   后台管理 admin.html
+   8. 后台管理 admin.html —— 唯品会特卖商家中心风格
    ============================================================ */
 .liang-admin-stat {
     display: flex;
-    gap: 10px;
-    padding: 12px;
+    gap: 8px;
+    padding: 10px;
 }
 
 .liang-admin-stat div {
     flex: 1;
-    background: #fff;
+    background: #ffffff;
     border-radius: 10px;
     padding: 12px 0;
     text-align: center;
 }
 
 .liang-admin-stat b { display: block; font-size: 20px; color: var(--liang-pink); }
-.liang-admin-stat span { font-size: 12px; color: var(--liang-text-sub); }
+.liang-admin-stat span { font-size: 11px; color: var(--liang-text-sub); }
+
+.liang-dash {
+    margin: 0 10px 10px;
+    background: #ffffff;
+    border-radius: 10px;
+    padding: 12px;
+}
+
+.liang-dash-head {
+    display: flex;
+    align-items: baseline;
+    justify-content: space-between;
+    gap: 8px;
+    margin-bottom: 6px;
+}
+
+.liang-dash-head h2 { font-size: 14px; color: var(--liang-text); }
+.liang-dash-head span { font-size: 10px; color: var(--liang-text-sub); }
+.liang-chart-box { padding: 6px 0 2px; }
+.liang-chart-box h3 { font-size: 12px; color: #666; font-weight: normal; margin-bottom: 4px; }
+.liang-chart-box canvas { display: block; }
+
+.liang-admin-tabs {
+    display: flex;
+    gap: 8px;
+    padding: 0 10px 10px;
+}
+
+.liang-admin-tabs button {
+    flex: 1;
+    height: 32px;
+    font-size: 13px;
+    color: #666;
+    background: #ffffff;
+    border: 1px solid #ececef;
+    border-radius: 16px;
+}
+
+.liang-admin-tabs button.liang-on {
+    color: #ffffff;
+    font-weight: 700;
+    background: var(--liang-pink);
+    border-color: var(--liang-pink);
+}
 
 .liang-admin-toolbar {
     display: flex;
     gap: 8px;
-    padding: 0 12px 12px;
+    padding: 0 10px 10px;
 }
 
 .liang-admin-toolbar input {
@@ -1229,7 +2631,7 @@ em, i { font-style: normal; }
     height: 34px;
     padding: 0 12px;
     font-size: 13px;
-    background: #fff;
+    background: #ffffff;
     border-radius: 17px;
 }
 
@@ -1237,18 +2639,19 @@ em, i { font-style: normal; }
     flex-shrink: 0;
     padding: 0 16px;
     font-size: 13px;
-    color: #fff;
+    font-weight: 600;
+    color: #ffffff;
     background: var(--liang-pink);
     border-radius: 17px;
 }
 
-.liang-admin-table { padding: 0 12px 12px; }
+.liang-admin-table { padding: 0 10px 10px; }
 
 .liang-admin-row {
     display: flex;
     align-items: center;
-    gap: 10px;
-    background: #fff;
+    gap: 8px;
+    background: #ffffff;
     border-radius: 10px;
     padding: 10px;
     margin-bottom: 8px;
@@ -1265,7 +2668,7 @@ em, i { font-style: normal; }
 .liang-admin-row img {
     width: 44px;
     height: 44px;
-    object-fit: cover;
+    object-fit: contain;
     border-radius: 6px;
     background: #f7f7f7;
     flex-shrink: 0;
@@ -1274,190 +2677,103 @@ em, i { font-style: normal; }
 .liang-admin-name { flex: 1; min-width: 0; }
 .liang-admin-name span { display: block; overflow: hidden; text-overflow: ellipsis; white-space: nowrap; }
 .liang-admin-name small { color: #999; font-size: 11px; }
-.liang-admin-price { flex: 0 0 70px; color: var(--liang-price); font-weight: bold; text-align: center; }
-.liang-admin-stock { flex: 0 0 44px; text-align: center; color: #555; }
-.liang-admin-del { flex: 0 0 40px; text-align: center; color: #e60012; font-size: 12px; }
+.liang-admin-price { flex: 0 0 58px; color: var(--liang-price); font-weight: bold; text-align: center; }
+.liang-admin-stock { flex: 0 0 34px; text-align: center; color: #555; }
+.liang-admin-row-plain { align-items: flex-start; }
+.liang-admin-stars { color: #ff9500; font-size: 12px; }
 
-/* 后台新增表单弹层 复用 liang-sheet */
-.liang-sheet .liang-form { margin-top: 6px; }
-
-/* ---------- 品牌楼层 / 服务说明 / 页脚 ---------- */
-.liang-brand-floor {
+.liang-admin-act {
+    flex: 0 0 74px;
     display: flex;
-    flex-wrap: wrap;
     gap: 8px;
-    padding: 10px;
-    background: #fff;
-    margin-top: 10px;
+    justify-content: flex-end;
+    font-size: 12px;
+    white-space: nowrap;
 }
 
-.liang-brand-floor img {
-    width: calc(33.33% - 6px);
-    height: 74px;
-    object-fit: cover;
-    border-radius: 8px;
+.liang-admin-edit { color: var(--liang-pink); }
+.liang-admin-del { color: var(--liang-red); }
+.liang-admin-empty { text-align: center; color: #999; font-size: 13px; padding: 28px 0; }
+
+.liang-pager {
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    gap: 12px;
+    padding: 4px 12px 0;
 }
 
-.liang-footer {
-    padding: 16px 0 24px;
+.liang-pager button {
+    height: 28px;
+    padding: 0 14px;
+    font-size: 12px;
+    color: var(--liang-pink);
+    background: #ffffff;
+    border: 1px solid #f6cfe0;
+    border-radius: 14px;
+}
+
+.liang-pager button:disabled { color: #bbb; border-color: #eee; }
+.liang-pager span { font-size: 12px; color: #666; }
+
+.liang-admin-tip {
     text-align: center;
     font-size: 11px;
-    color: #a0a0a0;
+    color: var(--liang-text-sub);
+    padding: 6px 0 0;
+}
+
+.liang-sheet .liang-form { margin: 6px 0 0; padding: 0; }
+
+/* ---------- 首页页脚 ---------- */
+.liang-footer {
+    padding: 16px 12px 20px;
+    text-align: center;
+    font-size: 11px;
+    color: #9999a3;
     line-height: 1.9;
 }
 
-.liang-footer img { width: 82px; margin: 0 auto 6px; }
-
-/* 图文校正：保持原有手机布局，图片完整展示，促销文案使用真实 HTML。 */
-input, select, .liang-search-box { min-width: 0; }
-button:focus-visible, a:focus-visible, input:focus-visible, select:focus-visible {
-    outline: 2px solid #8e1455;
-    outline-offset: 3px;
+.liang-footer a {
+    color: var(--liang-pink);
+    font-weight: 600;
 }
-button:disabled { opacity: .48; cursor: not-allowed; }
-.liang-banner-card { display: flex; align-items: center; height: 202px; padding: 18px 20px 26px; background: linear-gradient(110deg, #ffe0eb, #fff7f9); }
-.liang-banner-list li:nth-child(2) .liang-banner-card { background: linear-gradient(110deg, #dcecff, #f5f9ff); }
-.liang-banner-list li:nth-child(3) .liang-banner-card { background: linear-gradient(110deg, #ece2f6, #fbf9ff); }
-.liang-banner-copy { flex: 1; min-width: 0; position: relative; z-index: 1; }
-.liang-banner-copy small { color: #98506e; font-size: 11px; }
-.liang-banner-copy h2 { font-size: 23px; line-height: 1.4; margin: 8px 0 5px; }
-.liang-banner-copy p { color: #775966; font-size: 11px; line-height: 1.6; }
-.liang-banner-copy span { display: inline-block; margin-top: 12px; padding: 5px 12px; color: #fff; background: var(--liang-pink); border-radius: 16px; font-size: 12px; }
-.liang-banner-card img { width: 42%; height: 162px; object-fit: contain; mix-blend-mode: multiply; }
-.liang-banner-dots button { background: #d3bac8; width: 8px; height: 8px; border-radius: 8px; }
-.liang-banner-dots button.liang-active { background: var(--liang-pink); }
-.liang-service-strip { display: flex; justify-content: space-around; gap: 4px; background: #fff; padding: 13px 8px; margin-top: 10px; color: #a84074; font-size: 11px; }
-.liang-promo-strip { display: flex; justify-content: space-between; align-items: center; gap: 10px; margin: 10px 10px 0; padding: 16px; border-radius: 10px; background: #fff0f5; color: #a92d66; }
-.liang-promo-strip h2 { font-size: 18px; }
-.liang-promo-strip p { margin-top: 5px; font-size: 11px; line-height: 1.6; }
-.liang-promo-strip > span { font-size: 12px; white-space: nowrap; }
-.liang-promo-beauty { background: #f1ebff; color: #745098; }
-.liang-brand-floor { margin-top: 0; }
-.liang-brand-floor a { width: calc((100% - 16px) / 3); text-align: center; background: #f8f8fb; border-radius: 8px; padding: 8px 4px; }
-.liang-brand-floor a img { width: 100%; height: 88px; object-fit: contain; mix-blend-mode: multiply; }
-.liang-brand-floor b { display: block; font-size: 12px; margin-top: 5px; }
-.liang-brand-floor span { display: block; font-size: 10px; color: #888; margin-top: 3px; }
-.liang-nav-item img, .liang-goods-card img, .liang-seckill-item img,
-.liang-category-grid img, .liang-cart-item img, .liang-admin-row img,
-.liang-detail-mainimg, .liang-detail-thumbs img { object-fit: contain; background: #fff; }
-.liang-goods-card img { padding: 10px; }
-.liang-detail-mainimg { height: auto; aspect-ratio: 1 / 1; padding: 18px; }
-.liang-detail-thumbs { overflow-x: auto; }
-.liang-detail-thumbs button { flex-shrink: 0; }
-.liang-seckill-name { font-size: 11px; color: #555; overflow: hidden; text-overflow: ellipsis; white-space: nowrap; width: 100%; margin-top: 6px; }
-.liang-seckill-progress { color: #6d1741; background: linear-gradient(90deg, #ffb9d5 var(--liang-progress, 0%), #fff0f6 var(--liang-progress, 0%)); }
-.liang-seckill-head { flex-wrap: wrap; }
-.liang-goods-brand { overflow-wrap: anywhere; }
-.liang-goods-name { display: block; }
-.liang-floor { scroll-margin-top: 100px; }
-.liang-empty { width: 100% !important; padding: 24px 10px; text-align: center; font-size: 12px; line-height: 1.8; color: #888; }
-.liang-category-aside button { display: block; width: 100%; height: 100%; color: inherit; }
-.liang-category-grid li p { line-height: 1.5; font-size: 11px; min-height: 33px; }
-.liang-category-section:last-child { min-height: 100%; }
-.liang-member-rights { margin-top: 10px; padding: 18px; color: #5f4530; background: linear-gradient(110deg, #f8ecd7, #fffcf5); }
-.liang-member-rights h2 { font-size: 16px; }
-.liang-member-rights p { margin-top: 7px; font-size: 12px; }
-.liang-member-rights a { display: inline-block; margin-top: 10px; font-size: 12px; }
-.liang-avatar-picker { flex-wrap: wrap; min-width: 0; padding: 10px 0; }
-.liang-avatar-picker img { width: 42px; height: 42px; object-fit: contain; background: #fff; }
-.liang-avatar-picker img[hidden] { display: none; }
-.liang-avatar-upload { white-space: nowrap; }
-.liang-form-item input, .liang-form-item select { flex: 1; min-width: 0; max-width: 100%; }
-.liang-login-brand { padding: 35px 28px 20px; color: var(--liang-pink); }
-.liang-login-brand img { width: 30px; height: 30px; display: inline-block; vertical-align: middle; margin-right: 8px; }
-.liang-login-brand h1 { display: inline-block; vertical-align: middle; font-size: 30px; }
-.liang-login-brand p { margin-top: 12px; font-size: 13px; color: #b54f80; }
-.liang-login-panel { position: relative; top: auto; padding-top: 20px; padding-bottom: 36px; }
-.liang-login-links button { color: inherit; font-size: inherit; }
-.liang-sheet { max-height: 88vh; overflow-y: auto; padding-bottom: 24px; }
-.liang-admin-preview { width: 46px; height: 46px; object-fit: contain; }
-.liang-admin-row { gap: 6px; }
-.liang-admin-price { flex-basis: 58px; }
-.liang-admin-stock { flex-basis: 32px; }
-.liang-admin-del { flex-basis: 30px; }
-.liang-backtop { right: max(12px, calc(50% - 195px)); }
+
+
+/* lyc_0817 · 2026-12-03 16:02:21 · GPT-5（Codex） · 稳定首屏与消息布局。 */
+html { overflow-y: scroll; background: #e9eaee; }
+@view-transition { navigation: auto; }
+::view-transition-old(root), ::view-transition-new(root) { animation: none; }
+#liangDetailGallery, #liangReviewBlock, #liangServiceBlock { scroll-margin-top: 46px; }
+.liang-home { container-type: inline-size; }
+/* 轮播和四列特卖尚未填充时也保持与商品图片相应的高度。 */
+.liang-banner-list { min-height: calc(23cqw + 108px); }
+#liangSeckillList { min-height: calc(25cqw + 70px); }
+.liang-message-icon { display: inline-block; width: 22px; height: 22px; background: currentColor; -webkit-mask: url('../img/icons/message-tab.svg') center / contain no-repeat; mask: url('../img/icons/message-tab.svg') center / contain no-repeat; }
+.liang-inbox h2 { padding: 18px 14px 8px; font-size: 14px; }
+.liang-inbox-chat, .liang-inbox details { background: #fff; padding: 14px 16px; border-bottom: 1px solid var(--liang-line); }
+.liang-inbox-chat { display: flex; align-items: center; gap: 12px; }
+.liang-inbox-chat .liang-message-icon { color: var(--liang-pink); width: 28px; height: 28px; }
+.liang-inbox-chat > :last-child { margin-left: auto; color: #777; }
+.liang-inbox small { display: block; color: #666; font-size: 12px; margin-top: 3px; }
+.liang-inbox summary { cursor: pointer; }.liang-inbox details p { margin-top: 8px; }
+
+/* ---------- 小屏与无障碍适配（确保 320px 零横向溢出） ---------- */
 @media (max-width: 360px) {
-    .liang-banner-copy h2 { font-size: 20px; }
-    .liang-banner-card { padding-left: 14px; padding-right: 14px; }
-    .liang-goods-price { gap: 3px; }
+    .liang-banner-copy h2 { font-size: 21px; }
+    .liang-subsidy-title { font-size: 11px; }
+    .liang-price-pill { font-size: 9px; }
+    .liang-price-pill-tag { display: none; }
+    .liang-seckill-head h2 { font-size: 14px; }
+    .liang-seckill-sub { font-size: 10px; }
+    .liang-deal-channels img { width: 34px; height: 34px; }
+    .liang-deal-copy h2 { font-size: 12px; }
     .liang-goods-price strong { font-size: 16px; }
     .liang-admin-row { padding: 8px 6px; }
     .liang-admin-row img { width: 34px; height: 34px; }
-    .liang-form-item label { flex-basis: 64px; }
+    .liang-form-item label { flex-basis: 62px; }
 }
+
 @media (prefers-reduced-motion: reduce) {
-    *, *::before, *::after { scroll-behavior: auto !important; transition: none !important; }
+    *, *::before, *::after { scroll-behavior: auto !important; transition: none !important; animation: none !important; }
 }
-.liang-order-nav button { flex: 1; text-align: center; font-size: 12px; color: #555; }
-.liang-order-nav button svg { width: 24px; height: 24px; margin: 0 auto 4px; display: block; }
-.liang-orders-panel { background: #fff; margin-top: 10px; scroll-margin-top: 10px; }
-.liang-orders-panel[hidden] { display: none; }
-.liang-order-card { padding: 12px; margin: 0 10px 10px; border: 1px solid var(--liang-line); border-radius: 8px; font-size: 12px; }
-.liang-order-product { display: flex; align-items: center; gap: 10px; padding: 8px 0; }
-.liang-order-product img { width: 46px; height: 46px; object-fit: contain; }
-.liang-order-card small { color: #888; display: block; margin-top: 6px; }
-
-/* 对照 m.vip.com 的浅粉品牌区、白底频道栏和特卖分区（2026-10-15）。 */
-.liang-home { background: #f5f5f7; }
-.liang-home-brand { padding: 15px 16px 9px; background: linear-gradient(115deg, #fff3fa, #f7e4ff 65%, #fff5fa); }
-.liang-home-wordmark { font-size: 15px; font-weight: 700; color: var(--liang-pink); }
-.liang-home-wordmark span { font-size: 10px; margin-left: 4px; }
-.liang-home-brand h1 { margin-top: 9px; font-size: clamp(22px, 6vw, 27px); letter-spacing: -.5px; color: #171717; }
-.liang-home-brand h1 span { margin-left: 6px; }
-.liang-home-brand p { margin-top: 3px; color: #5f4c60; font-size: 12px; }
-.liang-home .liang-header { background: linear-gradient(115deg, #fff3fa, #fbf1ff, #fff); color: #222; }
-.liang-home .liang-search { padding: 7px 12px 9px; }
-.liang-home .liang-search-box { height: 36px; border-radius: 22px; }
-.liang-home .liang-search-box svg { stroke: var(--liang-pink); width: 18px; height: 18px; }
-.liang-home .liang-search-box input::placeholder { color: #999; }
-.liang-home .liang-search-btn { background: var(--liang-pink); color: #fff; border-radius: 18px; padding: 6px 11px; }
-.liang-channel-nav { display: flex; justify-content: space-around; background: #fff; }
-.liang-channel-nav a { position: relative; flex: 1; text-align: center; padding: 10px 0 12px; font-size: 15px; white-space: nowrap; }
-.liang-channel-nav .liang-active { font-weight: 700; }
-.liang-channel-nav .liang-active::after { content: ''; position: absolute; bottom: 4px; left: 50%; transform: translateX(-50%); width: 21px; height: 3px; border-radius: 3px; background: var(--liang-pink); }
-.liang-home .liang-banner { margin: 9px 10px 0; border-radius: 12px; }
-.liang-home .liang-banner-card { height: 184px; padding: 14px 14px 24px; }
-.liang-home .liang-banner-card img { height: 140px; }
-.liang-home .liang-banner-copy h2 { font-size: 21px; }
-.liang-home .liang-nav { background: transparent; padding-top: 13px; padding-bottom: 0; }
-.liang-home .liang-nav-item img { border-radius: 10px; padding: 4px; }
-.liang-deal-channels { display: grid; grid-template-columns: repeat(3, minmax(0, 1fr)); gap: 7px; padding: 0 10px; margin-top: 3px; }
-.liang-deal-channels a { background: linear-gradient(#fff, #fffafb); border-radius: 10px; padding: 10px 5px 5px; text-align: center; min-width: 0; }
-.liang-deal-channels h2 { font-size: 14px; white-space: nowrap; letter-spacing: -.5px; }
-.liang-deal-channels h2 span { color: var(--liang-pink); margin-right: 3px; }
-.liang-deal-channels a:nth-child(2) h2 span { color: #ff3865; }
-.liang-deal-channels a:nth-child(3) h2 span { color: #f7a000; }
-.liang-deal-channels p { font-size: 11px; color: #888; margin: 3px 0 4px; }
-.liang-deal-channels img { width: 100%; height: 85px; object-fit: contain; }
-.liang-home .liang-seckill { margin: 10px 10px 0; border-radius: 10px; }
-.liang-home .liang-seckill-list { padding: 0 8px 12px; gap: 6px; overflow: visible; }
-.liang-home .liang-seckill-head { padding: 12px 8px 9px; gap: 6px; justify-content: space-between; }
-.liang-home .liang-seckill-head h2 { font-size: 16px; color: #222; letter-spacing: -.5px; }
-.liang-home .liang-seckill-time { font-size: 10px; gap: 2px; }
-.liang-home .liang-seckill-time b { min-width: 17px; font-size: 10px; padding: 1px 2px; }
-.liang-home .liang-seckill-item img { border-radius: 6px; object-fit: contain; }
-.liang-home .liang-seckill-name { display: -webkit-box; -webkit-line-clamp: 2; -webkit-box-orient: vertical; white-space: normal; height: 30px; line-height: 15px; font-size: 10px; }
-.liang-home .liang-seckill-item .liang-price strong { font-size: 15px; }
-.liang-floor-subtitle { padding: 0 12px 8px; font-size: 11px; color: #999; }
-.liang-home .liang-brand-floor { border-radius: 10px; margin: 0 10px; padding: 8px; }
-.liang-home .liang-floor-head h2 { font-size: 18px; }
-.liang-home .liang-goods-card { border-radius: 6px; }
-.liang-home .liang-goods-brand { font-size: 12px; }
-.liang-home .liang-goods-name { color: #555; }
-.liang-home .liang-goods-price strong { font-size: 20px; }
-.liang-home .liang-service-strip { background: transparent; color: #9c6083; font-size: 10px; }
-@media (max-width: 360px) {
-    .liang-home .liang-banner-copy h2 { font-size: 19px; }
-    .liang-deal-channels h2 { font-size: 12px; }
-    .liang-home .liang-seckill-head h2 { font-size: 14px; }
-    .liang-home .liang-seckill-time { font-size: 9px; }
-    .liang-home .liang-seckill-progress { font-size: 9px; }
-}
-
-
-.liang-page-links { margin: 12px 16px; font: 14px/1.6 system-ui, sans-serif; color: #735f6a; text-align: left; }
-.liang-page-links summary { cursor: pointer; }
-.liang-page-links nav { display: flex; flex-wrap: wrap; gap: 8px 16px; margin-top: 8px; }
-.liang-page-links a { color: #a41153; }
-.liang-ai-entries { display: flex; flex-wrap: wrap; gap: 14px; margin: 8px 0 4px; font-size: 13px; }
-.liang-ai-entries a { color: var(--liang-pink); font-weight: 600; }
