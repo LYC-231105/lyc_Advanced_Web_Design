@@ -1,0 +1,214 @@
+<!DOCTYPE html>
+<html lang="zh-CN">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>养老服务平台 · 云端数据</title>
+<style>
+  :root {
+    --bg: #f6f7f5;
+    --card: #ffffff;
+    --ink: #1f2a24;
+    --muted: #6b7a72;
+    --line: #e3e8e4;
+    --green: #2f7a5a;
+    --green-soft: #e6f2ec;
+    --amber: #b7791f;
+    --amber-soft: #fdf3e2;
+    --blue: #2b6cb0;
+    --blue-soft: #e8f1fa;
+  }
+  * { box-sizing: border-box; }
+  body {
+    margin: 0;
+    background: var(--bg);
+    color: var(--ink);
+    font-family: -apple-system, "PingFang SC", "Microsoft YaHei", sans-serif;
+    line-height: 1.6;
+    font-size: 16px;
+  }
+  header {
+    padding: 28px 20px 20px;
+    background: linear-gradient(135deg, #2f7a5a, #3f8f6b);
+    color: #fff;
+  }
+  header h1 { margin: 0 0 6px; font-size: 22px; letter-spacing: 1px; }
+  header p { margin: 0; font-size: 13px; opacity: .85; }
+  main { max-width: 1080px; margin: 0 auto; padding: 20px 16px 48px; }
+  section { margin-top: 26px; }
+  section h2 {
+    font-size: 17px;
+    margin: 0 0 4px;
+    display: flex;
+    align-items: baseline;
+    gap: 8px;
+  }
+  section h2 .count { font-size: 13px; color: var(--muted); font-weight: 400; }
+  section .hint { margin: 0 0 12px; font-size: 12px; color: var(--muted); }
+  .grid {
+    display: grid;
+    grid-template-columns: repeat(auto-fill, minmax(250px, 1fr));
+    gap: 12px;
+  }
+  .card {
+    background: var(--card);
+    border: 1px solid var(--line);
+    border-radius: 10px;
+    padding: 14px 16px;
+  }
+  .card h3 { margin: 0 0 6px; font-size: 16px; }
+  .card .meta { font-size: 13px; color: var(--muted); margin: 2px 0; }
+  .card .row { display: flex; justify-content: space-between; gap: 10px; margin-top: 8px; font-size: 13px; }
+  .tag {
+    display: inline-block;
+    padding: 1px 8px;
+    border-radius: 999px;
+    font-size: 12px;
+    white-space: nowrap;
+  }
+  .tag.green { background: var(--green-soft); color: var(--green); }
+  .tag.amber { background: var(--amber-soft); color: var(--amber); }
+  .tag.blue  { background: var(--blue-soft);  color: var(--blue); }
+  .price { color: #c05621; font-weight: 600; }
+  .state {
+    padding: 14px 16px;
+    border-radius: 10px;
+    background: #fff;
+    border: 1px dashed var(--line);
+    color: var(--muted);
+    font-size: 14px;
+  }
+  .state.error { border-color: #f0c2c2; background: #fdf1f1; color: #a33; }
+  footer { max-width: 1080px; margin: 0 auto; padding: 0 16px 40px; font-size: 12px; color: var(--muted); }
+  footer code { background: #ecefed; padding: 1px 5px; border-radius: 4px; }
+</style>
+</head>
+<body>
+<header>
+  <h1>养老服务平台 · 云端数据</h1>
+  <p>数据实时来自 Supabase REST 接口（anon key + RLS 匿名只读策略）</p>
+</header>
+
+<main>
+  <section id="elders">
+    <h2>老人档案 <span class="count" data-count></span></h2>
+    <p class="hint">GET /rest/v1/elders?select=*</p>
+    <div class="state" data-state>加载中…</div>
+    <div class="grid" data-list></div>
+  </section>
+
+  <section id="services">
+    <h2>服务项目 <span class="count" data-count></span></h2>
+    <p class="hint">GET /rest/v1/services?select=*</p>
+    <div class="state" data-state>加载中…</div>
+    <div class="grid" data-list></div>
+  </section>
+
+  <section id="orders">
+    <h2>预约订单 <span class="count" data-count></span></h2>
+    <p class="hint">GET /rest/v1/orders?select=*,elders(name),services(name)</p>
+    <div class="state" data-state>加载中…</div>
+    <div class="grid" data-list></div>
+  </section>
+</main>
+
+<footer>
+  接口地址：<code id="api-base"></code>　·　本页仅调用匿名可读接口，写入由 service_role 在服务端完成。
+</footer>
+
+<script>
+  // ===== 配置（换成你自己项目时只改这两行） =====
+  const SUPABASE_URL = 'https://tfsmqnbzbfxundtvobpv.supabase.co';
+  const SUPABASE_ANON_KEY = 'eyJhbGciOiJIUzI1NiIsInR5cCI6IkpXVCJ9.eyJpc3MiOiJzdXBhYmFzZSIsInJlZiI6InRmc21xbmJ6YmZ4dW5kdHZvYnB2Iiwicm9sZSI6ImFub24iLCJpYXQiOjE3OTU2NjY5NTMsImV4cCI6MjExMTI0Mjk1M30.v5xBv52zKF6An9QVgQgffYtPcNkE9N8A_RyzyBoglwY';
+
+  document.getElementById('api-base').textContent = SUPABASE_URL + '/rest/v1';
+
+  const esc = (v) => String(v ?? '').replace(/[&<>"']/g, (c) => (
+    { '&': '&amp;', '<': '&lt;', '>': '&gt;', '"': '&quot;', "'": '&#39;' }[c]
+  ));
+
+  async function api(path) {
+    const res = await fetch(SUPABASE_URL + '/rest/v1/' + path, {
+      headers: {
+        apikey: SUPABASE_ANON_KEY,
+        Authorization: 'Bearer ' + SUPABASE_ANON_KEY
+      }
+    });
+    if (!res.ok) {
+      throw new Error('HTTP ' + res.status + '：' + (await res.text()));
+    }
+    return res.json();
+  }
+
+  function fill(sectionId, rows, render) {
+    const section = document.getElementById(sectionId);
+    const stateEl = section.querySelector('[data-state]');
+    const listEl = section.querySelector('[data-list]');
+    const countEl = section.querySelector('[data-count]');
+
+    if (!rows.length) {
+      stateEl.textContent = '暂无数据';
+      return;
+    }
+    stateEl.style.display = 'none';
+    countEl.textContent = '共 ' + rows.length + ' 条';
+    listEl.innerHTML = rows.map(render).join('');
+  }
+
+  function fail(sectionId, err) {
+    const stateEl = document.querySelector('#' + sectionId + ' [data-state]');
+    stateEl.className = 'state error';
+    stateEl.textContent = '取数失败：' + err.message +
+      '（若接口超时，多半是免费项目 7 天不活跃被暂停，去 Dashboard 点恢复）';
+  }
+
+  const careTag = (lv) => lv === '自理' ? 'green' : lv === '失能' ? 'amber' : 'blue';
+  const statusTag = (s) => s === '已完成' ? 'green' : (s === '已取消' ? 'amber' : 'blue');
+
+  function fmtTime(t) {
+    if (!t) return '';
+    return new Date(t).toLocaleString('zh-CN', { hour12: false });
+  }
+
+  async function loadAll() {
+    try {
+      const elders = await api('elders?select=*&order=id');
+      fill('elders', elders, (e) => `
+        <article class="card">
+          <h3>${esc(e.name)} <span class="tag ${careTag(e.care_level)}">${esc(e.care_level)}</span></h3>
+          <p class="meta">${esc(e.gender)} · ${esc(e.age)} 岁 · ${esc(e.phone)}</p>
+          <p class="meta">${esc(e.address)}</p>
+          <div class="row"><span class="meta">家属：${esc(e.family_contact)}</span></div>
+        </article>`);
+    } catch (err) { fail('elders', err); }
+
+    try {
+      const services = await api('services?select=*&order=id');
+      fill('services', services, (s) => `
+        <article class="card">
+          <h3>${esc(s.name)} <span class="tag blue">${esc(s.category)}</span></h3>
+          <p class="meta">${esc(s.description)}</p>
+          <div class="row">
+            <span class="price">${s.price > 0 ? '¥' + Number(s.price).toFixed(0) : '公益免费'}</span>
+            <span class="meta">${esc(s.duration_min)} 分钟 · ${esc(s.provider)}</span>
+          </div>
+        </article>`);
+    } catch (err) { fail('services', err); }
+
+    try {
+      const orders = await api('orders?select=*,elders(name,care_level),services(name,price)&order=id');
+      fill('orders', orders, (o) => `
+        <article class="card">
+          <h3>订单 #${esc(o.id)} <span class="tag ${statusTag(o.status)}">${esc(o.status)}</span></h3>
+          <p class="meta">${esc(o.elders ? o.elders.name : '—')}（${esc(o.elders ? o.elders.care_level : '—')}）</p>
+          <p class="meta">${esc(o.services ? o.services.name : '—')}${o.services && o.services.price > 0 ? ' · ¥' + Number(o.services.price).toFixed(0) : ''}</p>
+          <p class="meta">预约时间：${esc(fmtTime(o.scheduled_at))}</p>
+          ${o.remark ? '<div class="row"><span class="meta">备注：' + esc(o.remark) + '</span></div>' : ''}
+        </article>`);
+    } catch (err) { fail('orders', err); }
+  }
+
+  loadAll();
+</script>
+</body>
+</html>
