@@ -10,10 +10,11 @@ const root=path.resolve(__dirname,'..');
 
 const app=express();
 app.use('/api',cors(),express.json({limit:'20kb'}));
-const ok=(res,data)=>res.json({code:0,msg:'成功',data});
+const ok=(res,data)=>res.json({code:0,message:'成功',msg:'成功',data});
 const fail=(status,msg)=>Object.assign(Error(msg),{status});
 const route=fn=>(req,res,next)=>Promise.resolve(fn(req,res)).catch(next);
-app.use('/api',(req,res,next)=>{
+require('./shop').install(app);
+app.use('/api/ai',(req,res,next)=>{
   const owner=req.get('X-Session-Owner') || '';
   if(!/^[a-f0-9]{8}(?:-[a-f0-9]{4}){3}-[a-f0-9]{12}$/i.test(owner)) return next(fail(400,'缺少有效的浏览器会话标识'));
   req.owner=owner;
@@ -120,10 +121,9 @@ router.post('/ask',route(async(req,res)=>{
   if(!Number.isSafeInteger(productId) || productId<1) throw fail(400,'请选择有效商品');
   if(typeof question!=='string' || !question.trim() || question.trim().length>500) throw fail(400,'问题需为 1 至 500 字');
   const q=question.trim();
-  const catalog=loadCatalog();
-  const product=catalog.products.find(p=>p.id===productId) || sanitizeProductSnapshot(rawSnapshot);
-  if(!product) throw fail(400,'未找到商品信息');
-  const reviews=catalog.comments.filter(c=>c.productId===productId);
+  const shop=require('./shop');
+  const product=await shop.byId(productId);
+  const reviews=await shop.list('comments',{productId});
   const today=new Date().toISOString().slice(0,10);
   if(today!==budgetDay){budgetDay=today;analysesToday=0;}
   if(activeChats>=3) throw fail(429,'当前咨询人数较多，请稍后再试');
@@ -198,7 +198,7 @@ app.use((err,req,res,next)=>{
   const status=err.status || (err.name==='TimeoutError'?504:err.name==='AbortError'?499:500);
   const msg=status===500?'服务连接异常，请检查数据库和模型服务':status===504?'模型请求超时':err.message;
   console.error('请求失败',req.path,status,err.code || err.name);
-  if(!res.destroyed)res.status(status).json({code:status,msg,data:null});
+  if(!res.destroyed)res.status(status).json({code:status,message:msg,msg,data:null});
 });
 /* lyc_0817 · 2026-11-30 13:42:02 · gpt-6.2-astra · 静态托管 —— 仅发布前端目录、商城资源及九个原有页面。 */
 for(const dir of ['frontend','css','js','img','data'])app.use('/'+dir,express.static(path.join(root,dir)));

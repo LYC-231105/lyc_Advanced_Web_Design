@@ -2,3 +2,6 @@ backend/.env
 backend/node_modules/
 运行日志/
 提交材料/*.zip
+历史材料/
+vipshop交付包/
+tools/__pycache__/

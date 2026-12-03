@@ -8,7 +8,8 @@
 var liangAvatarSrc = "img/vip-favicon.ico";   /* 当前选中的头像 */
 
 /* ---------- 回显已保存资料 ---------- */
-var user = LiangUser.read();
+liangCurrentUser().then(function(user){
+if(!user){location.replace('login.html');return;}
 if (user) {
     document.getElementById("liangNicknameInput").value = user.nickname || "";
     document.getElementById("liangAddress").value = user.address || "";
@@ -94,8 +95,11 @@ document.getElementById("liangSaveBtn").addEventListener("click", function () {
 });
 
 /* ---------- 退出登录 ---------- */
-document.getElementById("liangLogout").addEventListener("click", function () {
+document.getElementById("liangLogout").addEventListener("click", async function () {
+    try {await liangAPI('auth/logout','POST');}catch(e){liangToast('退出失败，请重试');return;}
+    sessionStorage.removeItem('liang_token');
     localStorage.removeItem(LiangUser.KEY);
     liangToast("已退出登录");
     setTimeout(function () { location.href = "login.html"; }, 1000);
+});
 });

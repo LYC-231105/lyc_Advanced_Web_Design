@@ -2742,8 +2742,6 @@ button:disabled {
 
 /* lyc_0817 · 2026-12-03 16:02:21 · GPT-5（Codex） · 稳定首屏与消息布局。 */
 html { overflow-y: scroll; background: #e9eaee; }
-@view-transition { navigation: auto; }
-::view-transition-old(root), ::view-transition-new(root) { animation: none; }
 #liangDetailGallery, #liangReviewBlock, #liangServiceBlock { scroll-margin-top: 46px; }
 .liang-home { container-type: inline-size; }
 /* 轮播和四列特卖尚未填充时也保持与商品图片相应的高度。 */
