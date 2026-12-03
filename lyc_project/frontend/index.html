@@ -1,0 +1,168 @@
+<!DOCTYPE html>
+<html lang="zh-CN">
+<!-- 姓名：【lyc】 | 学号：【24001010817】 | 时间：2026-11-19 | 大模型：DeepSeek-V4.1-Flash -->
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>首页 | 科技资讯与图文展示平台 · lyc</title>
+  <meta name="description" content="lyc 全栈项目初始化练习：原生前端 + Express + MySQL">
+  <link rel="stylesheet" href="css/lyc_base.css">
+  <link rel="stylesheet" href="css/lyc_index.css">
+</head>
+<body>
+  <div class="lyc_page">
+    <header class="lyc_topbar">
+      <div class="lyc_topbar_inner">
+        <a class="lyc_brand" href="index.html">
+          <span class="lyc_brand_dot"></span>
+          <span class="lyc_brand_name">科技资讯与图文展示平台</span>
+          <span class="lyc_brand_short">lyc</span>
+          <span class="lyc_brand_sub">lyc · 24001010817</span>
+        </a>
+        <nav class="lyc_nav">
+          <a class="lyc_nav_link lyc_active" href="index.html">首页</a>
+          <a class="lyc_nav_link" href="news.html">科技新闻</a>
+          <a class="lyc_nav_link" href="gallery.html">图文列表</a>
+          <a class="lyc_nav_link" href="database.html">数据库连接</a>
+          <a class="lyc_nav_link" href="chat.html">AI 聊天</a>
+          <a class="lyc_nav_link" href="service.html">在线客服</a>
+          <a class="lyc_nav_link" href="kb.html">知识库</a>
+          <a class="lyc_nav_link" href="vision.html">图像识别</a>
+          <a class="lyc_nav_link" href="asr.html">语音识别</a>
+          <a class="lyc_nav_link" href="llm.html">LLM 实践</a>
+        </nav>
+      </div>
+    </header>
+
+    <main class="lyc_main">
+      <section class="lyc_hero">
+        <div class="lyc_hero_copy">
+          <span class="lyc_eyebrow">FULL-STACK · 2026</span>
+          <h1 class="lyc_hero_title">科技资讯与<br>图文展示平台</h1>
+          <p class="lyc_hero_desc">
+            原生 HTML、CSS、JavaScript 构建前端，Express 提供接口，MySQL 存储新闻与图文数据。
+            一个可以完整跑通的前后端练习项目。
+          </p>
+
+          <div class="lyc_hero_actions">
+            <a class="lyc_btn lyc_btn_primary" href="news.html">浏览科技新闻</a>
+            <a class="lyc_btn lyc_btn_ghost" href="gallery.html">查看图文</a>
+          </div>
+
+          <div class="lyc_meta">
+            <div class="lyc_meta_item">
+              <span class="lyc_meta_key">姓名</span>
+              <span class="lyc_meta_value">lyc</span>
+            </div>
+            <div class="lyc_meta_item">
+              <span class="lyc_meta_key">学号</span>
+              <span class="lyc_meta_value">24001010817</span>
+            </div>
+            <div class="lyc_meta_item">
+              <span class="lyc_meta_key">项目类别</span>
+              <span class="lyc_meta_value">自选 · 模仿</span>
+            </div>
+          </div>
+
+          <p class="lyc_hero_stack">技术栈 / 原生 HTML · CSS · JavaScript · Node.js · Express · MySQL 8.0</p>
+        </div>
+
+        <div class="lyc_hero_visual">
+          <canvas id="lyc_canvas" class="lyc_canvas" aria-hidden="true"></canvas>
+          <span class="lyc_visual_caption">Canvas · 粒子连线</span>
+        </div>
+      </section>
+
+      <section class="lyc_entries">
+        <div class="lyc_section_head">
+          <h2 class="lyc_section_title">页面入口</h2>
+          <span class="lyc_section_hint">9 个内容页 · 本地服务 http://localhost:8817</span>
+        </div>
+
+        <div class="lyc_card_grid">
+          <a class="lyc_link_card" href="news.html">
+            <span class="lyc_card_index">01 / NEWS</span>
+            <span class="lyc_card_title">科技新闻</span>
+            <span class="lyc_card_desc">读取数据库表 lyc_news，按发布时间倒序展示标题、摘要、来源与时间。</span>
+            <span class="lyc_card_arrow">进入栏目 →</span>
+          </a>
+
+          <a class="lyc_link_card" href="gallery.html">
+            <span class="lyc_card_index">02 / GALLERY</span>
+            <span class="lyc_card_title">图文列表</span>
+            <span class="lyc_card_desc">读取数据库表 lyc_gallery，以 4:3 封面与上图下文卡片呈现图文内容。</span>
+            <span class="lyc_card_arrow">进入栏目 →</span>
+          </a>
+
+          <a class="lyc_link_card" href="database.html">
+            <span class="lyc_card_index">03 / DATABASE</span>
+            <span class="lyc_card_title">数据库连接</span>
+            <span class="lyc_card_desc">输入用户名与密码测试 MySQL 连接，成功与失败均有明确文字反馈。</span>
+            <span class="lyc_card_arrow">进入工具 →</span>
+          </a>
+
+          <a class="lyc_link_card" href="chat.html">
+            <span class="lyc_card_index">04 / CHAT</span>
+            <span class="lyc_card_title">AI 聊天</span>
+            <span class="lyc_card_desc">后端带上 .env 里的 Key 转发请求，支持多轮对话与硅基流动 / 七牛云平台切换。</span>
+            <span class="lyc_card_arrow">开始对话 →</span>
+          </a>
+
+          <a class="lyc_link_card" href="service.html">
+            <span class="lyc_card_index">05 / SERVICE</span>
+            <span class="lyc_card_title">在线客服</span>
+            <span class="lyc_card_desc">同一个接口换成客服人设：「中华美食街」只回答营业时间、招牌菜与配送范围。</span>
+            <span class="lyc_card_arrow">进入客服 →</span>
+          </a>
+
+          <a class="lyc_link_card" href="kb.html">
+            <span class="lyc_card_index">06 / RAG</span>
+            <span class="lyc_card_title">知识库问答</span>
+            <span class="lyc_card_desc">上传 doc / docx / ppt / pptx / pdf / txt，解析分片入库，提问时先检索再交给大模型回答。</span>
+            <span class="lyc_card_arrow">管理知识库 →</span>
+          </a>
+
+          <a class="lyc_link_card" href="vision.html">
+            <span class="lyc_card_index">07 / VISION</span>
+            <span class="lyc_card_title">图像识别</span>
+            <span class="lyc_card_desc">上传图片，由视觉模型返回中文描述，复用同一把 API Key 与平台地址。</span>
+            <span class="lyc_card_arrow">上传图片 →</span>
+          </a>
+
+          <a class="lyc_link_card" href="asr.html">
+            <span class="lyc_card_index">08 / SPEECH</span>
+            <span class="lyc_card_title">语音识别</span>
+            <span class="lyc_card_desc">浏览器录音或上传音频，由七牛云 Qwen-Audio-3.0-ASR-Flash 把语音转成文字。</span>
+            <span class="lyc_card_arrow">开始录音 →</span>
+          </a>
+
+          <article class="lyc_link_card lyc_trace_card">
+            <div class="lyc_trace_card_top">
+              <div class="lyc_trace_card_main">
+                <span class="lyc_card_index">09 / LLM LAB</span>
+                <h3 class="lyc_card_title"><a class="lyc_trace_card_link" href="llm.html">LLM 实践操作痕迹</a></h3>
+                <p class="lyc_trace_card_desc">一页演示平台切换客服、知识库问答、图像识别与语音识别。下面的测试痕迹与 llm.html 共用同一份本地记录，进入实践页操作后这里会同步出现。</p>
+              </div>
+              <div class="lyc_trace_card_aside">
+                <span class="lyc_trace_card_count" id="lyc_index_trace_count">0</span>
+                <span class="lyc_trace_card_unit">条痕迹 · <span id="lyc_index_trace_today">今日 0 条</span></span>
+                <a class="lyc_card_arrow lyc_trace_card_arrow" href="llm.html">进入实践 →</a>
+              </div>
+            </div>
+            <p class="lyc_trace_card_empty" id="lyc_index_trace_empty">今天还没有测试痕迹，进入实践页操作一次就会出现在这里。</p>
+            <ol class="lyc_index_trace" id="lyc_index_trace"></ol>
+          </article>
+        </div>
+      </section>
+    </main>
+
+    <footer class="lyc_footer">
+      <div>姓名：lyc ｜ 学号：24001010817 ｜ 项目类别：自选 · 模仿</div>
+      <div>后端端口 8817 · 接口统一前缀 /api/ · 统一响应格式 { code, msg, data }</div>
+    </footer>
+  </div>
+
+  <script src="js/lyc_canvas.js"></script>
+  <script src="js/lyc_index_trace.js"></script>
+</body>
+</html>

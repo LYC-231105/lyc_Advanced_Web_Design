@@ -1,0 +1,313 @@
+/**
+ * 姓名：【lyc】 | 学号：【24001010817】 | 时间：2026-11-23 | 大模型：DeepSeek-V4.1-Flash
+ * 说明：知识库问答页面样式
+ */
+
+.lyc_kb_layout {
+  display: grid;
+  grid-template-columns: minmax(0, 1fr) 300px;
+  gap: 28px;
+  align-items: start;
+  padding-bottom: 20px;
+}
+
+.lyc_kb_main {
+  display: flex;
+  flex-direction: column;
+  gap: 20px;
+  min-width: 0;
+}
+
+.lyc_kb_card {
+  padding: 22px;
+  border: 1px solid var(--lyc_rule);
+  border-radius: 8px;
+  background: var(--lyc_paper);
+}
+
+.lyc_kb_card_head {
+  display: flex;
+  align-items: baseline;
+  justify-content: space-between;
+  gap: 12px;
+  flex-wrap: wrap;
+  margin-bottom: 16px;
+}
+
+.lyc_kb_card_title {
+  margin: 0;
+  font-size: 13px;
+  font-weight: 600;
+  letter-spacing: 0.1em;
+  text-transform: uppercase;
+  color: var(--lyc_ink_soft);
+}
+
+.lyc_kb_card_hint {
+  font-size: 12px;
+  color: var(--lyc_mute);
+}
+
+/* 上传区 */
+.lyc_kb_upload_form {
+  display: flex;
+  align-items: center;
+  gap: 12px;
+  flex-wrap: wrap;
+}
+
+.lyc_kb_file_label {
+  display: inline-flex;
+  align-items: center;
+  height: 44px;
+  padding: 0 18px;
+  border: 1px dashed rgba(23, 58, 48, 0.4);
+  border-radius: 4px;
+  background: rgba(23, 58, 48, 0.03);
+  color: var(--lyc_pine);
+  font-size: 13.5px;
+  font-weight: 600;
+  cursor: pointer;
+  transition: border-color 0.18s var(--lyc_ease), background-color 0.18s var(--lyc_ease);
+}
+
+.lyc_kb_file_label:hover {
+  border-color: var(--lyc_pine);
+  background: rgba(23, 58, 48, 0.07);
+}
+
+.lyc_kb_file_label input {
+  position: absolute;
+  width: 1px;
+  height: 1px;
+  opacity: 0;
+}
+
+.lyc_kb_file_name {
+  flex: 1;
+  min-width: 160px;
+  overflow: hidden;
+  font-size: 12.5px;
+  color: var(--lyc_mute);
+  text-overflow: ellipsis;
+  white-space: nowrap;
+}
+
+.lyc_kb_msg {
+  margin-top: 14px;
+  padding: 10px 14px;
+  border-left: 3px solid var(--lyc_mute);
+  background: #f4f2ea;
+  font-size: 13px;
+  line-height: 1.75;
+  color: var(--lyc_ink_soft);
+  overflow-wrap: break-word;
+  word-break: break-word;
+}
+
+.lyc_kb_msg:empty {
+  display: none;
+}
+
+.lyc_kb_msg_ok {
+  border-left-color: #2f6b4e;
+  background: #f2f5ef;
+  color: #23503a;
+}
+
+.lyc_kb_msg_err {
+  border-left-color: var(--lyc_accent);
+  background: #faf1ed;
+  color: #8e3a24;
+}
+
+/* 文件列表 */
+.lyc_kb_table {
+  width: 100%;
+  border-collapse: collapse;
+  font-size: 13px;
+}
+
+.lyc_kb_table th {
+  padding: 8px 10px;
+  border-bottom: 1px solid var(--lyc_rule);
+  font-size: 11px;
+  font-weight: 600;
+  letter-spacing: 0.08em;
+  text-align: left;
+  color: var(--lyc_mute);
+  white-space: nowrap;
+}
+
+.lyc_kb_table td {
+  padding: 12px 10px;
+  border-bottom: 1px solid var(--lyc_rule_soft);
+  color: var(--lyc_ink_soft);
+  vertical-align: middle;
+}
+
+.lyc_kb_table td:first-child {
+  color: var(--lyc_ink);
+  font-weight: 600;
+  word-break: break-all;
+}
+
+.lyc_kb_ext {
+  display: inline-block;
+  padding: 1px 7px;
+  border: 1px solid var(--lyc_rule);
+  border-radius: 3px;
+  font-family: var(--lyc_mono);
+  font-size: 10.5px;
+  letter-spacing: 0.06em;
+  text-transform: uppercase;
+  color: var(--lyc_pine);
+}
+
+.lyc_kb_del {
+  padding: 4px 10px;
+  border: 1px solid var(--lyc_rule);
+  border-radius: 3px;
+  background: transparent;
+  color: var(--lyc_ink_soft);
+  font-family: inherit;
+  font-size: 12px;
+  cursor: pointer;
+  transition: border-color 0.18s var(--lyc_ease), color 0.18s var(--lyc_ease);
+}
+
+.lyc_kb_del:hover {
+  border-color: var(--lyc_accent);
+  color: var(--lyc_accent);
+}
+
+.lyc_kb_empty {
+  padding: 24px 16px;
+  border: 1px dashed var(--lyc_rule);
+  border-radius: 4px;
+  color: var(--lyc_mute);
+  font-size: 13px;
+  text-align: center;
+}
+
+/* 提问区 */
+.lyc_kb_ask_form {
+  display: grid;
+  gap: 12px;
+}
+
+.lyc_kb_question {
+  height: auto;
+  min-height: 76px;
+  padding: 11px 14px;
+  line-height: 1.7;
+  resize: vertical;
+}
+
+.lyc_kb_actions {
+  display: flex;
+  align-items: center;
+  gap: 12px;
+  flex-wrap: wrap;
+}
+
+.lyc_kb_answer {
+  margin-top: 18px;
+  padding-top: 18px;
+  border-top: 1px solid var(--lyc_rule_soft);
+}
+
+.lyc_kb_answer:empty {
+  display: none;
+}
+
+.lyc_kb_answer_role {
+  display: block;
+  margin-bottom: 8px;
+  font-size: 10.5px;
+  letter-spacing: 0.16em;
+  text-transform: uppercase;
+  color: var(--lyc_mute);
+}
+
+.lyc_kb_answer_body {
+  padding: 12px 15px;
+  border: 1px solid var(--lyc_rule_soft);
+  border-radius: 6px;
+  background: #f4f2ea;
+  font-size: 14.5px;
+  line-height: 1.85;
+  white-space: pre-wrap;
+  overflow-wrap: break-word;
+  word-break: break-word;
+}
+
+.lyc_kb_sources {
+  margin: 14px 0 0;
+  padding: 0;
+  list-style: none;
+  display: flex;
+  flex-direction: column;
+  gap: 8px;
+}
+
+.lyc_kb_source {
+  padding: 10px 14px;
+  border-left: 3px solid var(--lyc_pine);
+  background: #fbfaf6;
+  font-size: 12.5px;
+  line-height: 1.7;
+  color: var(--lyc_ink_soft);
+  overflow-wrap: break-word;
+  word-break: break-word;
+}
+
+.lyc_kb_source strong {
+  color: var(--lyc_ink);
+}
+
+.lyc_kb_source span {
+  display: block;
+  margin-top: 2px;
+  font-family: var(--lyc_mono);
+  font-size: 11px;
+  color: var(--lyc_mute);
+}
+
+/* 侧栏复用对话页样式 */
+.lyc_kb_side {
+  display: flex;
+  flex-direction: column;
+  gap: 16px;
+}
+
+@media (max-width: 900px) {
+  .lyc_kb_layout {
+    grid-template-columns: minmax(0, 1fr);
+  }
+
+  .lyc_kb_side {
+    display: grid;
+    grid-template-columns: repeat(2, minmax(0, 1fr));
+  }
+}
+
+@media (max-width: 640px) {
+  .lyc_kb_card {
+    padding: 16px;
+  }
+
+  .lyc_kb_table {
+    display: block;
+    overflow-x: auto;
+    white-space: nowrap;
+  }
+
+  .lyc_kb_side {
+    grid-template-columns: minmax(0, 1fr);
+  }
+
+  .lyc_kb_upload_form .lyc_btn {
+    width: 100%;
+  }
+}

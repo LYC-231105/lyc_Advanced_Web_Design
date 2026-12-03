@@ -1,0 +1,418 @@
+/**
+ * 姓名：【lyc】 | 学号：【24001010817】 | 时间：2026-11-23 | 大模型：DeepSeek-V4.1-Flash
+ * 说明：LLM 实践操作痕迹展示页样式 —— 四张演示卡 + 操作痕迹时间线
+ */
+
+.lyc_llm_stats {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 10px 30px;
+  margin-top: 22px;
+  padding-top: 16px;
+  border-top: 1px solid var(--lyc_rule);
+}
+
+.lyc_llm_stat {
+  font-size: 12.5px;
+  color: var(--lyc_ink_soft);
+}
+
+.lyc_llm_stat b {
+  margin-right: 4px;
+  font-size: 20px;
+  font-weight: 700;
+  letter-spacing: -0.02em;
+  color: var(--lyc_pine);
+}
+
+.lyc_llm_grid {
+  display: grid;
+  grid-template-columns: repeat(2, minmax(0, 1fr));
+  gap: 20px;
+  margin-top: 12px;
+}
+
+.lyc_llm_card {
+  display: flex;
+  flex-direction: column;
+  min-width: 0;
+  padding: 24px;
+  border: 1px solid var(--lyc_rule);
+  border-radius: var(--lyc_radius);
+  background: var(--lyc_paper);
+}
+
+.lyc_llm_card_index {
+  font-family: var(--lyc_mono);
+  font-size: 10.5px;
+  letter-spacing: 0.16em;
+  color: var(--lyc_accent);
+}
+
+.lyc_llm_card_title {
+  margin: 8px 0 0;
+  font-size: 18px;
+  font-weight: 700;
+  letter-spacing: -0.01em;
+  color: var(--lyc_ink);
+}
+
+.lyc_llm_card_desc {
+  margin: 6px 0 0;
+  font-size: 12.5px;
+  line-height: 1.75;
+  color: var(--lyc_ink_soft);
+}
+
+.lyc_llm_toolbar {
+  display: flex;
+  align-items: center;
+  flex-wrap: wrap;
+  gap: 10px 12px;
+  margin-top: 16px;
+}
+
+.lyc_llm_label {
+  font-size: 12px;
+  color: var(--lyc_mute);
+}
+
+.lyc_llm_select {
+  height: 38px;
+  padding: 0 10px;
+  border: 1px solid var(--lyc_rule);
+  border-radius: 4px;
+  background: #fbfaf6;
+  font-family: inherit;
+  font-size: 13px;
+  color: var(--lyc_ink);
+  cursor: pointer;
+}
+
+.lyc_llm_select:focus {
+  border-color: var(--lyc_pine);
+  outline: none;
+  box-shadow: 0 0 0 3px rgba(23, 58, 48, 0.12);
+}
+
+.lyc_llm_model {
+  min-width: 0;
+  overflow: hidden;
+  font-family: var(--lyc_mono);
+  font-size: 11.5px;
+  color: var(--lyc_mute);
+  text-overflow: ellipsis;
+  white-space: nowrap;
+}
+
+.lyc_llm_chat {
+  display: flex;
+  flex-direction: column;
+  gap: 10px;
+  flex: 1;
+  min-height: 168px;
+  max-height: 240px;
+  margin-top: 14px;
+  padding: 12px;
+  overflow-y: auto;
+  border: 1px solid var(--lyc_rule_soft);
+  border-radius: 4px;
+  background: #fbfaf6;
+}
+
+.lyc_llm_msg {
+  max-width: 90%;
+  padding: 8px 12px;
+  border-radius: 6px;
+  font-size: 13px;
+  line-height: 1.7;
+  white-space: pre-wrap;
+  overflow-wrap: break-word;
+}
+
+.lyc_llm_msg_user {
+  align-self: flex-end;
+  background: var(--lyc_pine);
+  color: #f7f5ef;
+}
+
+.lyc_llm_msg_ai {
+  align-self: flex-start;
+  border: 1px solid var(--lyc_rule_soft);
+  background: #ffffff;
+  color: var(--lyc_ink);
+}
+
+.lyc_llm_msg_err {
+  align-self: flex-start;
+  border-left: 3px solid var(--lyc_accent);
+  background: #faf1ed;
+  color: #8e3a24;
+}
+
+.lyc_llm_row {
+  display: flex;
+  align-items: center;
+  flex-wrap: wrap;
+  gap: 10px;
+  margin-top: 12px;
+}
+
+.lyc_llm_row .lyc_input {
+  flex: 1 1 160px;
+  height: 42px;
+}
+
+.lyc_llm_row .lyc_btn {
+  height: 42px;
+  padding: 0 18px;
+}
+
+.lyc_llm_file_btn {
+  display: inline-flex;
+  align-items: center;
+  height: 42px;
+  padding: 0 16px;
+  border: 1px dashed rgba(23, 58, 48, 0.4);
+  border-radius: 4px;
+  font-size: 13px;
+  font-weight: 600;
+  color: var(--lyc_pine);
+  cursor: pointer;
+  transition: background-color 0.18s var(--lyc_ease), border-color 0.18s var(--lyc_ease);
+}
+
+.lyc_llm_file_btn:hover {
+  border-color: var(--lyc_pine);
+  background: rgba(23, 58, 48, 0.06);
+}
+
+.lyc_llm_file_btn input {
+  display: none;
+}
+
+.lyc_llm_file_name {
+  margin: 10px 0 0;
+  font-family: var(--lyc_mono);
+  font-size: 11.5px;
+  color: var(--lyc_mute);
+  overflow-wrap: break-word;
+}
+
+.lyc_llm_list {
+  display: flex;
+  flex-direction: column;
+  gap: 6px;
+  max-height: 118px;
+  margin: 10px 0 0;
+  padding: 0;
+  overflow-y: auto;
+  list-style: none;
+  font-size: 12.5px;
+  color: var(--lyc_ink_soft);
+}
+
+.lyc_llm_list li {
+  display: flex;
+  justify-content: space-between;
+  gap: 10px;
+  padding-bottom: 5px;
+  border-bottom: 1px dashed var(--lyc_rule_soft);
+}
+
+.lyc_llm_list small {
+  flex: none;
+  font-family: var(--lyc_mono);
+  font-size: 11px;
+  color: var(--lyc_mute);
+}
+
+.lyc_llm_preview {
+  width: 100%;
+  max-height: 200px;
+  margin-top: 12px;
+  border: 1px solid var(--lyc_rule_soft);
+  border-radius: 4px;
+  background: #f4f2ea;
+  object-fit: contain;
+}
+
+.lyc_llm_prompt {
+  height: 42px;
+  margin-top: 12px;
+}
+
+.lyc_llm_answer {
+  max-height: 260px;
+  margin-top: 12px;
+  padding: 12px 14px;
+  overflow-y: auto;
+  border-left: 3px solid var(--lyc_pine);
+  border-radius: 0 4px 4px 0;
+  background: #f4f2ea;
+  font-size: 13px;
+  line-height: 1.8;
+  color: var(--lyc_ink);
+  white-space: pre-wrap;
+  overflow-wrap: break-word;
+}
+
+.lyc_llm_answer.lyc_llm_error {
+  border-left-color: var(--lyc_accent);
+  background: #faf1ed;
+  color: #8e3a24;
+}
+
+.lyc_llm_sources {
+  display: flex;
+  flex-direction: column;
+  gap: 4px;
+  margin: 10px 0 0;
+  padding: 10px 0 0;
+  border-top: 1px dashed var(--lyc_rule);
+  list-style: none;
+  font-size: 11.5px;
+  color: var(--lyc_ink_soft);
+}
+
+.lyc_llm_sources b {
+  font-weight: 600;
+  color: var(--lyc_pine);
+}
+
+.lyc_llm_note {
+  margin: 14px 0 0;
+  font-size: 11.5px;
+  color: var(--lyc_mute);
+}
+
+.lyc_llm_note a {
+  color: var(--lyc_pine);
+  text-decoration: underline;
+  text-underline-offset: 3px;
+}
+
+.lyc_llm_trace {
+  margin-top: 26px;
+  padding: 24px;
+  border: 1px solid var(--lyc_rule);
+  border-radius: var(--lyc_radius);
+  background: var(--lyc_paper);
+}
+
+.lyc_llm_trace_head {
+  display: flex;
+  align-items: baseline;
+  justify-content: space-between;
+  flex-wrap: wrap;
+  gap: 8px 16px;
+  padding-bottom: 12px;
+  border-bottom: 1px solid var(--lyc_rule);
+}
+
+.lyc_llm_trace_title {
+  margin: 0;
+  font-size: 16px;
+  font-weight: 700;
+  color: var(--lyc_ink);
+}
+
+.lyc_llm_trace_meta {
+  margin-left: 8px;
+  font-family: var(--lyc_mono);
+  font-size: 11px;
+  font-weight: 400;
+  color: var(--lyc_mute);
+}
+
+.lyc_llm_clear {
+  padding: 0;
+  border: none;
+  background: none;
+  font-family: inherit;
+  font-size: 12px;
+  color: var(--lyc_mute);
+  text-decoration: underline;
+  cursor: pointer;
+}
+
+.lyc_llm_clear:hover {
+  color: var(--lyc_accent);
+}
+
+.lyc_llm_trace_list {
+  display: flex;
+  flex-direction: column;
+  max-height: 340px;
+  margin: 6px 0 0;
+  padding: 0;
+  overflow-y: auto;
+  list-style: none;
+  font-size: 12.5px;
+  color: var(--lyc_ink_soft);
+}
+
+.lyc_llm_trace_list li {
+  display: flex;
+  align-items: baseline;
+  gap: 12px;
+  padding: 8px 0;
+  border-bottom: 1px solid var(--lyc_rule_soft);
+}
+
+.lyc_llm_trace_time {
+  flex: none;
+  font-family: var(--lyc_mono);
+  font-size: 11px;
+  color: var(--lyc_mute);
+}
+
+.lyc_llm_trace_tag {
+  flex: none;
+  padding: 1px 7px;
+  border: 1px solid rgba(23, 58, 48, 0.25);
+  border-radius: 3px;
+  background: rgba(23, 58, 48, 0.05);
+  font-size: 10.5px;
+  color: var(--lyc_pine);
+  white-space: nowrap;
+}
+
+.lyc_llm_trace_text {
+  min-width: 0;
+  overflow-wrap: break-word;
+}
+
+.lyc_llm_empty {
+  margin: 14px 0 0;
+  font-size: 12.5px;
+  line-height: 1.8;
+  color: var(--lyc_mute);
+}
+
+@media (max-width: 900px) {
+  .lyc_llm_grid {
+    grid-template-columns: minmax(0, 1fr);
+    gap: 16px;
+  }
+}
+
+@media (max-width: 640px) {
+  .lyc_llm_stats {
+    gap: 8px 20px;
+  }
+
+  .lyc_llm_card {
+    padding: 20px 16px;
+  }
+
+  .lyc_llm_trace {
+    padding: 18px 16px;
+  }
+
+  .lyc_llm_row .lyc_btn,
+  .lyc_llm_file_btn {
+    flex: 1 1 auto;
+    justify-content: center;
+  }
+}

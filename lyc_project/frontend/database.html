@@ -1,0 +1,77 @@
+<!DOCTYPE html>
+<html lang="zh-CN">
+<!-- 姓名：【lyc】 | 学号：【24001010817】 | 时间：2026-11-19 | 大模型：DeepSeek-V4.1-Flash -->
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>数据库连接 | 科技资讯与图文展示平台 · lyc</title>
+  <link rel="stylesheet" href="css/lyc_base.css">
+  <link rel="stylesheet" href="css/lyc_database.css">
+</head>
+<body>
+  <div class="lyc_page">
+    <header class="lyc_topbar">
+      <div class="lyc_topbar_inner">
+        <a class="lyc_brand" href="index.html">
+          <span class="lyc_brand_dot"></span>
+          <span class="lyc_brand_name">科技资讯与图文展示平台</span>
+          <span class="lyc_brand_short">lyc</span>
+          <span class="lyc_brand_sub">lyc · 24001010817</span>
+        </a>
+        <nav class="lyc_nav">
+          <a class="lyc_nav_link" href="index.html">首页</a>
+          <a class="lyc_nav_link" href="news.html">科技新闻</a>
+          <a class="lyc_nav_link" href="gallery.html">图文列表</a>
+          <a class="lyc_nav_link lyc_active" href="database.html">数据库连接</a>
+          <a class="lyc_nav_link" href="chat.html">AI 聊天</a>
+          <a class="lyc_nav_link" href="service.html">在线客服</a>
+          <a class="lyc_nav_link" href="kb.html">知识库</a>
+          <a class="lyc_nav_link" href="vision.html">图像识别</a>
+          <a class="lyc_nav_link" href="asr.html">语音识别</a>
+          <a class="lyc_nav_link" href="llm.html">LLM 实践</a>
+        </nav>
+      </div>
+    </header>
+
+    <main class="lyc_main">
+      <div class="lyc_page_head">
+        <h1 class="lyc_page_title">数据库连接测试</h1>
+        <p class="lyc_page_desc">填写 MySQL 账号密码后点击测试，后端使用 mysql2 实际建立连接并返回数据库版本。</p>
+      </div>
+
+      <div class="lyc_endpoint">
+        <span class="lyc_endpoint_label">接口地址</span>
+        <a id="lyc_db_api" href="/api/db-test">/api/db-test</a>
+      </div>
+
+      <section class="lyc_db_panel">
+        <form class="lyc_db_form" id="lyc_db_form" autocomplete="off">
+          <div class="lyc_field">
+            <label class="lyc_field_label" for="lyc_db_user">用户名</label>
+            <input class="lyc_input" type="text" id="lyc_db_user" name="user" value="root" placeholder="请输入 MySQL 用户名">
+          </div>
+
+          <div class="lyc_field">
+            <label class="lyc_field_label" for="lyc_db_password">密码</label>
+            <input class="lyc_input" type="password" id="lyc_db_password" name="password" value="REDACTED_EXAMPLEamp;" placeholder="请输入 MySQL 密码">
+          </div>
+
+          <div class="lyc_db_actions">
+            <button class="lyc_btn lyc_btn_primary" type="submit" id="lyc_db_btn">测试连接</button>
+            <span class="lyc_db_tip">主机与默认凭据由后端 backend/.env 读取</span>
+          </div>
+        </form>
+
+        <div class="lyc_status" id="lyc_db_result" role="status" aria-live="polite"></div>
+      </section>
+    </main>
+
+    <footer class="lyc_footer">
+      <div>姓名：lyc ｜ 学号：24001010817 ｜ 项目类别：自选 · 模仿</div>
+      <div>后端端口 8817 · 接口统一前缀 /api/ · 统一响应格式 { code, msg, data }</div>
+    </footer>
+  </div>
+
+  <script src="js/lyc_database.js"></script>
+</body>
+</html>

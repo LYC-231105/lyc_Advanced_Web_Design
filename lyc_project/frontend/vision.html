@@ -1,0 +1,109 @@
+<!DOCTYPE html>
+<html lang="zh-CN">
+<!-- 姓名：【lyc】 | 学号：【24001010817】 | 时间：2026-11-23 | 大模型：DeepSeek-V4.1-Flash -->
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>图像识别 | 科技资讯与图文展示平台 · lyc</title>
+  <link rel="stylesheet" href="css/lyc_base.css">
+  <link rel="stylesheet" href="css/lyc_chat.css">
+  <link rel="stylesheet" href="css/lyc_vision.css">
+</head>
+<body data-lyc-page="vision">
+  <div class="lyc_page">
+    <header class="lyc_topbar">
+      <div class="lyc_topbar_inner">
+        <a class="lyc_brand" href="index.html">
+          <span class="lyc_brand_dot"></span>
+          <span class="lyc_brand_name">科技资讯与图文展示平台</span>
+          <span class="lyc_brand_short">lyc</span>
+          <span class="lyc_brand_sub">lyc · 24001010817</span>
+        </a>
+        <nav class="lyc_nav">
+          <a class="lyc_nav_link" href="index.html">首页</a>
+          <a class="lyc_nav_link" href="news.html">科技新闻</a>
+          <a class="lyc_nav_link" href="gallery.html">图文列表</a>
+          <a class="lyc_nav_link" href="database.html">数据库连接</a>
+          <a class="lyc_nav_link" href="chat.html">AI 聊天</a>
+          <a class="lyc_nav_link" href="service.html">在线客服</a>
+          <a class="lyc_nav_link" href="kb.html">知识库</a>
+          <a class="lyc_nav_link lyc_active" href="vision.html">图像识别</a>
+          <a class="lyc_nav_link" href="asr.html">语音识别</a>
+          <a class="lyc_nav_link" href="llm.html">LLM 实践</a>
+        </nav>
+      </div>
+    </header>
+
+    <main class="lyc_main">
+      <div class="lyc_page_head">
+        <h1 class="lyc_page_title">图像识别</h1>
+        <p class="lyc_page_desc">
+          上传一张图片，后端把图片转成 base64 交给硅基流动的视觉模型，返回中文描述。
+          复用 AI 聊天同一把 API Key，只是把模型换成 <strong>Qwen/Qwen3-VL-8B-Instruct</strong>。
+        </p>
+      </div>
+
+      <div class="lyc_vision_layout">
+        <section class="lyc_vision_card">
+          <form id="lyc_vision_form">
+            <label class="lyc_vision_drop" id="lyc_vision_drop" for="lyc_vision_file">
+              <strong>点击选择图片，或把图片拖到这里</strong>
+              <span>支持 png / jpg / webp / gif / bmp，单张不超过 8MB</span>
+              <input type="file" id="lyc_vision_file" accept="image/png,image/jpeg,image/webp,image/gif,image/bmp">
+            </label>
+
+            <div class="lyc_vision_preview" id="lyc_vision_preview">
+              <img id="lyc_vision_img" alt="待识别的图片预览">
+              <div class="lyc_vision_meta">
+                <span id="lyc_vision_meta_name">-</span>
+                <span id="lyc_vision_meta_size">-</span>
+              </div>
+            </div>
+
+            <div class="lyc_vision_field">
+              <label class="lyc_vision_label" for="lyc_vision_prompt">识别要求（可选）</label>
+              <input class="lyc_input" type="text" id="lyc_vision_prompt" placeholder="例如：描述图片里的场景、物体和可见文字">
+            </div>
+
+            <div class="lyc_vision_actions">
+              <button class="lyc_btn lyc_btn_primary" type="submit" id="lyc_vision_btn">开始识别</button>
+              <button class="lyc_chat_clear" type="button" id="lyc_vision_reset">重新选择</button>
+              <span class="lyc_kb_card_hint" id="lyc_vision_state">等待选择图片</span>
+            </div>
+          </form>
+
+          <div class="lyc_vision_result" id="lyc_vision_result" role="status" aria-live="polite"></div>
+        </section>
+
+        <aside class="lyc_vision_side">
+          <div class="lyc_side_card">
+            <h2 class="lyc_side_title">接口</h2>
+            <ul class="lyc_side_list">
+              <li>识别：<strong>POST /api/vision</strong></li>
+              <li>模型：<strong>Qwen/Qwen3-VL-8B-Instruct</strong></li>
+              <li>参数：<strong>multipart/form-data</strong></li>
+            </ul>
+          </div>
+
+          <div class="lyc_side_card">
+            <h2 class="lyc_side_title">Key 与模型</h2>
+            <p>复用 <code>.env</code> 中的 <strong>SILICONFLOW_API_KEY</strong> 与 <strong>SILICONFLOW_BASE_URL</strong>，视觉模型单独由 <strong>SILICONFLOW_VISION_MODEL</strong> 指定。</p>
+          </div>
+
+          <div class="lyc_side_card">
+            <h2 class="lyc_side_title">控制台输出</h2>
+            <p>后端终端会打印发送给视觉模型的数据（图片大小与 base64 长度）和接收到的描述内容。</p>
+          </div>
+        </aside>
+      </div>
+    </main>
+
+    <footer class="lyc_footer">
+      <div>姓名：lyc ｜ 学号：24001010817 ｜ 项目类别：自选 · 模仿</div>
+      <div>后端端口 8817 · 接口统一前缀 /api/ · 统一响应格式 { code, msg, data }</div>
+    </footer>
+  </div>
+
+  <script src="js/lyc_vision.js"></script>
+</body>
+</html>

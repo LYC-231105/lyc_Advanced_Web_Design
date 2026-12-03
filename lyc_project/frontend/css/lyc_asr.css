@@ -1,0 +1,229 @@
+/**
+ * 姓名：【lyc】 | 学号：【24001010817】 | 时间：2026-11-23 | 大模型：DeepSeek-V4.1-Flash
+ * 说明：语音识别页面样式
+ */
+
+.lyc_asr_layout {
+  display: grid;
+  grid-template-columns: minmax(0, 1fr) 300px;
+  gap: 28px;
+  align-items: start;
+  padding-bottom: 20px;
+}
+
+.lyc_asr_card {
+  padding: 22px;
+  border: 1px solid var(--lyc_rule);
+  border-radius: 8px;
+  background: var(--lyc_paper);
+}
+
+.lyc_asr_pick {
+  display: flex;
+  align-items: center;
+  gap: 12px;
+  flex-wrap: wrap;
+  padding-bottom: 18px;
+  border-bottom: 1px solid var(--lyc_rule_soft);
+}
+
+.lyc_asr_record {
+  display: inline-flex;
+  align-items: center;
+  gap: 9px;
+  height: 44px;
+  padding: 0 20px;
+  border: 1px solid var(--lyc_pine);
+  border-radius: 4px;
+  background: var(--lyc_pine);
+  color: #f7f5ef;
+  font-family: inherit;
+  font-size: 14px;
+  font-weight: 600;
+  cursor: pointer;
+  transition: background-color 0.18s var(--lyc_ease), border-color 0.18s var(--lyc_ease);
+}
+
+.lyc_asr_record:hover {
+  background: var(--lyc_pine_hover);
+  border-color: var(--lyc_pine_hover);
+}
+
+.lyc_asr_record.lyc_asr_recording {
+  background: var(--lyc_accent);
+  border-color: var(--lyc_accent);
+}
+
+.lyc_asr_dot {
+  width: 8px;
+  height: 8px;
+  border-radius: 50%;
+  background: #f7f5ef;
+}
+
+.lyc_asr_recording .lyc_asr_dot {
+  animation: lyc_asr_pulse 1s infinite ease-in-out;
+}
+
+@keyframes lyc_asr_pulse {
+  0%, 100% { opacity: 1; transform: scale(1); }
+  50% { opacity: 0.35; transform: scale(0.7); }
+}
+
+.lyc_asr_file {
+  display: inline-flex;
+  align-items: center;
+  height: 44px;
+  padding: 0 18px;
+  border: 1px dashed rgba(23, 58, 48, 0.4);
+  border-radius: 4px;
+  background: rgba(23, 58, 48, 0.03);
+  color: var(--lyc_pine);
+  font-size: 13.5px;
+  font-weight: 600;
+  cursor: pointer;
+  transition: border-color 0.18s var(--lyc_ease), background-color 0.18s var(--lyc_ease);
+}
+
+.lyc_asr_file:hover {
+  border-color: var(--lyc_pine);
+  background: rgba(23, 58, 48, 0.07);
+}
+
+.lyc_asr_file input {
+  position: absolute;
+  width: 1px;
+  height: 1px;
+  opacity: 0;
+}
+
+.lyc_asr_state {
+  font-size: 12.5px;
+  color: var(--lyc_mute);
+}
+
+.lyc_asr_player {
+  display: none;
+  align-items: center;
+  gap: 14px;
+  flex-wrap: wrap;
+  padding: 16px 0;
+  border-bottom: 1px solid var(--lyc_rule_soft);
+}
+
+.lyc_asr_player.lyc_asr_show {
+  display: flex;
+}
+
+.lyc_asr_player audio {
+  flex: 1;
+  min-width: 220px;
+  height: 38px;
+}
+
+.lyc_asr_meta {
+  font-family: var(--lyc_mono);
+  font-size: 11.5px;
+  color: var(--lyc_mute);
+}
+
+.lyc_asr_actions {
+  display: flex;
+  align-items: center;
+  gap: 12px;
+  flex-wrap: wrap;
+  padding-top: 18px;
+}
+
+.lyc_asr_result {
+  margin-top: 20px;
+  padding-top: 18px;
+  border-top: 1px solid var(--lyc_rule_soft);
+}
+
+.lyc_asr_result:empty {
+  display: none;
+}
+
+.lyc_asr_role {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 12px;
+  margin-bottom: 8px;
+  font-size: 10.5px;
+  letter-spacing: 0.16em;
+  text-transform: uppercase;
+  color: var(--lyc_mute);
+}
+
+.lyc_asr_copy {
+  padding: 3px 10px;
+  border: 1px solid var(--lyc_rule);
+  border-radius: 3px;
+  background: transparent;
+  color: var(--lyc_ink_soft);
+  font-family: inherit;
+  font-size: 11.5px;
+  cursor: pointer;
+}
+
+.lyc_asr_copy:hover {
+  border-color: var(--lyc_pine);
+  color: var(--lyc_pine);
+}
+
+.lyc_asr_text {
+  padding: 14px 16px;
+  border: 1px solid var(--lyc_rule_soft);
+  border-left: 3px solid var(--lyc_pine);
+  border-radius: 6px;
+  background: #f4f2ea;
+  font-size: 15px;
+  line-height: 1.9;
+  white-space: pre-wrap;
+  overflow-wrap: break-word;
+  word-break: break-word;
+}
+
+.lyc_asr_text.lyc_asr_error {
+  border-left-color: var(--lyc_accent);
+  background: #faf1ed;
+  color: #8e3a24;
+  font-size: 13.5px;
+}
+
+.lyc_asr_side {
+  display: flex;
+  flex-direction: column;
+  gap: 16px;
+}
+
+@media (max-width: 900px) {
+  .lyc_asr_layout {
+    grid-template-columns: minmax(0, 1fr);
+  }
+
+  .lyc_asr_side {
+    display: grid;
+    grid-template-columns: repeat(2, minmax(0, 1fr));
+  }
+}
+
+@media (max-width: 640px) {
+  .lyc_asr_card {
+    padding: 16px;
+  }
+
+  .lyc_asr_side {
+    grid-template-columns: minmax(0, 1fr);
+  }
+
+  .lyc_asr_pick .lyc_asr_record,
+  .lyc_asr_pick .lyc_asr_file,
+  .lyc_asr_actions .lyc_btn {
+    flex: 1 1 100%;
+    justify-content: center;
+    width: 100%;
+  }
+}

@@ -1,0 +1,432 @@
+/**
+ * 姓名：【lyc】 | 学号：【24001010817】 | 时间：2026-11-19 | 大模型：DeepSeek-V4.1-Flash
+ * 说明：全站基础样式 —— 现代科技杂志主题，统一颜色、字体、间距与公共组件
+ */
+
+:root {
+  --lyc_bg: #f6f4ee;
+  --lyc_paper: #ffffff;
+  --lyc_pine: #173a30;
+  --lyc_pine_hover: #1f4b3e;
+  --lyc_ink: #173a30;
+  --lyc_ink_soft: #2c5249;
+  --lyc_mute: #7c837e;
+  --lyc_rule: rgba(30, 37, 34, 0.14);
+  --lyc_rule_soft: rgba(30, 37, 34, 0.08);
+  --lyc_accent: #a54529;
+  --lyc_fill: #eceae2;
+  --lyc_radius: 6px;
+  --lyc_max: 1120px;
+  --lyc_font: -apple-system, BlinkMacSystemFont, "Segoe UI", "PingFang SC", "Hiragino Sans GB", "Microsoft YaHei", "Source Han Sans SC", sans-serif;
+  --lyc_mono: "SFMono-Regular", Consolas, "Courier New", monospace;
+  --lyc_ease: cubic-bezier(0.2, 0.7, 0.2, 1);
+}
+
+*,
+*::before,
+*::after {
+  box-sizing: border-box;
+}
+
+html,
+body {
+  margin: 0;
+  padding: 0;
+}
+
+body {
+  min-height: 100vh;
+  background: var(--lyc_bg);
+  color: var(--lyc_ink);
+  font-family: var(--lyc_font);
+  font-size: 15px;
+  line-height: 1.75;
+  letter-spacing: 0.002em;
+  -webkit-font-smoothing: antialiased;
+  -moz-osx-font-smoothing: grayscale;
+}
+
+a {
+  color: inherit;
+  text-decoration: none;
+}
+
+img {
+  max-width: 100%;
+}
+
+::selection {
+  background: rgba(23, 58, 48, 0.16);
+  color: #10201a;
+}
+
+:focus-visible {
+  outline: 2px solid var(--lyc_pine);
+  outline-offset: 3px;
+}
+
+.lyc_page {
+  display: flex;
+  flex-direction: column;
+  min-height: 100vh;
+}
+
+/* 顶栏 */
+.lyc_topbar {
+  position: sticky;
+  top: 0;
+  z-index: 20;
+  border-bottom: 1px solid var(--lyc_rule);
+  background: var(--lyc_bg);
+}
+
+.lyc_topbar_inner {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 24px;
+  width: 100%;
+  max-width: var(--lyc_max);
+  margin: 0 auto;
+  padding: 0 32px;
+  height: 68px;
+}
+
+.lyc_brand {
+  display: inline-flex;
+  align-items: center;
+  gap: 10px;
+  min-width: 0;
+  font-size: 13.5px;
+  font-weight: 600;
+  letter-spacing: 0.01em;
+  color: var(--lyc_pine);
+  white-space: nowrap;
+}
+
+.lyc_brand_dot {
+  flex: none;
+  width: 8px;
+  height: 8px;
+  background: var(--lyc_pine);
+}
+
+.lyc_brand_short {
+  display: none;
+}
+
+.lyc_brand_sub {
+  padding-left: 12px;
+  border-left: 1px solid var(--lyc_rule);
+  font-family: var(--lyc_mono);
+  font-size: 11px;
+  font-weight: 400;
+  letter-spacing: 0.04em;
+  color: var(--lyc_mute);
+}
+
+.lyc_nav {
+  display: flex;
+  align-items: center;
+  gap: 24px;
+  flex: none;
+}
+
+.lyc_nav_link {
+  padding: 6px 0;
+  border-bottom: 2px solid transparent;
+  font-size: 13.5px;
+  color: var(--lyc_ink_soft);
+  white-space: nowrap;
+  transition: color 0.18s var(--lyc_ease), border-color 0.18s var(--lyc_ease);
+}
+
+.lyc_nav_link:hover {
+  color: var(--lyc_pine);
+}
+
+.lyc_nav_link.lyc_active {
+  border-bottom-color: var(--lyc_pine);
+  color: var(--lyc_pine);
+  font-weight: 600;
+}
+
+/* 主内容 */
+.lyc_main {
+  flex: 1;
+  width: 100%;
+  max-width: var(--lyc_max);
+  margin: 0 auto;
+  padding: 0 32px 100px;
+}
+
+/* 二级页面标题 */
+.lyc_page_head {
+  padding: 60px 0 26px;
+  max-width: 760px;
+}
+
+.lyc_page_title {
+  margin: 0;
+  font-size: clamp(30px, 3.6vw, 42px);
+  font-weight: 700;
+  line-height: 1.18;
+  letter-spacing: -0.025em;
+  color: var(--lyc_ink);
+}
+
+.lyc_page_desc {
+  margin: 14px 0 0;
+  font-size: 14.5px;
+  line-height: 1.8;
+  color: var(--lyc_ink_soft);
+}
+
+/* 接口地址条 */
+.lyc_endpoint {
+  display: inline-flex;
+  align-items: center;
+  gap: 10px;
+  max-width: 100%;
+  padding: 8px 12px;
+  border: 1px solid var(--lyc_rule);
+  border-radius: 4px;
+  background: var(--lyc_paper);
+  transition: border-color 0.18s var(--lyc_ease);
+}
+
+.lyc_endpoint:hover {
+  border-color: rgba(30, 37, 34, 0.3);
+}
+
+.lyc_endpoint_label {
+  flex: none;
+  font-size: 10.5px;
+  letter-spacing: 0.14em;
+  text-transform: uppercase;
+  color: var(--lyc_mute);
+}
+
+.lyc_endpoint a {
+  overflow: hidden;
+  font-family: var(--lyc_mono);
+  font-size: 12.5px;
+  color: var(--lyc_pine);
+  text-overflow: ellipsis;
+  white-space: nowrap;
+  text-decoration: underline;
+  text-decoration-color: rgba(23, 58, 48, 0.28);
+  text-underline-offset: 3px;
+}
+
+.lyc_endpoint a:hover {
+  text-decoration-color: var(--lyc_pine);
+}
+
+/* 状态占位 */
+.lyc_state {
+  padding: 26px 20px;
+  border: 1px dashed var(--lyc_rule);
+  border-radius: 4px;
+  color: var(--lyc_ink_soft);
+  font-size: 13px;
+  text-align: center;
+}
+
+.lyc_state_error {
+  border-color: rgba(165, 69, 41, 0.4);
+  background: rgba(165, 69, 41, 0.05);
+  color: #8e3a24;
+}
+
+/* 按钮 */
+.lyc_btn {
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  height: 44px;
+  padding: 0 22px;
+  border: 1px solid transparent;
+  border-radius: 4px;
+  font-family: inherit;
+  font-size: 14px;
+  font-weight: 600;
+  letter-spacing: 0.01em;
+  cursor: pointer;
+  transition: background-color 0.18s var(--lyc_ease), color 0.18s var(--lyc_ease), border-color 0.18s var(--lyc_ease);
+}
+
+.lyc_btn_primary {
+  background: var(--lyc_pine);
+  color: #f7f5ef;
+}
+
+.lyc_btn_primary:hover {
+  background: var(--lyc_pine_hover);
+}
+
+.lyc_btn_ghost {
+  border-color: var(--lyc_pine);
+  background: transparent;
+  color: var(--lyc_pine);
+}
+
+.lyc_btn_ghost:hover {
+  background: rgba(23, 58, 48, 0.06);
+}
+
+.lyc_btn:disabled {
+  opacity: 0.55;
+  cursor: progress;
+}
+
+/* 输入框 */
+.lyc_input {
+  width: 100%;
+  height: 46px;
+  padding: 0 14px;
+  border: 1px solid var(--lyc_rule);
+  border-radius: 4px;
+  background: #fbfaf6;
+  color: var(--lyc_ink);
+  font-family: inherit;
+  font-size: 14px;
+  outline: none;
+  transition: border-color 0.18s var(--lyc_ease), box-shadow 0.18s var(--lyc_ease);
+}
+
+.lyc_input::placeholder {
+  color: #9aa19c;
+}
+
+.lyc_input:hover {
+  border-color: rgba(30, 37, 34, 0.28);
+}
+
+.lyc_input:focus {
+  border-color: var(--lyc_pine);
+  box-shadow: 0 0 0 3px rgba(23, 58, 48, 0.12);
+}
+
+/* 页脚 */
+.lyc_footer {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 10px 28px;
+  flex-wrap: wrap;
+  width: 100%;
+  max-width: var(--lyc_max);
+  margin: 0 auto;
+  padding: 26px 32px 40px;
+  border-top: 1px solid var(--lyc_rule);
+  font-size: 12px;
+  letter-spacing: 0.01em;
+  color: var(--lyc_mute);
+}
+
+/* 响应式 */
+@media (max-width: 900px) {
+  .lyc_topbar_inner {
+    height: 62px;
+    gap: 16px;
+  }
+
+  .lyc_brand_sub {
+    display: none;
+  }
+
+  .lyc_nav {
+    gap: 18px;
+    overflow-x: auto;
+    scrollbar-width: none;
+  }
+
+  .lyc_nav::-webkit-scrollbar {
+    display: none;
+  }
+
+  .lyc_main {
+    padding: 0 24px 80px;
+  }
+
+  .lyc_footer {
+    padding: 22px 24px 32px;
+  }
+}
+
+@media (max-width: 640px) {
+  .lyc_topbar_inner {
+    height: auto;
+    padding: 10px 16px;
+    gap: 8px 12px;
+    flex-wrap: wrap;
+  }
+
+  .lyc_brand {
+    flex: 1 1 auto;
+    min-width: 0;
+    overflow: hidden;
+    font-size: 12.5px;
+  }
+
+  .lyc_brand_name {
+    display: inline-block;
+    overflow: hidden;
+    text-overflow: ellipsis;
+    white-space: nowrap;
+  }
+
+  /* 导航放不下就换到第二行，横向可滑动，避免末项被裁切 */
+  .lyc_nav {
+    order: 3;
+    flex: 1 0 100%;
+    gap: 14px;
+    min-width: 0;
+    padding-top: 6px;
+    border-top: 1px solid var(--lyc_rule_soft);
+    overflow-x: auto;
+  }
+
+  .lyc_nav_link {
+    padding: 4px 0;
+    font-size: 12.5px;
+  }
+
+  .lyc_main {
+    padding: 0 16px 64px;
+  }
+
+  .lyc_page_head {
+    padding: 40px 0 22px;
+  }
+
+  .lyc_endpoint {
+    width: 100%;
+  }
+
+  .lyc_footer {
+    padding: 20px 16px 28px;
+    font-size: 11.5px;
+  }
+}
+
+@media (max-width: 480px) {
+  .lyc_brand_name {
+    display: none;
+  }
+
+  .lyc_brand_short {
+    display: inline-block;
+    font-weight: 600;
+  }
+}
+
+@media (prefers-reduced-motion: reduce) {
+  * {
+    transition: none !important;
+    animation: none !important;
+  }
+}
+
+/* lyc_0817 · 2026-11-23 22:20:00 · DeepSeek-V4.1-Flash · 恢复原始尺寸 —— 移除大屏缩放，保持页面原始大小 */

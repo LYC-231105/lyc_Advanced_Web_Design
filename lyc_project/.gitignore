@@ -1,0 +1,22 @@
+# 姓名：【lyc】 | 学号：【24001010817】 | 时间：2026-11-19 | 大模型：DeepSeek-V4.1-Flash
+
+# 依赖目录
+node_modules/
+
+# 环境变量（含数据库凭据，禁止提交）
+.env
+.env.*
+!.env.example
+
+# 日志与系统文件
+*.log
+npm-debug.log*
+.DS_Store
+Thumbs.db
+
+# 编辑器
+.idea/
+.vscode/
+
+# Trae 页面分享缓存
+.trae-html-share-packages/

@@ -1,0 +1,178 @@
+/**
+ * 姓名：【lyc】 | 学号：【24001010817】 | 时间：2026-11-23 | 大模型：DeepSeek-V4.1-Flash
+ * 说明：图像识别页面样式
+ */
+
+.lyc_vision_layout {
+  display: grid;
+  grid-template-columns: minmax(0, 1fr) 300px;
+  gap: 28px;
+  align-items: start;
+  padding-bottom: 20px;
+}
+
+.lyc_vision_card {
+  padding: 22px;
+  border: 1px solid var(--lyc_rule);
+  border-radius: 8px;
+  background: var(--lyc_paper);
+}
+
+.lyc_vision_drop {
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  justify-content: center;
+  gap: 8px;
+  min-height: 240px;
+  padding: 24px;
+  border: 1px dashed rgba(23, 58, 48, 0.35);
+  border-radius: 6px;
+  background: #fbfaf6;
+  color: var(--lyc_mute);
+  font-size: 13px;
+  text-align: center;
+  cursor: pointer;
+  transition: border-color 0.18s var(--lyc_ease), background-color 0.18s var(--lyc_ease);
+}
+
+.lyc_vision_drop:hover,
+.lyc_vision_drop.lyc_vision_over {
+  border-color: var(--lyc_pine);
+  background: rgba(23, 58, 48, 0.04);
+}
+
+.lyc_vision_drop strong {
+  font-size: 14px;
+  color: var(--lyc_pine);
+}
+
+.lyc_vision_drop input {
+  position: absolute;
+  width: 1px;
+  height: 1px;
+  opacity: 0;
+}
+
+.lyc_vision_preview {
+  display: none;
+  width: 100%;
+  margin-top: 16px;
+  border: 1px solid var(--lyc_rule_soft);
+  border-radius: 6px;
+  background: var(--lyc_fill);
+}
+
+.lyc_vision_preview.lyc_vision_show {
+  display: block;
+}
+
+.lyc_vision_preview img {
+  display: block;
+  width: 100%;
+  max-height: 420px;
+  object-fit: contain;
+}
+
+.lyc_vision_meta {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 10px;
+  padding: 8px 12px;
+  border-top: 1px solid var(--lyc_rule_soft);
+  font-family: var(--lyc_mono);
+  font-size: 11.5px;
+  color: var(--lyc_mute);
+}
+
+.lyc_vision_field {
+  margin-top: 18px;
+}
+
+.lyc_vision_label {
+  display: block;
+  margin-bottom: 8px;
+  font-size: 11px;
+  font-weight: 600;
+  letter-spacing: 0.12em;
+  text-transform: uppercase;
+  color: var(--lyc_mute);
+}
+
+.lyc_vision_actions {
+  display: flex;
+  align-items: center;
+  gap: 12px;
+  flex-wrap: wrap;
+  margin-top: 18px;
+}
+
+.lyc_vision_result {
+  margin-top: 22px;
+  padding-top: 20px;
+  border-top: 1px solid var(--lyc_rule_soft);
+}
+
+.lyc_vision_result:empty {
+  display: none;
+}
+
+.lyc_vision_role {
+  display: block;
+  margin-bottom: 8px;
+  font-size: 10.5px;
+  letter-spacing: 0.16em;
+  text-transform: uppercase;
+  color: var(--lyc_mute);
+}
+
+.lyc_vision_body {
+  padding: 14px 16px;
+  border: 1px solid var(--lyc_rule_soft);
+  border-left: 3px solid var(--lyc_pine);
+  border-radius: 6px;
+  background: #f4f2ea;
+  font-size: 14.5px;
+  line-height: 1.85;
+  white-space: pre-wrap;
+  overflow-wrap: break-word;
+  word-break: break-word;
+}
+
+.lyc_vision_body.lyc_vision_error {
+  border-left-color: var(--lyc_accent);
+  background: #faf1ed;
+  color: #8e3a24;
+}
+
+.lyc_vision_side {
+  display: flex;
+  flex-direction: column;
+  gap: 16px;
+}
+
+@media (max-width: 900px) {
+  .lyc_vision_layout {
+    grid-template-columns: minmax(0, 1fr);
+  }
+
+  .lyc_vision_side {
+    display: grid;
+    grid-template-columns: repeat(2, minmax(0, 1fr));
+  }
+}
+
+@media (max-width: 640px) {
+  .lyc_vision_card {
+    padding: 16px;
+  }
+
+  .lyc_vision_side {
+    grid-template-columns: minmax(0, 1fr);
+  }
+
+  .lyc_vision_actions .lyc_btn {
+    width: 100%;
+  }
+}

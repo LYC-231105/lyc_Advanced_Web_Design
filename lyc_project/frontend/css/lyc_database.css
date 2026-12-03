@@ -1,0 +1,89 @@
+/**
+ * 姓名：【lyc】 | 学号：【24001010817】 | 时间：2026-11-19 | 大模型：DeepSeek-V4.1-Flash
+ * 说明：数据库连接页样式 —— 简洁工具页，收窄表单与清晰的连接结果反馈
+ */
+
+.lyc_db_panel {
+  max-width: 460px;
+  margin-top: 8px;
+  padding: 30px;
+  border: 1px solid var(--lyc_rule);
+  border-radius: 8px;
+  background: var(--lyc_paper);
+}
+
+.lyc_db_form {
+  display: flex;
+  flex-direction: column;
+  gap: 18px;
+}
+
+.lyc_field {
+  display: flex;
+  flex-direction: column;
+  gap: 8px;
+}
+
+.lyc_field_label {
+  font-size: 12px;
+  font-weight: 600;
+  letter-spacing: 0.04em;
+  color: var(--lyc_ink);
+}
+
+.lyc_db_actions {
+  display: flex;
+  flex-direction: column;
+  align-items: flex-start;
+  gap: 12px;
+  margin-top: 4px;
+}
+
+.lyc_db_actions .lyc_btn {
+  width: 100%;
+}
+
+.lyc_db_tip {
+  font-size: 12px;
+  line-height: 1.7;
+  color: var(--lyc_mute);
+}
+
+/* 结果提示：默认隐藏，show 后显示；颜色只作辅助 */
+.lyc_status {
+  display: none;
+}
+
+.lyc_status_show {
+  display: block;
+  margin-top: 22px;
+  padding: 12px 14px;
+  border: 1px solid var(--lyc_rule);
+  border-left: 3px solid var(--lyc_mute);
+  border-radius: 4px;
+  background: #fbfaf6;
+  font-size: 13px;
+  line-height: 1.7;
+  color: var(--lyc_ink_soft);
+  overflow-wrap: break-word;
+  word-break: break-word;
+  white-space: normal;
+}
+
+.lyc_status_success {
+  border-left-color: #2f6b4e;
+  background: #f2f5ef;
+  color: #23503a;
+}
+
+.lyc_status_error {
+  border-left-color: var(--lyc_accent);
+  background: #faf1ed;
+  color: #8e3a24;
+}
+
+@media (max-width: 640px) {
+  .lyc_db_panel {
+    padding: 22px;
+  }
+}
