@@ -11,7 +11,7 @@
 
 纯数字或标点评价会提示补充使用感受。每个服务进程最多同时处理 3 条评价，默认每天最多接受 100 次分析请求（UTC 日期切换或进程重启后重新计数），可用服务端环境变量 `AI_DAILY_LIMIT` 调整。
 
-从商城首页页脚或商品详情的评价区进入。默认分析地址为 http://127.0.0.1:8817/frontend/index.html，商城首页为 http://127.0.0.1:8817/。AI 服务由 Express 托管；使用原静态地址浏览时，按分析页中的本机入口打开服务。
+从商城顶栏“更多页面”或商品详情的评价区进入 AI 首页，点击 AI 页顶栏“消息”可直达消息列表。商城首页为 http://127.0.0.1:8817/，AI 首页为 http://127.0.0.1:8817/frontend/index.html。本项目按个人学号尾号 817 使用端口 8817。Express 提供完整服务；纯静态托管不包含模型接口。现版为 9 个商城页面、1 个 AI 首页及 1 个后台管理页，共 11 页。以下原商城介绍保留早期版本的统计。
 
 首次复现需要 Node.js 24 或以上、MySQL 8.0，以及兼容 chat/completions 的模型账号。将 backend/.env.example 复制为 backend/.env，填写 MySQL 与模型参数。Windows 下双击 start.bat。也可进入 backend，依次运行 npm ci、npm run db:init、npm start。初始化仅建立配置指定的实验库，默认名为 lyc_vipshop_ai。本机已配置私有凭据文件，backend/.env 选择从当前 Windows 用户目录读取。配置真实凭据后使用上述 Express 服务托管项目。
 

@@ -181,6 +181,22 @@ function liangInitBacktop() {
 }
 
 /* ---------- 顶部返回按钮 ---------- */
+/* lyc_0817 · 2026-12-03 18:35:01 · GPT-5（Codex） · 快捷导航：在现有顶栏增加可收起的页面入口，地址相对于商城根目录。 */
+function liangInitQuickNavigation() {
+    var ai = !!document.querySelector('.liang-review');
+    var host = document.querySelector('.liang-home-brand-top, .liang-header-top, .liang-login-topbar, .liang-profile-head, .liang-review header');
+    if (!host) return;
+    var entries = [['首页','index.html'],['分类','category.html'],['秒杀','seckill.html'],['商品详情','detail.html?id=1'],['消息','messages.html'],['购物车','cart.html'],['个人中心','profile.html'],['登录','login.html'],['设置','settings.html'],['商品管理','admin.html'],['评价分析与 AI 导购','frontend/index.html']];
+    var menu = document.createElement('details'); menu.className = 'liang-quick-nav';
+    var trigger = document.createElement('summary'); trigger.textContent = '•••'; trigger.setAttribute('aria-label','更多页面'); trigger.title = '更多页面'; menu.appendChild(trigger);
+    var nav = document.createElement('nav'); nav.setAttribute('aria-label','更多页面');
+    entries.forEach(function (item) { var a = document.createElement('a'); a.href = (ai ? '../' : '') + item[1]; a.textContent = item[0]; nav.appendChild(a); });
+    menu.appendChild(nav); host.appendChild(menu);
+    document.addEventListener('click', function (e) { if (!menu.contains(e.target)) menu.open = false; });
+    document.addEventListener('keydown', function (e) { if (menu.open && e.key === 'Escape') {menu.open = false; trigger.focus();} });
+    window.addEventListener('pageshow', function () {menu.open = false;});
+}
+
 function liangInitHeaderBack() {
     var btn = document.querySelector(".liang-header-back");
     if (!btn) return;
@@ -214,4 +230,5 @@ document.addEventListener("DOMContentLoaded", function () {
     LiangCart.refreshBadge();
     liangInitBacktop();
     liangInitHeaderBack();
+    liangInitQuickNavigation();
 });

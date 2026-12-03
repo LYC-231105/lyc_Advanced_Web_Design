@@ -1,0 +1,8 @@
+/* lyc_0817 · 2026-12-03 18:35:01 · GPT-5（Codex） · 顶栏更多页面与窄屏菜单。 */
+.liang-quick-nav { position: relative; flex: none; margin-inline-start: 4px; z-index: 120; }
+.liang-quick-nav summary { display: grid; place-items: center; width: 34px; height: 34px; cursor: pointer; font: bold 15px/1 sans-serif; color: inherit; list-style: none; }
+.liang-quick-nav summary::-webkit-details-marker { display: none; }
+.liang-quick-nav nav { position: absolute; top: 100%; right: 0; width: min(250px, 85vw); display: grid; grid-template-columns: 1fr 1fr; padding: 6px; max-height: 65vh; overflow: auto; background: white; color: #333; border: 1px solid #eee; border-radius: 8px; box-shadow: 0 5px 20px #0002; }
+.liang-quick-nav nav a { padding: 10px 6px; color: inherit; font: 14px/1.4 system-ui,sans-serif; text-align: center; text-decoration: none; }
+.liang-quick-nav nav a:focus-visible,.liang-quick-nav nav a:hover { background: #fff0f6; color: #ae0059; }
+.liang-home-brand:has(.liang-quick-nav[open]),.liang-profile-top:has(.liang-quick-nav[open]),.liang-login-topbar:has(.liang-quick-nav[open]) { position: relative; z-index: 125; overflow: visible; }
