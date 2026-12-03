@@ -1,0 +1,23 @@
+{
+  "name": "lyc-backend",
+  "version": "1.0.0",
+  "description": "lyc 全栈项目后端（Express + MySQL）",
+  "main": "server.js",
+  "scripts": {
+    "start": "node server.js",
+    "dev": "node server.js"
+  },
+  "author": "lyc (24001010817)",
+  "license": "MIT",
+  "dependencies": {
+    "cors": "^2.8.5",
+    "dotenv": "^16.4.7",
+    "express": "^4.21.2",
+    "jszip": "^3.10.2",
+    "mammoth": "^1.13.0",
+    "multer": "^2.5.0",
+    "mysql2": "^3.11.5",
+    "pdf-parse": "^2.4.5",
+    "word-extractor": "^1.0.4"
+  }
+}

@@ -1,0 +1,148 @@
+<!DOCTYPE html>
+<html lang="zh-CN">
+<!-- 姓名：【lyc】 | 学号：【24001010817】 | 时间：2026-11-23 | 大模型：DeepSeek-V4.1-Flash -->
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>LLM 实践操作痕迹 | 科技资讯与图文展示平台 · lyc</title>
+  <link rel="stylesheet" href="css/lyc_base.css">
+  <link rel="stylesheet" href="css/lyc_llm.css">
+</head>
+<body>
+  <div class="lyc_page">
+    <header class="lyc_topbar">
+      <div class="lyc_topbar_inner">
+        <a class="lyc_brand" href="index.html">
+          <span class="lyc_brand_dot"></span>
+          <span class="lyc_brand_name">科技资讯与图文展示平台</span>
+          <span class="lyc_brand_short">lyc</span>
+          <span class="lyc_brand_sub">lyc · 24001010817</span>
+        </a>
+        <nav class="lyc_nav">
+          <a class="lyc_nav_link" href="index.html">首页</a>
+          <a class="lyc_nav_link" href="news.html">科技新闻</a>
+          <a class="lyc_nav_link" href="gallery.html">图文列表</a>
+          <a class="lyc_nav_link" href="database.html">数据库连接</a>
+          <a class="lyc_nav_link" href="chat.html">AI 聊天</a>
+          <a class="lyc_nav_link" href="service.html">在线客服</a>
+          <a class="lyc_nav_link" href="kb.html">知识库</a>
+          <a class="lyc_nav_link" href="vision.html">图像识别</a>
+          <a class="lyc_nav_link" href="asr.html">语音识别</a>
+          <a class="lyc_nav_link lyc_active" href="llm.html">LLM 实践</a>
+        </nav>
+      </div>
+    </header>
+
+    <main class="lyc_main">
+      <div class="lyc_page_head">
+        <h1 class="lyc_page_title">LLM 实践操作痕迹</h1>
+        <p class="lyc_page_desc">
+          课程实践的现场演示台：多平台 AI 客服切换、知识库问答、图像识别、语音识别。
+          按 ① 切平台对话 → ② 上传文档提问 → ③ 上传图片 → ④ 上传音频 的顺序演示即可。
+        </p>
+        <div class="lyc_llm_stats">
+          <span class="lyc_llm_stat"><b>4</b> 项能力</span>
+          <span class="lyc_llm_stat"><b>2</b> 个大模型平台</span>
+        </div>
+      </div>
+
+      <div class="lyc_llm_grid">
+        <section class="lyc_llm_card" aria-label="多平台 AI 客服">
+          <span class="lyc_llm_card_index">01 / AI SERVICE</span>
+          <h2 class="lyc_llm_card_title">多平台 AI 客服</h2>
+          <p class="lyc_llm_card_desc">后端从 .env 读取 Key，前端只负责传平台名。切换平台后，前面的对话会一并发送，回答照常。</p>
+
+          <div class="lyc_llm_toolbar">
+            <label class="lyc_llm_label" for="lyc_llm_provider">平台</label>
+            <select class="lyc_llm_select" id="lyc_llm_provider">
+              <option value="siliconflow">硅基流动</option>
+              <option value="qiniu">七牛云</option>
+            </select>
+            <span class="lyc_llm_model" id="lyc_llm_model">模型加载中 ...</span>
+          </div>
+
+          <div class="lyc_llm_chat" id="lyc_llm_chat_log" role="log" aria-live="polite">
+            <div class="lyc_llm_msg lyc_llm_msg_ai">您好，欢迎光临中华美食街！营业时间、招牌菜、配送范围这三类问题都可以问我。</div>
+          </div>
+
+          <form class="lyc_llm_row" id="lyc_llm_chat_form">
+            <input class="lyc_input" id="lyc_llm_chat_input" type="text" placeholder="例如：你们几点营业？" autocomplete="off">
+            <button class="lyc_btn lyc_btn_primary" type="submit" id="lyc_llm_chat_send">发送</button>
+          </form>
+
+          <p class="lyc_llm_note">完整客服页：<a href="service.html">service.html</a> ｜ 接口：POST /api/chat</p>
+        </section>
+
+        <section class="lyc_llm_card" aria-label="知识库问答">
+          <span class="lyc_llm_card_index">02 / RAG</span>
+          <h2 class="lyc_llm_card_title">知识库问答</h2>
+          <p class="lyc_llm_card_desc">上传 doc / docx / ppt / pptx / pdf / txt，解析分片入库；提问时先检索片段，再把上下文交给大模型回答。</p>
+
+          <div class="lyc_llm_toolbar">
+            <label class="lyc_llm_file_btn">
+              上传知识库文件
+              <input type="file" id="lyc_llm_kb_file" accept=".txt,.md,.doc,.docx,.ppt,.pptx,.pdf">
+            </label>
+            <span class="lyc_llm_model" id="lyc_llm_kb_summary">知识库加载中 ...</span>
+          </div>
+
+          <ul class="lyc_llm_list" id="lyc_llm_kb_list"></ul>
+
+          <form class="lyc_llm_row" id="lyc_llm_kb_form">
+            <input class="lyc_input" id="lyc_llm_kb_input" type="text" placeholder="例如：中华美食街的营业时间是几点？" autocomplete="off">
+            <button class="lyc_btn lyc_btn_primary" type="submit" id="lyc_llm_kb_send">提问</button>
+          </form>
+
+          <div class="lyc_llm_answer" id="lyc_llm_kb_answer" hidden></div>
+          <p class="lyc_llm_note">完整管理页：<a href="kb.html">kb.html</a> ｜ 接口：POST /api/kb/ask</p>
+        </section>
+
+        <section class="lyc_llm_card" aria-label="图像识别">
+          <span class="lyc_llm_card_index">03 / VISION</span>
+          <h2 class="lyc_llm_card_title">图像识别</h2>
+          <p class="lyc_llm_card_desc">上传图片，视觉模型返回中文描述；复用同一把硅基流动 API Key，模型由 .env 指定。</p>
+
+          <div class="lyc_llm_toolbar">
+            <label class="lyc_llm_file_btn">
+              选择图片
+              <input type="file" id="lyc_llm_vision_file" accept="image/png,image/jpeg,image/webp,image/gif,image/bmp">
+            </label>
+            <button class="lyc_btn lyc_btn_ghost" type="button" id="lyc_llm_vision_send">开始识别</button>
+          </div>
+
+          <img class="lyc_llm_preview" id="lyc_llm_vision_preview" alt="待识别图片预览" hidden>
+          <input class="lyc_input lyc_llm_prompt" id="lyc_llm_vision_prompt" type="text" placeholder="识别要求（可留空，例如：请描述图片内容并列出可见文字）" autocomplete="off">
+
+          <div class="lyc_llm_answer" id="lyc_llm_vision_result" hidden></div>
+          <p class="lyc_llm_note">完整页面：<a href="vision.html">vision.html</a> ｜ 接口：POST /api/vision</p>
+        </section>
+
+        <section class="lyc_llm_card" aria-label="语音识别">
+          <span class="lyc_llm_card_index">04 / SPEECH</span>
+          <h2 class="lyc_llm_card_title">语音识别</h2>
+          <p class="lyc_llm_card_desc">上传音频，由七牛云 Qwen-Audio-3.0-ASR-Flash 转成文字；需要麦克风录音请到语音识别页。</p>
+
+          <div class="lyc_llm_toolbar">
+            <label class="lyc_llm_file_btn">
+              选择音频
+              <input type="file" id="lyc_llm_asr_file" accept=".wav,.mp3,.m4a,.aac,.flac,.ogg,.opus,.webm,audio/*">
+            </label>
+            <button class="lyc_btn lyc_btn_ghost" type="button" id="lyc_llm_asr_send">开始识别</button>
+          </div>
+
+          <p class="lyc_llm_file_name" id="lyc_llm_asr_name">还没有选择音频</p>
+          <div class="lyc_llm_answer" id="lyc_llm_asr_result" hidden></div>
+          <p class="lyc_llm_note">录音入口：<a href="asr.html">asr.html</a> ｜ 接口：POST /api/asr</p>
+        </section>
+      </div>
+    </main>
+
+    <footer class="lyc_footer">
+      <div>姓名：lyc ｜ 学号：24001010817 ｜ 项目类别：自选 · 模仿</div>
+      <div>后端端口 8817 · 接口统一前缀 /api/ · 统一响应格式 { code, msg, data }</div>
+    </footer>
+  </div>
+
+  <script src="js/lyc_llm.js"></script>
+</body>
+</html>

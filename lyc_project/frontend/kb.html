@@ -1,0 +1,126 @@
+<!DOCTYPE html>
+<html lang="zh-CN">
+<!-- 姓名：【lyc】 | 学号：【24001010817】 | 时间：2026-11-23 | 大模型：DeepSeek-V4.1-Flash -->
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>知识库问答 | 科技资讯与图文展示平台 · lyc</title>
+  <link rel="stylesheet" href="css/lyc_base.css">
+  <link rel="stylesheet" href="css/lyc_chat.css">
+  <link rel="stylesheet" href="css/lyc_kb.css">
+</head>
+<body data-lyc-page="kb">
+  <div class="lyc_page">
+    <header class="lyc_topbar">
+      <div class="lyc_topbar_inner">
+        <a class="lyc_brand" href="index.html">
+          <span class="lyc_brand_dot"></span>
+          <span class="lyc_brand_name">科技资讯与图文展示平台</span>
+          <span class="lyc_brand_short">lyc</span>
+          <span class="lyc_brand_sub">lyc · 24001010817</span>
+        </a>
+        <nav class="lyc_nav">
+          <a class="lyc_nav_link" href="index.html">首页</a>
+          <a class="lyc_nav_link" href="news.html">科技新闻</a>
+          <a class="lyc_nav_link" href="gallery.html">图文列表</a>
+          <a class="lyc_nav_link" href="database.html">数据库连接</a>
+          <a class="lyc_nav_link" href="chat.html">AI 聊天</a>
+          <a class="lyc_nav_link" href="service.html">在线客服</a>
+          <a class="lyc_nav_link lyc_active" href="kb.html">知识库</a>
+          <a class="lyc_nav_link" href="vision.html">图像识别</a>
+          <a class="lyc_nav_link" href="asr.html">语音识别</a>
+          <a class="lyc_nav_link" href="llm.html">LLM 实践</a>
+        </nav>
+      </div>
+    </header>
+
+    <main class="lyc_main">
+      <div class="lyc_page_head">
+        <h1 class="lyc_page_title">知识库问答（RAG）</h1>
+        <p class="lyc_page_desc">
+          上传本地文档 → 解析成文字 → 切成片段入库 → 提问时先检索最相关的片段，再交给大模型回答。
+          支持 doc、docx、ppt、pptx、pdf、txt，单文件不超过 10MB。
+        </p>
+      </div>
+
+      <div class="lyc_kb_layout">
+        <section class="lyc_kb_main">
+          <div class="lyc_kb_card">
+            <div class="lyc_kb_card_head">
+              <h2 class="lyc_kb_card_title">上传知识库文件</h2>
+              <span class="lyc_kb_card_hint">解析后的文字写入 lyc_kb_file / lyc_kb_chunk</span>
+            </div>
+
+            <form class="lyc_kb_upload_form" id="lyc_kb_upload_form">
+              <label class="lyc_kb_file_label" for="lyc_kb_file">
+                选择文件
+                <input type="file" id="lyc_kb_file" accept=".txt,.md,.doc,.docx,.ppt,.pptx,.pdf">
+              </label>
+              <span class="lyc_kb_file_name" id="lyc_kb_file_name">未选择文件</span>
+              <button class="lyc_btn lyc_btn_primary" type="submit" id="lyc_kb_upload_btn">上传并解析</button>
+            </form>
+
+            <div class="lyc_kb_msg" id="lyc_kb_upload_msg" role="status" aria-live="polite"></div>
+          </div>
+
+          <div class="lyc_kb_card">
+            <div class="lyc_kb_card_head">
+              <h2 class="lyc_kb_card_title">知识库文件管理</h2>
+              <span class="lyc_kb_card_hint" id="lyc_kb_summary">加载中 ...</span>
+            </div>
+            <div id="lyc_kb_files">
+              <div class="lyc_kb_empty">正在加载知识库文件 ...</div>
+            </div>
+          </div>
+
+          <div class="lyc_kb_card">
+            <div class="lyc_kb_card_head">
+              <h2 class="lyc_kb_card_title">基于知识库提问</h2>
+              <span class="lyc_kb_card_hint">接口 POST /api/kb/ask</span>
+            </div>
+
+            <form class="lyc_kb_ask_form" id="lyc_kb_ask_form">
+              <textarea class="lyc_input lyc_kb_question" id="lyc_kb_question" rows="3" placeholder="例如：中华美食街的营业时间是几点？外卖配送范围有多大？"></textarea>
+              <div class="lyc_kb_actions">
+                <button class="lyc_btn lyc_btn_primary" type="submit" id="lyc_kb_ask_btn">提问</button>
+                <span class="lyc_kb_card_hint" id="lyc_kb_ask_hint">先检索知识库，再把命中片段发给大模型</span>
+              </div>
+            </form>
+
+            <div class="lyc_kb_answer" id="lyc_kb_answer" role="status" aria-live="polite"></div>
+          </div>
+        </section>
+
+        <aside class="lyc_kb_side">
+          <div class="lyc_side_card">
+            <h2 class="lyc_side_title">RAG 流程</h2>
+            <ul class="lyc_side_list">
+              <li>1. 上传 <strong>doc / docx / ppt / pptx / pdf / txt</strong></li>
+              <li>2. 解析成纯文本并切成片段</li>
+              <li>3. 提问时关键词打分取前 3 段</li>
+              <li>4. 拼接上下文交给大模型回答</li>
+            </ul>
+          </div>
+
+          <div class="lyc_side_card">
+            <h2 class="lyc_side_title">控制台输出</h2>
+            <p>后端终端会打印 <strong>发送给大模型的数据</strong> 与 <strong>接收自大模型的数据</strong>；浏览器控制台同时输出接口返回。</p>
+          </div>
+
+          <div class="lyc_side_card">
+            <h2 class="lyc_side_title">示例文件</h2>
+            <p>项目已内置 2 个知识库文件：<br>• 中华美食街客服知识库.docx<br>• 平台使用说明.txt<br>可删除后重新上传测试解析。</p>
+          </div>
+        </aside>
+      </div>
+    </main>
+
+    <footer class="lyc_footer">
+      <div>姓名：lyc ｜ 学号：24001010817 ｜ 项目类别：自选 · 模仿</div>
+      <div>后端端口 8817 · 接口统一前缀 /api/ · 统一响应格式 { code, msg, data }</div>
+    </footer>
+  </div>
+
+  <script src="js/lyc_kb.js"></script>
+</body>
+</html>

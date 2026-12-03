@@ -1,0 +1,113 @@
+<!DOCTYPE html>
+<html lang="zh-CN">
+<!-- 姓名：【lyc】 | 学号：【24001010817】 | 时间：2026-11-23 | 大模型：DeepSeek-V4.1-Flash -->
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>AI 聊天 | 科技资讯与图文展示平台 · lyc</title>
+  <link rel="stylesheet" href="css/lyc_base.css">
+  <link rel="stylesheet" href="css/lyc_chat.css">
+</head>
+<body data-lyc-mode="chat">
+  <div class="lyc_page">
+    <header class="lyc_topbar">
+      <div class="lyc_topbar_inner">
+        <a class="lyc_brand" href="index.html">
+          <span class="lyc_brand_dot"></span>
+          <span class="lyc_brand_name">科技资讯与图文展示平台</span>
+          <span class="lyc_brand_short">lyc</span>
+          <span class="lyc_brand_sub">lyc · 24001010817</span>
+        </a>
+        <nav class="lyc_nav">
+          <a class="lyc_nav_link" href="index.html">首页</a>
+          <a class="lyc_nav_link" href="news.html">科技新闻</a>
+          <a class="lyc_nav_link" href="gallery.html">图文列表</a>
+          <a class="lyc_nav_link" href="database.html">数据库连接</a>
+          <a class="lyc_nav_link lyc_active" href="chat.html">AI 聊天</a>
+          <a class="lyc_nav_link" href="service.html">在线客服</a>
+          <a class="lyc_nav_link" href="kb.html">知识库</a>
+          <a class="lyc_nav_link" href="vision.html">图像识别</a>
+          <a class="lyc_nav_link" href="asr.html">语音识别</a>
+          <a class="lyc_nav_link" href="llm.html">LLM 实践</a>
+        </nav>
+      </div>
+    </header>
+
+    <main class="lyc_main">
+      <div class="lyc_page_head">
+        <h1 class="lyc_page_title">AI 聊天</h1>
+        <p class="lyc_page_desc">
+          前端把你的问题发给自己的后端 <strong>/api/chat</strong>，后端带上 <code>.env</code> 里的 Key 去请求大模型。
+          Key 不出现在网页源码里，换平台也只改后端配置。
+        </p>
+      </div>
+
+      <div class="lyc_chat_layout">
+        <section class="lyc_chat_panel" aria-label="对话区">
+          <div class="lyc_chat_bar">
+            <label class="lyc_chat_pick" for="lyc_chat_provider">
+              模型平台
+              <select class="lyc_chat_select" id="lyc_chat_provider">
+                <option value="siliconflow">硅基流动</option>
+                <option value="qiniu">七牛云</option>
+              </select>
+            </label>
+            <span class="lyc_chat_model" id="lyc_chat_model">模型加载中 ...</span>
+            <button class="lyc_chat_clear" type="button" id="lyc_chat_clear">清空对话</button>
+          </div>
+
+          <div class="lyc_chat_log" id="lyc_chat_log" role="log" aria-live="polite">
+            <div class="lyc_chat_empty">还没有对话，先在下面输入一个问题吧</div>
+          </div>
+
+          <div class="lyc_chat_thinking" id="lyc_chat_thinking" hidden>
+            <span class="lyc_dot"></span><span class="lyc_dot"></span><span class="lyc_dot"></span>
+            <span>正在思考…</span>
+          </div>
+
+          <form class="lyc_chat_form" id="lyc_chat_form">
+            <textarea class="lyc_input lyc_chat_textarea" id="lyc_chat_input" rows="2" placeholder="输入你的问题，Enter 发送，Shift + Enter 换行"></textarea>
+            <button class="lyc_btn lyc_btn_primary" type="submit" id="lyc_chat_send">发送</button>
+          </form>
+
+          <div class="lyc_chips" id="lyc_chat_chips">
+            <button class="lyc_chip" type="button" data-lyc-question="你好，请用一句话介绍一下你自己。">介绍一下你自己</button>
+            <button class="lyc_chip" type="button" data-lyc-question="用三句话解释什么是 RESTful API。">解释 RESTful API</button>
+            <button class="lyc_chip" type="button" data-lyc-question="我刚才问了什么？">我刚才问了什么</button>
+          </div>
+
+          <p class="lyc_chat_hint">Key 仅保存在 <code>backend/.env</code>，前端只请求 <code>/api/chat</code>；多轮对话会把历史消息一起发送。</p>
+        </section>
+
+        <aside class="lyc_chat_side">
+          <div class="lyc_side_card">
+            <h2 class="lyc_side_title">接口</h2>
+            <ul class="lyc_side_list">
+              <li>对话：<strong>POST /api/chat</strong></li>
+              <li>平台：<strong>GET /api/chat/providers</strong></li>
+              <li>端口：<strong>8817</strong></li>
+            </ul>
+          </div>
+
+          <div class="lyc_side_card">
+            <h2 class="lyc_side_title">多轮对话</h2>
+            <p>模型本身不记事。每次请求都把之前的全部消息放进 <code>messages</code> 数组一起发送，所以它能回答“我刚才问了什么”。</p>
+          </div>
+
+          <div class="lyc_side_card">
+            <h2 class="lyc_side_title">换平台只改三处</h2>
+            <p><strong>baseURL</strong> · <strong>model</strong> · <strong>apiKey</strong>。两家平台都兼容 OpenAI 接口格式，代码结构不用动。</p>
+          </div>
+        </aside>
+      </div>
+    </main>
+
+    <footer class="lyc_footer">
+      <div>姓名：lyc ｜ 学号：24001010817 ｜ 项目类别：自选 · 模仿</div>
+      <div>后端端口 8817 · 接口统一前缀 /api/ · 统一响应格式 { code, msg, data }</div>
+    </footer>
+  </div>
+
+  <script src="js/lyc_chat.js"></script>
+</body>
+</html>

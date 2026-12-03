@@ -1,0 +1,118 @@
+<!DOCTYPE html>
+<html lang="zh-CN">
+<!-- 姓名：【lyc】 | 学号：【24001010817】 | 时间：2026-11-23 | 大模型：DeepSeek-V4.1-Flash -->
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>在线客服 | 科技资讯与图文展示平台 · lyc</title>
+  <link rel="stylesheet" href="css/lyc_base.css">
+  <link rel="stylesheet" href="css/lyc_chat.css">
+</head>
+<body data-lyc-mode="service">
+  <div class="lyc_page">
+    <header class="lyc_topbar">
+      <div class="lyc_topbar_inner">
+        <a class="lyc_brand" href="index.html">
+          <span class="lyc_brand_dot"></span>
+          <span class="lyc_brand_name">科技资讯与图文展示平台</span>
+          <span class="lyc_brand_short">lyc</span>
+          <span class="lyc_brand_sub">lyc · 24001010817</span>
+        </a>
+        <nav class="lyc_nav">
+          <a class="lyc_nav_link" href="index.html">首页</a>
+          <a class="lyc_nav_link" href="news.html">科技新闻</a>
+          <a class="lyc_nav_link" href="gallery.html">图文列表</a>
+          <a class="lyc_nav_link" href="database.html">数据库连接</a>
+          <a class="lyc_nav_link" href="chat.html">AI 聊天</a>
+          <a class="lyc_nav_link lyc_active" href="service.html">在线客服</a>
+          <a class="lyc_nav_link" href="kb.html">知识库</a>
+          <a class="lyc_nav_link" href="vision.html">图像识别</a>
+          <a class="lyc_nav_link" href="asr.html">语音识别</a>
+          <a class="lyc_nav_link" href="llm.html">LLM 实践</a>
+        </nav>
+      </div>
+    </header>
+
+    <main class="lyc_main">
+      <div class="lyc_page_head">
+        <h1 class="lyc_page_title">在线客服</h1>
+        <p class="lyc_page_desc">
+          和「AI 聊天」用的是同一个后端接口，只把 system 提示词换成客服人设：
+          只回答营业时间、招牌菜、配送范围三类问题，其他问题礼貌引导留言。
+        </p>
+      </div>
+
+      <div class="lyc_chat_layout">
+        <section class="lyc_chat_panel" aria-label="客服对话区">
+          <div class="lyc_chat_bar">
+            <label class="lyc_chat_pick" for="lyc_service_provider">
+              模型平台
+              <select class="lyc_chat_select" id="lyc_service_provider">
+                <option value="qiniu">七牛云</option>
+                <option value="siliconflow">硅基流动</option>
+              </select>
+            </label>
+            <span class="lyc_chat_model" id="lyc_service_model">模型加载中 ...</span>
+            <button class="lyc_chat_clear" type="button" id="lyc_service_clear">清空对话</button>
+          </div>
+
+          <div class="lyc_chat_log" id="lyc_service_log" role="log" aria-live="polite">
+            <div class="lyc_msg lyc_msg_ai">
+              <span class="lyc_msg_role">中华美食街客服</span>
+              <div class="lyc_msg_body">您好，欢迎光临中华美食街！营业时间、招牌菜、配送范围这三类问题都可以问我，其他问题我会帮您转成留言。</div>
+            </div>
+          </div>
+
+          <div class="lyc_chat_thinking" id="lyc_service_thinking" hidden>
+            <span class="lyc_dot"></span><span class="lyc_dot"></span><span class="lyc_dot"></span>
+            <span>正在思考…</span>
+          </div>
+
+          <form class="lyc_chat_form" id="lyc_service_form">
+            <textarea class="lyc_input lyc_chat_textarea" id="lyc_service_input" rows="2" placeholder="想咨询营业时间、招牌菜还是配送范围？Enter 发送"></textarea>
+            <button class="lyc_btn lyc_btn_primary" type="submit" id="lyc_service_send">发送</button>
+          </form>
+
+          <div class="lyc_chips" id="lyc_service_chips">
+            <button class="lyc_chip" type="button" data-lyc-question="你们几点开始营业？">你们几点营业</button>
+            <button class="lyc_chip" type="button" data-lyc-question="招牌菜有哪些？">招牌菜有哪些</button>
+            <button class="lyc_chip" type="button" data-lyc-question="配送范围包括哪些区域？">配送范围</button>
+            <button class="lyc_chip" type="button" data-lyc-question="能帮我写一份课程作业吗？">帮我写作业</button>
+            <button class="lyc_chip" type="button" data-lyc-question="你们老板的私人电话是多少？">老板私人电话</button>
+          </div>
+
+          <p class="lyc_chat_hint">Key 仅保存在 <code>backend/.env</code>，前端只请求 <code>/api/chat</code>；换平台只改后端的 baseURL / model / Key。</p>
+        </section>
+
+        <aside class="lyc_chat_side">
+          <div class="lyc_side_card">
+            <h2 class="lyc_side_title">system 提示词</h2>
+            <pre class="lyc_side_prompt">你是「中华美食街」的在线客服。只回答三类问题：
+1. 营业时间
+2. 招牌菜
+3. 配送范围
+其他问题一律礼貌拒绝，并引导用户留下联系方式等回复。回答简短、客气，不超过 80 字。</pre>
+          </div>
+
+          <div class="lyc_side_card">
+            <h2 class="lyc_side_title">为什么能“管住”模型</h2>
+            <p>system 消息在每轮请求里都排在最前面，优先级高于用户输入；同时用“只回答三类问题 + 其他一律引导留言”做双向约束，减少越界回答。</p>
+          </div>
+
+          <div class="lyc_side_card">
+            <h2 class="lyc_side_title">测试建议</h2>
+            <p>3 个该答：营业时间 / 招牌菜 / 配送范围。2 个该拒：写作业 / 老板私人电话。看它是否礼貌引导留言。</p>
+          </div>
+        </aside>
+      </div>
+    </main>
+
+    <footer class="lyc_footer">
+      <div>姓名：lyc ｜ 学号：24001010817 ｜ 项目类别：自选 · 模仿</div>
+      <div>后端端口 8817 · 接口统一前缀 /api/ · 统一响应格式 { code, msg, data }</div>
+    </footer>
+  </div>
+
+  <script src="js/lyc_chat.js"></script>
+</body>
+</html>

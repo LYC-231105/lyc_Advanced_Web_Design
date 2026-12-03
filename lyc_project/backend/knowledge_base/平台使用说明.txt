@@ -1,0 +1,38 @@
+科技资讯与图文展示平台 · 使用说明
+
+一、平台页面
+index.html 首页，展示姓名 lyc、学号 24001010817、项目类别与全部页面入口，右侧为 Canvas 粒子动画。
+news.html 科技新闻，从 MySQL 表 lyc_news 读取 8 条新闻，按发布时间倒序，左图右文排版。
+gallery.html 图文列表，从 lyc_gallery 读取 8 条图文，封面比例 4:3，图片失败显示占位色块。
+database.html 数据库连接测试，输入用户名和密码调用 /api/db-test，成功绿色、失败红色。
+chat.html AI 聊天，支持硅基流动与七牛云切换，保留多轮对话，等待时显示正在思考。
+service.html 在线客服，使用客服人设，只回答营业时间、招牌菜、配送范围三类问题。
+kb.html 知识库问答，上传文档后基于知识库检索回答，可查看引用来源并删除文件。
+vision.html 图像识别，上传图片后由视觉模型返回中文描述。
+
+二、接口说明
+GET /api/health 健康检查，返回服务名与端口 8817。
+POST /api/chat 转发对话到大模型，请求体包含 provider 与 messages。
+GET /api/kb/files 返回知识库文件清单与分片总数。
+POST /api/kb/upload 上传 doc、docx、ppt、pptx、pdf、txt 文件并解析入库。
+DELETE /api/kb/files/:id 删除知识库文件及其全部片段。
+POST /api/kb/ask 基于知识库检索并回答，返回 reply 与 sources。
+POST /api/vision 上传图片，返回视觉模型生成的图片描述。
+
+三、目录与规范
+前端在 frontend 目录，只使用原生 HTML、CSS、JavaScript，不引入任何框架与 CDN。
+后端在 backend 目录，采用 Node.js、Express 与 MVC 分层，控制器在 controllers，模型在 models。
+CSS 类名、JS 变量与函数、数据库表名统一以 lyc_ 开头。
+数据库凭据与大模型 Key 只写在 backend/.env，前端代码中不允许出现。
+
+四、数据库表
+lyc_news 科技新闻表，字段包含标题、摘要、正文、来源、发布时间与封面图。
+lyc_gallery 图文表，字段包含标题、描述、图片地址、分类与创建时间。
+lyc_kb_file 知识库文件表，记录文件名、扩展名、大小、字符数与分片数。
+lyc_kb_chunk 知识库分片表，记录文件 id、序号与分片文本，用于关键词检索。
+
+五、常见问题
+问：为什么 API Key 不能写在前端？答：网页代码公开，Key 会被任何人看到并盗用。
+问：知识库支持哪些格式？答：doc、docx、ppt、pptx、pdf、txt，单文件不超过 10MB。
+问：回答没有引用知识库内容怎么办？答：先确认问题关键词与文档内容一致，再尝试换一种问法。
+问：修改 .env 后为什么没有生效？答：环境变量在启动时读取，需要重启后端服务。

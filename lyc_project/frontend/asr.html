@@ -1,0 +1,107 @@
+<!DOCTYPE html>
+<html lang="zh-CN">
+<!-- 姓名：【lyc】 | 学号：【24001010817】 | 时间：2026-11-23 | 大模型：DeepSeek-V4.1-Flash -->
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>语音识别 | 科技资讯与图文展示平台 · lyc</title>
+  <link rel="stylesheet" href="css/lyc_base.css">
+  <link rel="stylesheet" href="css/lyc_chat.css">
+  <link rel="stylesheet" href="css/lyc_asr.css">
+</head>
+<body data-lyc-page="asr">
+  <div class="lyc_page">
+    <header class="lyc_topbar">
+      <div class="lyc_topbar_inner">
+        <a class="lyc_brand" href="index.html">
+          <span class="lyc_brand_dot"></span>
+          <span class="lyc_brand_name">科技资讯与图文展示平台</span>
+          <span class="lyc_brand_short">lyc</span>
+          <span class="lyc_brand_sub">lyc · 24001010817</span>
+        </a>
+        <nav class="lyc_nav">
+          <a class="lyc_nav_link" href="index.html">首页</a>
+          <a class="lyc_nav_link" href="news.html">科技新闻</a>
+          <a class="lyc_nav_link" href="gallery.html">图文列表</a>
+          <a class="lyc_nav_link" href="database.html">数据库连接</a>
+          <a class="lyc_nav_link" href="chat.html">AI 聊天</a>
+          <a class="lyc_nav_link" href="service.html">在线客服</a>
+          <a class="lyc_nav_link" href="kb.html">知识库</a>
+          <a class="lyc_nav_link" href="vision.html">图像识别</a>
+          <a class="lyc_nav_link lyc_active" href="asr.html">语音识别</a>
+          <a class="lyc_nav_link" href="llm.html">LLM 实践</a>
+        </nav>
+      </div>
+    </header>
+
+    <main class="lyc_main">
+      <div class="lyc_page_head">
+        <h1 class="lyc_page_title">语音识别</h1>
+        <p class="lyc_page_desc">
+          录音或上传音频，由七牛云的 <strong>Qwen-Audio-3.0-ASR-Flash</strong> 模型把语音转成文字。
+          录音在浏览器里转成 16kHz 单声道 WAV 再上传，识别结果可直接复制。
+        </p>
+      </div>
+
+      <div class="lyc_asr_layout">
+        <section class="lyc_asr_card">
+          <div class="lyc_asr_pick">
+            <button class="lyc_asr_record" type="button" id="lyc_asr_record">
+              <span class="lyc_asr_dot"></span>
+              <span id="lyc_asr_record_text">开始录音</span>
+            </button>
+
+            <label class="lyc_asr_file" for="lyc_asr_file">
+              选择音频文件
+              <input type="file" id="lyc_asr_file" accept="audio/wav,audio/mpeg,audio/mp4,audio/x-m4a,audio/aac,audio/flac,audio/ogg,audio/webm,.wav,.mp3,.m4a,.aac,.flac,.ogg,.webm">
+            </label>
+
+            <span class="lyc_asr_state" id="lyc_asr_state">等待录音或选择文件</span>
+          </div>
+
+          <div class="lyc_asr_player" id="lyc_asr_player">
+            <audio id="lyc_asr_audio" controls></audio>
+            <span class="lyc_asr_meta" id="lyc_asr_meta">-</span>
+          </div>
+
+          <div class="lyc_asr_actions">
+            <button class="lyc_btn lyc_btn_primary" type="button" id="lyc_asr_btn">开始识别</button>
+            <button class="lyc_chat_clear" type="button" id="lyc_asr_reset">重置</button>
+            <span class="lyc_asr_state" id="lyc_asr_tip">支持 wav / mp3 / m4a / aac / flac / ogg / webm，≤ 20MB</span>
+          </div>
+
+          <div class="lyc_asr_result" id="lyc_asr_result" role="status" aria-live="polite"></div>
+        </section>
+
+        <aside class="lyc_asr_side">
+          <div class="lyc_side_card">
+            <h2 class="lyc_side_title">接口</h2>
+            <ul class="lyc_side_list">
+              <li>识别：<strong>POST /api/asr</strong></li>
+              <li>模型：<strong>Qwen-Audio-3.0-ASR-Flash</strong></li>
+              <li>参数：<strong>multipart/form-data</strong></li>
+            </ul>
+          </div>
+
+          <div class="lyc_side_card">
+            <h2 class="lyc_side_title">走七牛云</h2>
+            <p>使用 <code>.env</code> 中的 <strong>QINIU_API_KEY</strong> 与 <strong>QINIU_BASE_URL</strong>，模型名由 <strong>QINIU_ASR_MODEL</strong> 指定。</p>
+          </div>
+
+          <div class="lyc_side_card">
+            <h2 class="lyc_side_title">控制台输出</h2>
+            <p>后端终端会打印发送给语音模型的音频元信息（文件名、格式、大小）与接收到的识别文字。</p>
+          </div>
+        </aside>
+      </div>
+    </main>
+
+    <footer class="lyc_footer">
+      <div>姓名：lyc ｜ 学号：24001010817 ｜ 项目类别：自选 · 模仿</div>
+      <div>后端端口 8817 · 接口统一前缀 /api/ · 统一响应格式 { code, msg, data }</div>
+    </footer>
+  </div>
+
+  <script src="js/lyc_asr.js"></script>
+</body>
+</html>

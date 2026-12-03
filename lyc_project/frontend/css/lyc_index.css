@@ -1,0 +1,412 @@
+/**
+ * 姓名：【lyc】 | 学号：【24001010817】 | 时间：2026-11-19 | 大模型：DeepSeek-V4.1-Flash
+ * 说明：首页样式 —— 封面式首屏（左侧文案 + 右侧深绿动画区）、页面入口信息卡
+ */
+
+/* 首屏 */
+.lyc_hero {
+  display: grid;
+  grid-template-columns: minmax(0, 1.04fr) minmax(0, 0.96fr);
+  gap: 56px;
+  align-items: stretch;
+  padding: 64px 0 60px;
+}
+
+.lyc_hero_copy {
+  display: flex;
+  flex-direction: column;
+  justify-content: center;
+  min-width: 0;
+}
+
+.lyc_eyebrow {
+  display: inline-flex;
+  align-items: center;
+  gap: 10px;
+  font-size: 11px;
+  font-weight: 600;
+  letter-spacing: 0.22em;
+  text-transform: uppercase;
+  color: var(--lyc_accent);
+}
+
+.lyc_eyebrow::before {
+  content: "";
+  width: 22px;
+  height: 1px;
+  background: var(--lyc_accent);
+}
+
+.lyc_hero_title {
+  margin: 20px 0 0;
+  font-size: clamp(40px, 5vw, 62px);
+  font-weight: 700;
+  line-height: 1.08;
+  letter-spacing: -0.035em;
+  color: var(--lyc_ink);
+}
+
+.lyc_hero_desc {
+  max-width: 460px;
+  margin: 20px 0 0;
+  font-size: 15px;
+  line-height: 1.9;
+  color: var(--lyc_ink_soft);
+}
+
+.lyc_hero_actions {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 12px;
+  margin-top: 32px;
+}
+
+/* 姓名 / 学号 / 类别 */
+.lyc_meta {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 14px 0;
+  margin-top: 44px;
+  padding-top: 20px;
+  border-top: 1px solid var(--lyc_rule);
+}
+
+.lyc_meta_item {
+  display: flex;
+  flex-direction: column;
+  gap: 4px;
+  padding: 0 28px;
+  border-left: 1px solid var(--lyc_rule);
+}
+
+.lyc_meta_item:first-child {
+  padding-left: 0;
+  border-left: 0;
+}
+
+.lyc_meta_key {
+  font-size: 10.5px;
+  letter-spacing: 0.16em;
+  text-transform: uppercase;
+  color: var(--lyc_mute);
+}
+
+.lyc_meta_value {
+  font-size: 14px;
+  font-weight: 600;
+  letter-spacing: -0.005em;
+  color: var(--lyc_ink);
+}
+
+.lyc_hero_stack {
+  margin: 18px 0 0;
+  font-size: 12px;
+  letter-spacing: 0.02em;
+  color: var(--lyc_mute);
+}
+
+/* 右侧深绿动画区 */
+.lyc_hero_visual {
+  position: relative;
+  min-height: 400px;
+  border-radius: 8px;
+  background: var(--lyc_pine);
+  overflow: hidden;
+}
+
+.lyc_canvas {
+  position: absolute;
+  inset: 0;
+  display: block;
+  width: 100%;
+  height: 100%;
+}
+
+.lyc_visual_caption {
+  position: absolute;
+  left: 18px;
+  bottom: 14px;
+  font-size: 10.5px;
+  letter-spacing: 0.18em;
+  text-transform: uppercase;
+  color: rgba(247, 245, 239, 0.48);
+}
+
+/* 页面入口 */
+.lyc_entries {
+  margin-top: 20px;
+}
+
+.lyc_section_head {
+  display: flex;
+  align-items: baseline;
+  justify-content: space-between;
+  gap: 8px 20px;
+  flex-wrap: wrap;
+  padding-bottom: 14px;
+  border-bottom: 1px solid var(--lyc_rule);
+}
+
+.lyc_section_title {
+  margin: 0;
+  font-size: 17px;
+  font-weight: 700;
+  letter-spacing: -0.01em;
+  color: var(--lyc_ink);
+}
+
+.lyc_section_hint {
+  font-size: 12px;
+  color: var(--lyc_mute);
+}
+
+.lyc_card_grid {
+  display: grid;
+  grid-template-columns: repeat(3, minmax(0, 1fr));
+  gap: 18px;
+  margin-top: 22px;
+}
+
+.lyc_link_card {
+  display: flex;
+  flex-direction: column;
+  min-height: 186px;
+  padding: 24px;
+  border: 1px solid var(--lyc_rule);
+  border-radius: var(--lyc_radius);
+  background: var(--lyc_paper);
+  transition: border-color 0.18s var(--lyc_ease), background-color 0.18s var(--lyc_ease);
+}
+
+.lyc_link_card:hover {
+  border-color: var(--lyc_pine);
+  background: #fbfaf6;
+}
+
+.lyc_card_index {
+  font-family: var(--lyc_mono);
+  font-size: 11px;
+  letter-spacing: 0.1em;
+  color: var(--lyc_accent);
+}
+
+.lyc_card_title {
+  margin-top: 12px;
+  font-size: 19px;
+  font-weight: 700;
+  letter-spacing: -0.015em;
+  color: var(--lyc_ink);
+}
+
+.lyc_card_desc {
+  flex: 1;
+  margin-top: 8px;
+  font-size: 13px;
+  line-height: 1.8;
+  color: var(--lyc_ink_soft);
+}
+
+.lyc_card_arrow {
+  margin-top: 18px;
+  font-size: 12px;
+  font-weight: 600;
+  letter-spacing: 0.02em;
+  color: var(--lyc_pine);
+  transition: transform 0.18s var(--lyc_ease);
+}
+
+.lyc_link_card:hover .lyc_card_arrow {
+  transform: translateX(3px);
+}
+
+/* 09 / LLM LAB：整行卡片内嵌测试痕迹 */
+.lyc_trace_card {
+  grid-column: 1 / -1;
+  min-height: 0;
+}
+
+.lyc_trace_card_top {
+  display: flex;
+  align-items: flex-start;
+  justify-content: space-between;
+  flex-wrap: wrap;
+  gap: 16px 28px;
+}
+
+.lyc_trace_card_main {
+  min-width: 0;
+  flex: 1 1 360px;
+}
+
+.lyc_trace_card .lyc_card_title {
+  margin-top: 10px;
+}
+
+.lyc_trace_card_link {
+  color: inherit;
+}
+
+.lyc_trace_card_link:hover {
+  color: var(--lyc_pine);
+  text-decoration: underline;
+  text-underline-offset: 3px;
+}
+
+.lyc_trace_card_desc {
+  margin: 8px 0 0;
+  max-width: 62ch;
+  font-size: 12.5px;
+  line-height: 1.75;
+  color: var(--lyc_ink_soft);
+}
+
+.lyc_trace_card_aside {
+  display: flex;
+  align-items: baseline;
+  flex-wrap: wrap;
+  gap: 6px 10px;
+}
+
+.lyc_trace_card_count {
+  font-size: 30px;
+  font-weight: 700;
+  line-height: 1;
+  letter-spacing: -0.02em;
+  color: var(--lyc_pine);
+}
+
+.lyc_trace_card_unit {
+  font-size: 12px;
+  color: var(--lyc_mute);
+}
+
+.lyc_trace_card_arrow {
+  margin: 0 0 0 8px;
+  white-space: nowrap;
+}
+
+.lyc_trace_card_empty {
+  margin: 14px 0 0;
+  padding-top: 12px;
+  border-top: 1px solid var(--lyc_rule);
+  font-size: 12.5px;
+  color: var(--lyc_mute);
+}
+
+.lyc_index_trace {
+  display: grid;
+  grid-template-columns: repeat(2, minmax(0, 1fr));
+  gap: 8px 24px;
+  margin: 14px 0 0;
+  padding: 14px 0 0;
+  border-top: 1px solid var(--lyc_rule);
+  list-style: none;
+}
+
+.lyc_index_trace li {
+  display: flex;
+  align-items: baseline;
+  gap: 10px;
+  min-width: 0;
+  padding-bottom: 6px;
+  border-bottom: 1px dashed var(--lyc_rule_soft);
+  font-size: 12.5px;
+  color: var(--lyc_ink_soft);
+}
+
+.lyc_index_trace_time {
+  flex: none;
+  font-family: var(--lyc_mono);
+  font-size: 11px;
+  color: var(--lyc_mute);
+}
+
+.lyc_index_trace_tag {
+  flex: none;
+  padding: 0 6px;
+  border: 1px solid rgba(23, 58, 48, 0.25);
+  border-radius: 3px;
+  background: rgba(23, 58, 48, 0.05);
+  font-size: 10.5px;
+  color: var(--lyc_pine);
+  white-space: nowrap;
+}
+
+.lyc_index_trace_text {
+  min-width: 0;
+  overflow-wrap: break-word;
+}
+
+@media (max-width: 900px) {
+  .lyc_index_trace {
+    grid-template-columns: minmax(0, 1fr);
+    gap: 6px;
+  }
+}
+
+@media (max-width: 900px) {
+  .lyc_hero {
+    grid-template-columns: minmax(0, 1fr);
+    gap: 32px;
+    padding: 44px 0 48px;
+  }
+
+  .lyc_hero_visual {
+    min-height: 300px;
+  }
+
+  .lyc_card_grid {
+    grid-template-columns: repeat(2, minmax(0, 1fr));
+  }
+}
+
+@media (max-width: 640px) {
+  .lyc_hero {
+    padding: 32px 0 40px;
+    gap: 26px;
+  }
+
+  .lyc_hero_title {
+    margin-top: 16px;
+    font-size: clamp(34px, 10vw, 42px);
+  }
+
+  .lyc_hero_desc {
+    margin-top: 16px;
+    font-size: 14px;
+  }
+
+  .lyc_hero_actions {
+    margin-top: 26px;
+  }
+
+  .lyc_hero_actions .lyc_btn {
+    flex: 1 1 auto;
+  }
+
+  .lyc_meta {
+    margin-top: 32px;
+  }
+
+  .lyc_meta_item {
+    padding: 0 18px;
+  }
+
+  .lyc_hero_visual {
+    min-height: 220px;
+  }
+
+  .lyc_entries {
+    margin-top: 12px;
+  }
+
+  .lyc_card_grid {
+    grid-template-columns: minmax(0, 1fr);
+    gap: 12px;
+  }
+
+  .lyc_link_card {
+    min-height: 0;
+    padding: 20px;
+  }
+}
