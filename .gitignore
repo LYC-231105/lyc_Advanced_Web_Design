@@ -1,2 +1,5 @@
 # WorkBuddy 项目数据目录，不上传
 .workbuddy/
+
+# Office 临时锁文件
+~$*
