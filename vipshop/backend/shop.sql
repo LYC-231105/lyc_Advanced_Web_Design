@@ -1,3 +1,4 @@
+-- 姓名：梁钰承（lyc） | 学号：24001010817 | 维护日期：2026-12-07 | 模型：GPT-6（Codex）
 CREATE TABLE IF NOT EXISTS liang_shop_seed (version INT PRIMARY KEY) ENGINE=InnoDB;
 CREATE TABLE IF NOT EXISTS liang_shop_category (
  id INT UNSIGNED PRIMARY KEY AUTO_INCREMENT, name VARCHAR(80) NOT NULL UNIQUE, sections JSON NOT NULL

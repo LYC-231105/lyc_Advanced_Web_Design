@@ -82,3 +82,17 @@ JSON 响应统一含 `code`、`message`、`data`，`msg` 为兼容别名。以�
 entity 可为 products、categories、comments。商品写入 name、brand、price、stock、category，新增还需本地 img；新建和编辑都接受市场价 marketPrice、描述 desc、规格名称 specLabel、规格数组 specs、图集数组 gallery，图片必须是已存在的商城资源。例如 `{"name":"露趾凉鞋","brand":"示例品牌","price":199,"marketPrice":399,"stock":8,"category":"鞋包","img":"img/products/product-1-1.webp","gallery":["img/products/product-1-2.webp"],"desc":"黑色细跟凉鞋","specLabel":"尺码","specs":["37","38"]}`。编辑时省略某个详情字段则保留原值。
 
 分类用 name；评价用 productId、user、stars、content、time。未登录返回 401，非管理员 403，记录不存在 404，重复账号或删除非空分类 409。页面请求后台与 API 均由服务器校验身份。
+
+## 页面内容配置接口（全站 9 个页面 + 全局通用）
+
+静态文案、图片地址、站内链接与输入框占位符统一由 `content-defaults.json` 提供默认值，后台修改后写入 `liang_shop_content` 覆盖默认值；前台只读取当前页面用到的键，接口异常时保留 HTML 原文。
+
+| 方法与路径 | 权限 | 参数与返回 |
+|---|---|---|
+| GET shop/content/:page | 公开 | `{page,values:{键:值}}`，值为「默认值 + 数据库覆盖值」合并结果 |
+| GET admin/content | 管理员 | `{pages:[{page,name,count}],saved}`，saved 为已覆盖的键数 |
+| GET admin/content/:page | 管理员 | `{page,name,fields:[{key,scope,label,kind,hint,default}],values}` |
+| PUT admin/content/:page | 管理员 | 请求 `{values:{键:值}}`，只写传入的键；返回 `{saved:数量}` |
+| DELETE admin/content/:page | 管理员 | 清除该页覆盖值，返回 `{removed:数量}` |
+
+page 取值：index、category、seckill、detail、cart、profile、settings、login、register、messages、admin、frontend。kind 为 text（文本）、placeholder（输入提示）、src（图片）、href（站内链接）。图片必须是 `img/` 下已存在的本地文件，链接只接受站内相对地址，文本最长 1000 字。保存时未出现在请求中的键保持原样，删除接口只影响该页与全局通用。

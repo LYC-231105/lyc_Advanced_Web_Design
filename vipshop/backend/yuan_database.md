@@ -73,3 +73,15 @@ CREATE TABLE IF NOT EXISTS liang_shop_session (
 在空库导入随附 SQL 后，liang_shop_category 有 5 行，liang_shop_product 有 51 行，liang_shop_comment 有 255 行，lyc_sample 有 8 行。liang_shop_seed、liang_shop_user、liang_shop_session、lyc_session、lyc_analysis、lyc_chat_message 各 1 行。账号不可登录，会话已过期；分析与对话均为合成文本，不含真实业务或模型凭据。
 
 在 backend 运行 node export-demo.js 会创建两个独立临时库，生成并恢复 SQL 后逐表核对行数。node shop-check.js 验证登录鉴权、商品／分类／评价管理、详情与统计。旧版首次升级请先备份，停止旧服务，然后运行 npm run db:init，最后 npm start；初始化将 shop_ 表原子改名为 liang_shop_，遇到冲突会停止，不覆盖数据。
+## 页面内容配置表
+
+```sql
+CREATE TABLE IF NOT EXISTS liang_shop_content (
+ cfg_key VARCHAR(160) PRIMARY KEY, cfg_value VARCHAR(1000) NOT NULL,
+ updated_at TIMESTAMP DEFAULT CURRENT_TIMESTAMP ON UPDATE CURRENT_TIMESTAMP
+) ENGINE=InnoDB DEFAULT CHARSET=utf8mb4;
+```
+
+表内只保存被后台修改过的键，键名形如 `index.home-slogan-1`、`global.badge.self`；未被修改的键继续使用 `content-defaults.json` 中的默认值，因此升级和恢复默认都不需要回填数据。服务启动时会自动建表，`npm run db:init` 亦包含该语句。
+
+2026-12-07 已在独立临时库重建 11 张表并逐项比对 8 个配置键值。完整可执行 SQL 同步在 `lyc_database.md`。
