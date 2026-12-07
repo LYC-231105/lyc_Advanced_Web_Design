@@ -1,0 +1,22 @@
+[
+  {
+    "channel": "chrome",
+    "version": "158.0.8127.108",
+    "widths": [
+      320,
+      390
+    ],
+    "pages": 16,
+    "errors": []
+  },
+  {
+    "channel": "msedge",
+    "version": "158.0.4370.61",
+    "widths": [
+      320,
+      390
+    ],
+    "pages": 16,
+    "errors": []
+  }
+]

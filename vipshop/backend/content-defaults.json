@@ -1,0 +1,1924 @@
+{
+  "index": {
+    "index.title": {
+      "label": "唯品会特卖商城-首页-24001010817梁钰承",
+      "kind": "text",
+      "value": "唯品会特卖商城-首页-24001010817梁钰承",
+      "hint": "index → head > title"
+    },
+    "index.home-wordmark.href": {
+      "label": "链接：index.html",
+      "kind": "href",
+      "value": "index.html",
+      "hint": "index → div.liang-home-brand > div.liang-home-brand-top > a.liang-home-wordmark"
+    },
+    "index.home-wordmark-span-1": {
+      "label": "品牌特卖",
+      "kind": "text",
+      "value": "品牌特卖",
+      "hint": "index → div.liang-home-brand-top > a.liang-home-wordmark > span"
+    },
+    "index.home-slogan-1": {
+      "label": "首单38元免邮 · 顺丰配送 · 退换无忧",
+      "kind": "text",
+      "value": "首单38元免邮 · 顺丰配送 · 退换无忧",
+      "hint": "index → div.liang-app.liang-home > div.liang-home-brand > p.liang-home-slogan"
+    },
+    "index.allowance-btn.href": {
+      "label": "链接：seckill.html",
+      "kind": "href",
+      "value": "seckill.html",
+      "hint": "index → header.liang-header > div.liang-search > a.liang-allowance-btn"
+    },
+    "index.allowance-btn-span-2": {
+      "label": "领津贴",
+      "kind": "text",
+      "value": "领津贴",
+      "hint": "index → div.liang-search > a.liang-allowance-btn > span"
+    },
+    "index.channel-nav-a.href": {
+      "label": "链接：index.html",
+      "kind": "href",
+      "value": "index.html",
+      "hint": "index → header.liang-header > nav.liang-channel-nav > a.liang-active"
+    },
+    "index.channel-nav-a-1": {
+      "label": "推荐",
+      "kind": "text",
+      "value": "推荐",
+      "hint": "index → header.liang-header > nav.liang-channel-nav > a.liang-active"
+    },
+    "index.channel-nav-a.href~2": {
+      "label": "链接：category.html?cat=女装",
+      "kind": "href",
+      "value": "category.html?cat=女装",
+      "hint": "index → header.liang-header > nav.liang-channel-nav > a"
+    },
+    "index.channel-nav-a-2": {
+      "label": "女装",
+      "kind": "text",
+      "value": "女装",
+      "hint": "index → header.liang-header > nav.liang-channel-nav > a"
+    },
+    "index.channel-nav-a.href~3": {
+      "label": "链接：category.html?cat=美妆",
+      "kind": "href",
+      "value": "category.html?cat=美妆",
+      "hint": "index → header.liang-header > nav.liang-channel-nav > a"
+    },
+    "index.channel-nav-a-3": {
+      "label": "美妆",
+      "kind": "text",
+      "value": "美妆",
+      "hint": "index → header.liang-header > nav.liang-channel-nav > a"
+    },
+    "index.channel-nav-a.href~4": {
+      "label": "链接：category.html?cat=运动",
+      "kind": "href",
+      "value": "category.html?cat=运动",
+      "hint": "index → header.liang-header > nav.liang-channel-nav > a"
+    },
+    "index.channel-nav-a-4": {
+      "label": "运动",
+      "kind": "text",
+      "value": "运动",
+      "hint": "index → header.liang-header > nav.liang-channel-nav > a"
+    },
+    "index.channel-nav-a.href~5": {
+      "label": "链接：category.html?cat=男装",
+      "kind": "href",
+      "value": "category.html?cat=男装",
+      "hint": "index → header.liang-header > nav.liang-channel-nav > a"
+    },
+    "index.channel-nav-a-5": {
+      "label": "男装",
+      "kind": "text",
+      "value": "男装",
+      "hint": "index → header.liang-header > nav.liang-channel-nav > a"
+    },
+    "index.channel-nav-a.href~6": {
+      "label": "链接：category.html?cat=鞋包",
+      "kind": "href",
+      "value": "category.html?cat=鞋包",
+      "hint": "index → header.liang-header > nav.liang-channel-nav > a"
+    },
+    "index.channel-nav-a-6": {
+      "label": "鞋包",
+      "kind": "text",
+      "value": "鞋包",
+      "hint": "index → header.liang-header > nav.liang-channel-nav > a"
+    },
+    "index.channel-nav-a.href~7": {
+      "label": "链接：category.html",
+      "kind": "href",
+      "value": "category.html",
+      "hint": "index → header.liang-header > nav.liang-channel-nav > a"
+    },
+    "index.channel-nav-a-7": {
+      "label": "全部分类",
+      "kind": "text",
+      "value": "全部分类",
+      "hint": "index → header.liang-header > nav.liang-channel-nav > a"
+    },
+    "index.subsidy-title-1": {
+      "label": "超值尖货",
+      "kind": "text",
+      "value": "超值尖货",
+      "hint": "index → section.liang-subsidy-grid > article.liang-subsidy-card > h2.liang-subsidy-title"
+    },
+    "index.subsidy-item.href": {
+      "label": "链接：detail.html?id=1",
+      "kind": "href",
+      "value": "detail.html?id=1",
+      "hint": "index → section.liang-subsidy-grid > article.liang-subsidy-card > a.liang-subsidy-item"
+    },
+    "index.subsidy-item-img.src": {
+      "label": "图片：product-1-1.webp",
+      "kind": "src",
+      "value": "img/products/product-1-1.webp",
+      "hint": "index → article.liang-subsidy-card > a.liang-subsidy-item > img"
+    },
+    "index.subsidy-sub-1": {
+      "label": "Calvin Klein",
+      "kind": "text",
+      "value": "Calvin Klein",
+      "hint": "index → article.liang-subsidy-card > a.liang-subsidy-item > p.liang-subsidy-sub"
+    },
+    "index.price-pill-tag-1": {
+      "label": "⚡限量",
+      "kind": "text",
+      "value": "⚡限量",
+      "hint": "index → a.liang-subsidy-item > div.liang-price-pill > span.liang-price-pill-tag"
+    },
+    "index.subsidy-title-1~2": {
+      "label": "✦ 限量爆款 ✦",
+      "kind": "text",
+      "value": "✦ 限量爆款 ✦",
+      "hint": "index → section.liang-subsidy-grid > article.liang-subsidy-card.liang-subsidy-card-hot > h2.liang-subsidy-title"
+    },
+    "index.subsidy-item.href~2": {
+      "label": "链接：detail.html?id=2",
+      "kind": "href",
+      "value": "detail.html?id=2",
+      "hint": "index → article.liang-subsidy-card.liang-subsidy-card-hot > div.liang-subsidy-pair > a.liang-subsidy-item"
+    },
+    "index.subsidy-item-img.src~2": {
+      "label": "图片：product-2-1.webp",
+      "kind": "src",
+      "value": "img/products/product-2-1.webp",
+      "hint": "index → div.liang-subsidy-pair > a.liang-subsidy-item > img"
+    },
+    "index.subsidy-sub-1~2": {
+      "label": "彩妆精选",
+      "kind": "text",
+      "value": "彩妆精选",
+      "hint": "index → div.liang-subsidy-pair > a.liang-subsidy-item > p.liang-subsidy-sub"
+    },
+    "index.price-pill-tag-1~2": {
+      "label": "⚡限量",
+      "kind": "text",
+      "value": "⚡限量",
+      "hint": "index → a.liang-subsidy-item > div.liang-price-pill > span.liang-price-pill-tag"
+    },
+    "index.subsidy-item.href~3": {
+      "label": "链接：detail.html?id=10",
+      "kind": "href",
+      "value": "detail.html?id=10",
+      "hint": "index → article.liang-subsidy-card.liang-subsidy-card-hot > div.liang-subsidy-pair > a.liang-subsidy-item"
+    },
+    "index.subsidy-item-img.src~3": {
+      "label": "图片：product-10-1.webp",
+      "kind": "src",
+      "value": "img/products/product-10-1.webp",
+      "hint": "index → div.liang-subsidy-pair > a.liang-subsidy-item > img"
+    },
+    "index.subsidy-sub-1~3": {
+      "label": "essence",
+      "kind": "text",
+      "value": "essence",
+      "hint": "index → div.liang-subsidy-pair > a.liang-subsidy-item > p.liang-subsidy-sub"
+    },
+    "index.price-pill-tag-1~3": {
+      "label": "⚡限量",
+      "kind": "text",
+      "value": "⚡限量",
+      "hint": "index → a.liang-subsidy-item > div.liang-price-pill > span.liang-price-pill-tag"
+    },
+    "index.subsidy-title-1~3": {
+      "label": "平台补贴金",
+      "kind": "text",
+      "value": "平台补贴金",
+      "hint": "index → section.liang-subsidy-grid > article.liang-subsidy-card > h2.liang-subsidy-title"
+    },
+    "index.subsidy-item.href~4": {
+      "label": "链接：detail.html?id=3",
+      "kind": "href",
+      "value": "detail.html?id=3",
+      "hint": "index → section.liang-subsidy-grid > article.liang-subsidy-card > a.liang-subsidy-item"
+    },
+    "index.subsidy-item-img.src~4": {
+      "label": "图片：product-3-1.webp",
+      "kind": "src",
+      "value": "img/products/product-3-1.webp",
+      "hint": "index → article.liang-subsidy-card > a.liang-subsidy-item > img"
+    },
+    "index.subsidy-sub-1~4": {
+      "label": "已补¥40",
+      "kind": "text",
+      "value": "已补¥40",
+      "hint": "index → article.liang-subsidy-card > a.liang-subsidy-item > p.liang-subsidy-sub"
+    },
+    "index.seckill-titlewrap-h2-1": {
+      "label": "今日特卖",
+      "kind": "text",
+      "value": "今日特卖",
+      "hint": "index → div.liang-seckill-head > div.liang-seckill-titlewrap > h2"
+    },
+    "index.seckill-sub-1": {
+      "label": "爆款直降，天天好货推荐",
+      "kind": "text",
+      "value": "爆款直降，天天好货推荐",
+      "hint": "index → div.liang-seckill-head > div.liang-seckill-titlewrap > span.liang-seckill-sub"
+    },
+    "index.seckill-more.href": {
+      "label": "链接：seckill.html",
+      "kind": "href",
+      "value": "seckill.html",
+      "hint": "index → section.liang-seckill > div.liang-seckill-head > a.liang-seckill-more"
+    },
+    "index.seckill-timebar-span-1": {
+      "label": "限时官方补贴",
+      "kind": "text",
+      "value": "限时官方补贴",
+      "hint": "index → section.liang-seckill > div.liang-seckill-timebar > span"
+    },
+    "index.deal-channels-a.href": {
+      "label": "链接：seckill.html",
+      "kind": "href",
+      "value": "seckill.html",
+      "hint": "index → div.liang-combo-card > section.liang-deal-channels > a"
+    },
+    "index.span-1": {
+      "label": "限时",
+      "kind": "text",
+      "value": "限时",
+      "hint": "index → div.liang-deal-copy > h2 > span"
+    },
+    "index.deal-copy-p-1": {
+      "label": "官方补贴",
+      "kind": "text",
+      "value": "官方补贴",
+      "hint": "index → a > div.liang-deal-copy > p"
+    },
+    "index.img.src": {
+      "label": "图片：product-10-1.webp",
+      "kind": "src",
+      "value": "img/products/product-10-1.webp",
+      "hint": "index → section.liang-deal-channels > a > img"
+    },
+    "index.deal-channels-a.href~2": {
+      "label": "链接：category.html?cat=女装",
+      "kind": "href",
+      "value": "category.html?cat=女装",
+      "hint": "index → div.liang-combo-card > section.liang-deal-channels > a"
+    },
+    "index.span-1~2": {
+      "label": "3折",
+      "kind": "text",
+      "value": "3折",
+      "hint": "index → div.liang-deal-copy > h2 > span"
+    },
+    "index.deal-copy-p-1~2": {
+      "label": "3折抢大牌",
+      "kind": "text",
+      "value": "3折抢大牌",
+      "hint": "index → a > div.liang-deal-copy > p"
+    },
+    "index.img.src~2": {
+      "label": "图片：product-9-1.webp",
+      "kind": "src",
+      "value": "img/products/product-9-1.webp",
+      "hint": "index → section.liang-deal-channels > a > img"
+    },
+    "index.deal-channels-a.href~3": {
+      "label": "链接：category.html?cat=男装",
+      "kind": "href",
+      "value": "category.html?cat=男装",
+      "hint": "index → div.liang-combo-card > section.liang-deal-channels > a"
+    },
+    "index.span-1~3": {
+      "label": "天天",
+      "kind": "text",
+      "value": "天天",
+      "hint": "index → div.liang-deal-copy > h2 > span"
+    },
+    "index.deal-copy-p-1~3": {
+      "label": "又好又划算",
+      "kind": "text",
+      "value": "又好又划算",
+      "hint": "index → a > div.liang-deal-copy > p"
+    },
+    "index.img.src~3": {
+      "label": "图片：product-7-1.webp",
+      "kind": "src",
+      "value": "img/products/product-7-1.webp",
+      "hint": "index → section.liang-deal-channels > a > img"
+    },
+    "index.nav-item.href": {
+      "label": "链接：category.html?cat=女装",
+      "kind": "href",
+      "value": "category.html?cat=女装",
+      "hint": "index → div.liang-combo-card > nav.liang-nav > a.liang-nav-item"
+    },
+    "index.nav-item-img.src": {
+      "label": "图片：product-3-1.webp",
+      "kind": "src",
+      "value": "img/products/product-3-1.webp",
+      "hint": "index → nav.liang-nav > a.liang-nav-item > img"
+    },
+    "index.nav-item-p-1": {
+      "label": "时尚女装",
+      "kind": "text",
+      "value": "时尚女装",
+      "hint": "index → nav.liang-nav > a.liang-nav-item > p"
+    },
+    "index.nav-item.href~2": {
+      "label": "链接：category.html?cat=美妆",
+      "kind": "href",
+      "value": "category.html?cat=美妆",
+      "hint": "index → div.liang-combo-card > nav.liang-nav > a.liang-nav-item"
+    },
+    "index.nav-item-img.src~2": {
+      "label": "图片：product-2-1.webp",
+      "kind": "src",
+      "value": "img/products/product-2-1.webp",
+      "hint": "index → nav.liang-nav > a.liang-nav-item > img"
+    },
+    "index.nav-item-p-1~2": {
+      "label": "美妆护肤",
+      "kind": "text",
+      "value": "美妆护肤",
+      "hint": "index → nav.liang-nav > a.liang-nav-item > p"
+    },
+    "index.nav-item.href~3": {
+      "label": "链接：category.html?cat=鞋包",
+      "kind": "href",
+      "value": "category.html?cat=鞋包",
+      "hint": "index → div.liang-combo-card > nav.liang-nav > a.liang-nav-item"
+    },
+    "index.nav-item-img.src~3": {
+      "label": "图片：product-16-1.webp",
+      "kind": "src",
+      "value": "img/products/product-16-1.webp",
+      "hint": "index → nav.liang-nav > a.liang-nav-item > img"
+    },
+    "index.nav-item-p-1~3": {
+      "label": "潮流鞋包",
+      "kind": "text",
+      "value": "潮流鞋包",
+      "hint": "index → nav.liang-nav > a.liang-nav-item > p"
+    },
+    "index.nav-item.href~4": {
+      "label": "链接：category.html?cat=男装",
+      "kind": "href",
+      "value": "category.html?cat=男装",
+      "hint": "index → div.liang-combo-card > nav.liang-nav > a.liang-nav-item"
+    },
+    "index.nav-item-img.src~4": {
+      "label": "图片：product-11-1.webp",
+      "kind": "src",
+      "value": "img/products/product-11-1.webp",
+      "hint": "index → nav.liang-nav > a.liang-nav-item > img"
+    },
+    "index.nav-item-p-1~4": {
+      "label": "品质男装",
+      "kind": "text",
+      "value": "品质男装",
+      "hint": "index → nav.liang-nav > a.liang-nav-item > p"
+    },
+    "index.nav-item.href~5": {
+      "label": "链接：category.html?cat=运动",
+      "kind": "href",
+      "value": "category.html?cat=运动",
+      "hint": "index → div.liang-combo-card > nav.liang-nav > a.liang-nav-item"
+    },
+    "index.nav-item-img.src~5": {
+      "label": "图片：product-8-1.webp",
+      "kind": "src",
+      "value": "img/products/product-8-1.webp",
+      "hint": "index → nav.liang-nav > a.liang-nav-item > img"
+    },
+    "index.nav-item-p-1~5": {
+      "label": "运动户外",
+      "kind": "text",
+      "value": "运动户外",
+      "hint": "index → nav.liang-nav > a.liang-nav-item > p"
+    },
+    "index.nav-item.href~6": {
+      "label": "链接：seckill.html",
+      "kind": "href",
+      "value": "seckill.html",
+      "hint": "index → div.liang-combo-card > nav.liang-nav > a.liang-nav-item"
+    },
+    "index.nav-item-img.src~6": {
+      "label": "图片：product-12-1.webp",
+      "kind": "src",
+      "value": "img/products/product-12-1.webp",
+      "hint": "index → nav.liang-nav > a.liang-nav-item > img"
+    },
+    "index.nav-item-p-1~6": {
+      "label": "唯品快抢",
+      "kind": "text",
+      "value": "唯品快抢",
+      "hint": "index → nav.liang-nav > a.liang-nav-item > p"
+    },
+    "index.nav-item.href~7": {
+      "label": "链接：category.html?cat=美妆",
+      "kind": "href",
+      "value": "category.html?cat=美妆",
+      "hint": "index → div.liang-combo-card > nav.liang-nav > a.liang-nav-item"
+    },
+    "index.nav-item-img.src~7": {
+      "label": "图片：product-27-1.webp",
+      "kind": "src",
+      "value": "img/products/product-27-1.webp",
+      "hint": "index → nav.liang-nav > a.liang-nav-item > img"
+    },
+    "index.nav-item-p-1~7": {
+      "label": "人气彩妆",
+      "kind": "text",
+      "value": "人气彩妆",
+      "hint": "index → nav.liang-nav > a.liang-nav-item > p"
+    },
+    "index.nav-item.href~8": {
+      "label": "链接：category.html?cat=美妆",
+      "kind": "href",
+      "value": "category.html?cat=美妆",
+      "hint": "index → div.liang-combo-card > nav.liang-nav > a.liang-nav-item"
+    },
+    "index.nav-item-img.src~8": {
+      "label": "图片：product-31-1.webp",
+      "kind": "src",
+      "value": "img/products/product-31-1.webp",
+      "hint": "index → nav.liang-nav > a.liang-nav-item > img"
+    },
+    "index.nav-item-p-1~8": {
+      "label": "大牌香水",
+      "kind": "text",
+      "value": "大牌香水",
+      "hint": "index → nav.liang-nav > a.liang-nav-item > p"
+    },
+    "index.nav-item.href~9": {
+      "label": "链接：category.html?cat=运动",
+      "kind": "href",
+      "value": "category.html?cat=运动",
+      "hint": "index → div.liang-combo-card > nav.liang-nav > a.liang-nav-item"
+    },
+    "index.nav-item-img.src~9": {
+      "label": "图片：product-46-1.webp",
+      "kind": "src",
+      "value": "img/products/product-46-1.webp",
+      "hint": "index → nav.liang-nav > a.liang-nav-item > img"
+    },
+    "index.nav-item-p-1~9": {
+      "label": "球类装备",
+      "kind": "text",
+      "value": "球类装备",
+      "hint": "index → nav.liang-nav > a.liang-nav-item > p"
+    },
+    "index.nav-item.href~10": {
+      "label": "链接：frontend/index.html?tab=chat",
+      "kind": "href",
+      "value": "frontend/index.html?tab=chat",
+      "hint": "index → div.liang-combo-card > nav.liang-nav > a.liang-nav-item"
+    },
+    "index.nav-item-img.src~10": {
+      "label": "图片：product-5-1.webp",
+      "kind": "src",
+      "value": "img/products/product-5-1.webp",
+      "hint": "index → nav.liang-nav > a.liang-nav-item > img"
+    },
+    "index.nav-item-p-1~10": {
+      "label": "AI导购",
+      "kind": "text",
+      "value": "AI导购",
+      "hint": "index → nav.liang-nav > a.liang-nav-item > p"
+    },
+    "index.floor-head-h2-1": {
+      "label": "品牌特卖专场",
+      "kind": "text",
+      "value": "品牌特卖专场",
+      "hint": "index → section.liang-floor > div.liang-floor-head > h2"
+    },
+    "index.floor-head-a.href": {
+      "label": "链接：category.html",
+      "kind": "href",
+      "value": "category.html",
+      "hint": "index → section.liang-floor > div.liang-floor-head > a"
+    },
+    "index.brand-stream-card.href": {
+      "label": "链接：category.html?cat=美妆",
+      "kind": "href",
+      "value": "category.html?cat=美妆",
+      "hint": "index → section.liang-floor > div.liang-brand-streams > a.liang-brand-stream-card"
+    },
+    "index.brand-cover-img.src": {
+      "label": "图片：banner3.jpg",
+      "kind": "src",
+      "value": "img/banner3.jpg",
+      "hint": "index → a.liang-brand-stream-card > div.liang-brand-cover > img"
+    },
+    "index.brand-badge-1": {
+      "label": "品牌专场 · 正在热卖",
+      "kind": "text",
+      "value": "品牌专场 · 正在热卖",
+      "hint": "index → a.liang-brand-stream-card > div.liang-brand-cover > span.liang-brand-badge"
+    },
+    "index.brand-meta-left-h3-1": {
+      "label": "大牌美妆 · 全球精选护肤专场",
+      "kind": "text",
+      "value": "大牌美妆 · 全球精选护肤专场",
+      "hint": "index → div.liang-brand-meta > div.liang-brand-meta-left > h3"
+    },
+    "index.brand-meta-left-p-1": {
+      "label": "100%正品直采 · 顺丰包邮 · 满减直降",
+      "kind": "text",
+      "value": "100%正品直采 · 顺丰包邮 · 满减直降",
+      "hint": "index → div.liang-brand-meta > div.liang-brand-meta-left > p"
+    },
+    "index.brand-meta-right-b-1": {
+      "label": "2.5折起",
+      "kind": "text",
+      "value": "2.5折起",
+      "hint": "index → div.liang-brand-meta > div.liang-brand-meta-right > b"
+    },
+    "index.brand-meta-right-span-1": {
+      "label": "剩2天",
+      "kind": "text",
+      "value": "剩2天",
+      "hint": "index → div.liang-brand-meta > div.liang-brand-meta-right > span"
+    },
+    "index.brand-stream-card.href~2": {
+      "label": "链接：category.html?cat=女装",
+      "kind": "href",
+      "value": "category.html?cat=女装",
+      "hint": "index → section.liang-floor > div.liang-brand-streams > a.liang-brand-stream-card"
+    },
+    "index.brand-cover-img.src~2": {
+      "label": "图片：banner1.jpg",
+      "kind": "src",
+      "value": "img/banner1.jpg",
+      "hint": "index → a.liang-brand-stream-card > div.liang-brand-cover > img"
+    },
+    "index.brand-badge-1~2": {
+      "label": "超级大牌日",
+      "kind": "text",
+      "value": "超级大牌日",
+      "hint": "index → a.liang-brand-stream-card > div.liang-brand-cover > span.liang-brand-badge"
+    },
+    "index.brand-meta-left-h3-1~2": {
+      "label": "超级大牌日 · 当季服饰限时特卖",
+      "kind": "text",
+      "value": "超级大牌日 · 当季服饰限时特卖",
+      "hint": "index → div.liang-brand-meta > div.liang-brand-meta-left > h3"
+    },
+    "index.brand-meta-left-p-1~2": {
+      "label": "衣橱焕新好价 · 7天无理由上门退换",
+      "kind": "text",
+      "value": "衣橱焕新好价 · 7天无理由上门退换",
+      "hint": "index → div.liang-brand-meta > div.liang-brand-meta-left > p"
+    },
+    "index.brand-meta-right-b-1~2": {
+      "label": "1.3折起",
+      "kind": "text",
+      "value": "1.3折起",
+      "hint": "index → div.liang-brand-meta > div.liang-brand-meta-right > b"
+    },
+    "index.brand-meta-right-span-1~2": {
+      "label": "剩1天",
+      "kind": "text",
+      "value": "剩1天",
+      "hint": "index → div.liang-brand-meta > div.liang-brand-meta-right > span"
+    },
+    "index.brand-stream-card.href~3": {
+      "label": "链接：category.html?q=PUMA",
+      "kind": "href",
+      "value": "category.html?q=PUMA",
+      "hint": "index → section.liang-floor > div.liang-brand-streams > a.liang-brand-stream-card"
+    },
+    "index.brand-cover-img.src~3": {
+      "label": "图片：login-bg.jpg",
+      "kind": "src",
+      "value": "img/login-bg.jpg",
+      "hint": "index → a.liang-brand-stream-card > div.liang-brand-cover > img"
+    },
+    "index.brand-badge-1~3": {
+      "label": "奥莱直降",
+      "kind": "text",
+      "value": "奥莱直降",
+      "hint": "index → a.liang-brand-stream-card > div.liang-brand-cover > span.liang-brand-badge"
+    },
+    "index.brand-meta-left-h3-1~3": {
+      "label": "大牌鞋包 · 运动休闲专场",
+      "kind": "text",
+      "value": "大牌鞋包 · 运动休闲专场",
+      "hint": "index → div.liang-brand-meta > div.liang-brand-meta-left > h3"
+    },
+    "index.brand-meta-left-p-1~3": {
+      "label": "PUMA / NIKE / Calvin Klein 联合放",
+      "kind": "text",
+      "value": "PUMA / NIKE / Calvin Klein 联合放价",
+      "hint": "index → div.liang-brand-meta > div.liang-brand-meta-left > p"
+    },
+    "index.brand-meta-right-b-1~3": {
+      "label": "3.1折起",
+      "kind": "text",
+      "value": "3.1折起",
+      "hint": "index → div.liang-brand-meta > div.liang-brand-meta-right > b"
+    },
+    "index.brand-meta-right-span-1~3": {
+      "label": "剩3天",
+      "kind": "text",
+      "value": "剩3天",
+      "hint": "index → div.liang-brand-meta > div.liang-brand-meta-right > span"
+    },
+    "index.rights-banner.src": {
+      "label": "图片：vip-rights.png",
+      "kind": "src",
+      "value": "img/vip-rights.png",
+      "hint": "index → div.liang-app.liang-home > main.liang-main > img.liang-rights-banner"
+    },
+    "index.floor-head-h2-1~2": {
+      "label": "猜你喜欢",
+      "kind": "text",
+      "value": "猜你喜欢",
+      "hint": "index → section.liang-floor > div.liang-floor-head > h2"
+    },
+    "index.footer.1.label": {
+      "label": "唯品会特卖商城 · lyc-24001010817 梁钰承",
+      "kind": "text",
+      "value": "唯品会特卖商城 · lyc-24001010817 梁钰承",
+      "hint": "index → main.liang-main > footer.liang-footer > p"
+    },
+    "index.footer.2.href": {
+      "label": "链接：frontend/index.html",
+      "kind": "href",
+      "value": "frontend/index.html",
+      "hint": "index → footer.liang-footer > p > a"
+    },
+    "index.footer.2.label": {
+      "label": "商品评价 AI 分析 / AI 智能导购 ›",
+      "kind": "text",
+      "value": "商品评价 AI 分析 / AI 智能导购 ›",
+      "hint": "index → footer.liang-footer > p > a"
+    },
+    "index.footer.3.label": {
+      "label": "高级网页设计I课程实践 · 商品与价格为模拟演示数据",
+      "kind": "text",
+      "value": "高级网页设计I课程实践 · 商品与价格为模拟演示数据",
+      "hint": "index → main.liang-main > footer.liang-footer > p"
+    },
+    "index.liangSearchInput.placeholder": {
+      "label": "占位符：搜索大牌特卖，当前热搜：运动鞋",
+      "kind": "placeholder",
+      "value": "搜索大牌特卖，当前热搜：运动鞋",
+      "hint": "index.html → #liangSearchInput"
+    }
+  },
+  "global": {
+    "global.tabbar.1.href": {
+      "label": "链接：index.html",
+      "kind": "href",
+      "value": "index.html",
+      "hint": "index → div.liang-app.liang-home > nav.liang-tabbar > a.liang-active"
+    },
+    "global.tabbar.1.label": {
+      "label": "首页",
+      "kind": "text",
+      "value": "首页",
+      "hint": "index → nav.liang-tabbar > a.liang-active > span"
+    },
+    "global.tabbar.2.href": {
+      "label": "链接：category.html",
+      "kind": "href",
+      "value": "category.html",
+      "hint": "index → div.liang-app.liang-home > nav.liang-tabbar > a"
+    },
+    "global.tabbar.2.label": {
+      "label": "分类",
+      "kind": "text",
+      "value": "分类",
+      "hint": "index → nav.liang-tabbar > a > span"
+    },
+    "global.tabbar.3.href": {
+      "label": "链接：messages.html",
+      "kind": "href",
+      "value": "messages.html",
+      "hint": "index → div.liang-app.liang-home > nav.liang-tabbar > a"
+    },
+    "global.tabbar.3.label": {
+      "label": "消息",
+      "kind": "text",
+      "value": "消息",
+      "hint": "index → nav.liang-tabbar > a > span"
+    },
+    "global.tabbar.4.href": {
+      "label": "链接：cart.html",
+      "kind": "href",
+      "value": "cart.html",
+      "hint": "index → div.liang-app.liang-home > nav.liang-tabbar > a"
+    },
+    "global.tabbar.4.label": {
+      "label": "购物车",
+      "kind": "text",
+      "value": "购物车",
+      "hint": "index → nav.liang-tabbar > a > span"
+    },
+    "global.tabbar.5.href": {
+      "label": "链接：profile.html",
+      "kind": "href",
+      "value": "profile.html",
+      "hint": "index → div.liang-app.liang-home > nav.liang-tabbar > a"
+    },
+    "global.tabbar.5.label": {
+      "label": "我的",
+      "kind": "text",
+      "value": "我的",
+      "hint": "index → nav.liang-tabbar > a > span"
+    },
+    "global.backtop.label": {
+      "label": "顶部",
+      "kind": "text",
+      "value": "顶部",
+      "hint": "index → div.liang-app.liang-home > button.liang-backtop > span"
+    },
+    "global.badge.self": {
+      "label": "标签：自营",
+      "kind": "text",
+      "value": "自营",
+      "hint": "脚本模板 global.badge.self"
+    },
+    "global.badge.priceTag": {
+      "label": "标签：特卖价",
+      "kind": "text",
+      "value": "特卖价",
+      "hint": "脚本模板 global.badge.priceTag"
+    },
+    "global.badge.flash": {
+      "label": "标签：特卖⚡",
+      "kind": "text",
+      "value": "特卖⚡",
+      "hint": "脚本模板 global.badge.flash"
+    },
+    "global.badge.seckillPrice": {
+      "label": "标签：快抢价",
+      "kind": "text",
+      "value": "快抢价",
+      "hint": "脚本模板 global.badge.seckillPrice"
+    },
+    "global.progress.prefix": {
+      "label": "抢购进度前缀",
+      "kind": "text",
+      "value": "已抢",
+      "hint": "脚本模板 global.progress.prefix"
+    },
+    "global.cta.seckill": {
+      "label": "按钮：马上抢",
+      "kind": "text",
+      "value": "马上抢 ›",
+      "hint": "脚本模板 global.cta.seckill"
+    }
+  },
+  "category": {
+    "category.title": {
+      "label": "唯品会特卖商城-分类-24001010817梁钰承",
+      "kind": "text",
+      "value": "唯品会特卖商城-分类-24001010817梁钰承",
+      "hint": "category → head > title"
+    },
+    "category.header-title-1": {
+      "label": "分类 · 品牌特卖",
+      "kind": "text",
+      "value": "分类 · 品牌特卖",
+      "hint": "category → header.liang-header > div.liang-header-top > h1.liang-header-title"
+    },
+    "category.header-right.href": {
+      "label": "链接：index.html",
+      "kind": "href",
+      "value": "index.html",
+      "hint": "category → header.liang-header > div.liang-header-top > a.liang-header-right"
+    },
+    "category.header-right-1": {
+      "label": "首页",
+      "kind": "text",
+      "value": "首页",
+      "hint": "category → header.liang-header > div.liang-header-top > a.liang-header-right"
+    },
+    "category.floor-head-h2-1": {
+      "label": "分类好物推荐",
+      "kind": "text",
+      "value": "分类好物推荐",
+      "hint": "category → section.liang-floor > div.liang-floor-head > h2"
+    },
+    "category.footer.1.label": {
+      "label": "唯品会特卖商城 · lyc-24001010817 梁钰承",
+      "kind": "text",
+      "value": "唯品会特卖商城 · lyc-24001010817 梁钰承",
+      "hint": "category → main.liang-main > footer.liang-footer > p"
+    },
+    "category.promo.suffix": {
+      "label": "分类专场标题后缀",
+      "kind": "text",
+      "value": " · 大牌特卖专场",
+      "hint": "脚本模板 category.promo.suffix"
+    },
+    "category.promo.sub": {
+      "label": "分类专场副标题",
+      "kind": "text",
+      "value": "官方正品 · 顺丰包邮 · 每日上新",
+      "hint": "脚本模板 category.promo.sub"
+    },
+    "category.promo.tag": {
+      "label": "分类专场胶囊标签",
+      "kind": "text",
+      "value": "低至2折",
+      "hint": "脚本模板 category.promo.tag"
+    },
+    "category.section.suffix": {
+      "label": "分类区块标题后缀",
+      "kind": "text",
+      "value": "精选",
+      "hint": "脚本模板 category.section.suffix"
+    },
+    "category.empty": {
+      "label": "空分类提示",
+      "kind": "text",
+      "value": "新品筹备中，先逛逛其他分类吧。",
+      "hint": "脚本模板 category.empty"
+    },
+    "category.goodsEmpty": {
+      "label": "空搜索结果提示",
+      "kind": "text",
+      "value": "暂无相关商品，试试其他分类或关键词。",
+      "hint": "脚本模板 category.goodsEmpty"
+    },
+    "category.liangCatSearch.placeholder": {
+      "label": "占位符：搜索品牌或分类商品",
+      "kind": "placeholder",
+      "value": "搜索品牌或分类商品",
+      "hint": "category.html → #liangCatSearch"
+    }
+  },
+  "seckill": {
+    "seckill.title": {
+      "label": "唯品会特卖商城-限时秒杀-24001010817梁钰承",
+      "kind": "text",
+      "value": "唯品会特卖商城-限时秒杀-24001010817梁钰承",
+      "hint": "seckill → head > title"
+    },
+    "seckill.header-title-1": {
+      "label": "唯品快抢 · 限时秒杀",
+      "kind": "text",
+      "value": "唯品快抢 · 限时秒杀",
+      "hint": "seckill → header.liang-header.liang-header-pink > div.liang-header-top > h1.liang-header-title"
+    },
+    "seckill.header-right.href": {
+      "label": "链接：index.html",
+      "kind": "href",
+      "value": "index.html",
+      "hint": "seckill → header.liang-header.liang-header-pink > div.liang-header-top > a.liang-header-right"
+    },
+    "seckill.header-right-1": {
+      "label": "首页",
+      "kind": "text",
+      "value": "首页",
+      "hint": "seckill → header.liang-header.liang-header-pink > div.liang-header-top > a.liang-header-right"
+    },
+    "seckill.seckill-broadcast-span-1": {
+      "label": "官方补贴 · 买贵必赔 · 顺丰包邮 · 限时特卖好价",
+      "kind": "text",
+      "value": "官方补贴 · 买贵必赔 · 顺丰包邮 · 限时特卖好价",
+      "hint": "seckill → header.liang-header.liang-header-pink > div.liang-seckill-broadcast > span"
+    },
+    "seckill.seckill-slot-span-1": {
+      "label": "已开抢",
+      "kind": "text",
+      "value": "已开抢",
+      "hint": "seckill → nav#liangSeckillTimeline > button.liang-seckill-slot > span"
+    },
+    "seckill.seckill-slot-span-1~2": {
+      "label": "正在疯抢",
+      "kind": "text",
+      "value": "正在疯抢",
+      "hint": "seckill → nav#liangSeckillTimeline > button.liang-seckill-slot.liang-active > span"
+    },
+    "seckill.seckill-slot-b-1": {
+      "label": "明日10:00",
+      "kind": "text",
+      "value": "明日10:00",
+      "hint": "seckill → nav#liangSeckillTimeline > button.liang-seckill-slot > b"
+    },
+    "seckill.seckill-slot-span-1~3": {
+      "label": "即将开抢",
+      "kind": "text",
+      "value": "即将开抢",
+      "hint": "seckill → nav#liangSeckillTimeline > button.liang-seckill-slot > span"
+    },
+    "seckill.seckill-slot-b-1~2": {
+      "label": "明日20:00",
+      "kind": "text",
+      "value": "明日20:00",
+      "hint": "seckill → nav#liangSeckillTimeline > button.liang-seckill-slot > b"
+    },
+    "seckill.seckill-slot-span-1~4": {
+      "label": "明日预告",
+      "kind": "text",
+      "value": "明日预告",
+      "hint": "seckill → nav#liangSeckillTimeline > button.liang-seckill-slot > span"
+    },
+    "seckill.footer.1.label": {
+      "label": "演示场次：每日20点更新，商品数量以库存为准",
+      "kind": "text",
+      "value": "演示场次：每日20点更新，商品数量以库存为准",
+      "hint": "seckill → main.liang-main > footer.liang-footer > p"
+    },
+    "seckill.footer.2.label": {
+      "label": "唯品会特卖商城 · lyc-24001010817 梁钰承",
+      "kind": "text",
+      "value": "唯品会特卖商城 · lyc-24001010817 梁钰承",
+      "hint": "seckill → main.liang-main > footer.liang-footer > p"
+    }
+  },
+  "detail": {
+    "detail.title": {
+      "label": "唯品会特卖商城-商品详情-24001010817梁钰承",
+      "kind": "text",
+      "value": "唯品会特卖商城-商品详情-24001010817梁钰承",
+      "hint": "detail → head > title"
+    },
+    "detail.header-title-a-1": {
+      "label": "商品",
+      "kind": "text",
+      "value": "商品",
+      "hint": "detail → div.liang-header-top > nav.liang-header-title.liang-detail-nav > a.liang-active"
+    },
+    "detail.header-title-a-2": {
+      "label": "评价",
+      "kind": "text",
+      "value": "评价",
+      "hint": "detail → div.liang-header-top > nav.liang-header-title.liang-detail-nav > a"
+    },
+    "detail.header-title-a-3": {
+      "label": "服务",
+      "kind": "text",
+      "value": "服务",
+      "hint": "detail → div.liang-header-top > nav.liang-header-title.liang-detail-nav > a"
+    },
+    "detail.header-right.href": {
+      "label": "链接：cart.html",
+      "kind": "href",
+      "value": "cart.html",
+      "hint": "detail → header.liang-header > div.liang-header-top > a.liang-header-right"
+    },
+    "detail.detail-price-badge-1": {
+      "label": "特卖价",
+      "kind": "text",
+      "value": "特卖价",
+      "hint": "detail → div.liang-detail-price-bar > div.liang-detail-price > span.liang-detail-price-badge"
+    },
+    "detail.ellipsis-1": {
+      "label": "超级VIP尊享折上9.5折 · 全年无限次顺丰免邮",
+      "kind": "text",
+      "value": "超级VIP尊享折上9.5折 · 全年无限次顺丰免邮",
+      "hint": "detail → div.liang-detail-svip > div.liang-detail-svip-left > span.liang-ellipsis"
+    },
+    "detail.detail-svip-cta.href": {
+      "label": "链接：profile.html",
+      "kind": "href",
+      "value": "profile.html",
+      "hint": "detail → main.liang-main > div.liang-detail-svip > a.liang-detail-svip-cta"
+    },
+    "detail.detail-svip-cta-1": {
+      "label": "查看 ›",
+      "kind": "text",
+      "value": "查看 ›",
+      "hint": "detail → main.liang-main > div.liang-detail-svip > a.liang-detail-svip-cta"
+    },
+    "detail.label-pink-1": {
+      "label": "唯品自营",
+      "kind": "text",
+      "value": "唯品自营",
+      "hint": "detail → div#liangDetailInfo > div.liang-detail-labels > span.liang-label-pink"
+    },
+    "detail.label-light-2": {
+      "label": "100%正品保障",
+      "kind": "text",
+      "value": "100%正品保障",
+      "hint": "detail → div#liangDetailInfo > div.liang-detail-labels > span.liang-label-light"
+    },
+    "detail.detail-count-span-1": {
+      "label": "购买数量",
+      "kind": "text",
+      "value": "购买数量",
+      "hint": "detail → div.liang-detail-block > div.liang-detail-count > span"
+    },
+    "detail.cell-extra-2": {
+      "label": "好评率 99%",
+      "kind": "text",
+      "value": "好评率 99%",
+      "hint": "detail → div#liangReviewBlock > div.liang-detail-row > span.liang-cell-extra"
+    },
+    "detail.rights-banner.src": {
+      "label": "图片：vip-rights.png",
+      "kind": "src",
+      "value": "img/vip-rights.png",
+      "hint": "detail → main.liang-main > div#liangServiceBlock > img.liang-rights-banner"
+    },
+    "detail.footer.1.label": {
+      "label": "唯品会特卖商城 · lyc-24001010817 梁钰承",
+      "kind": "text",
+      "value": "唯品会特卖商城 · lyc-24001010817 梁钰承",
+      "hint": "detail → main.liang-main > footer.liang-footer > p"
+    },
+    "detail.bar-icon.href": {
+      "label": "链接：index.html",
+      "kind": "href",
+      "value": "index.html",
+      "hint": "detail → div.liang-app > div.liang-detail-bar > a.liang-bar-icon"
+    },
+    "detail.bar-icon-span-1": {
+      "label": "首页",
+      "kind": "text",
+      "value": "首页",
+      "hint": "detail → div.liang-detail-bar > a.liang-bar-icon > span"
+    },
+    "detail.liangBarChat-span-1": {
+      "label": "客服",
+      "kind": "text",
+      "value": "客服",
+      "hint": "detail → div.liang-detail-bar > a#liangBarChat > span"
+    },
+    "detail.bar-icon.href~2": {
+      "label": "链接：cart.html",
+      "kind": "href",
+      "value": "cart.html",
+      "hint": "detail → div.liang-app > div.liang-detail-bar > a.liang-bar-icon"
+    },
+    "detail.bar-icon-span-1~2": {
+      "label": "购物车",
+      "kind": "text",
+      "value": "购物车",
+      "hint": "detail → div.liang-detail-bar > a.liang-bar-icon > span"
+    },
+    "detail.liangSheet-h3-1": {
+      "label": "加入购物车成功",
+      "kind": "text",
+      "value": "加入购物车成功",
+      "hint": "detail → div.liang-app > div#liangSheet > h3"
+    },
+    "detail.a.href": {
+      "label": "链接：cart.html",
+      "kind": "href",
+      "value": "cart.html",
+      "hint": "detail → div#liangSheet > div > a"
+    },
+    "detail.a-1": {
+      "label": "去购物车结算",
+      "kind": "text",
+      "value": "去购物车结算",
+      "hint": "detail → div#liangSheet > div > a"
+    },
+    "detail.a.href~2": {
+      "label": "链接：index.html",
+      "kind": "href",
+      "value": "index.html",
+      "hint": "detail → div#liangSheet > div > a"
+    },
+    "detail.a-2": {
+      "label": "继续逛逛",
+      "kind": "text",
+      "value": "继续逛逛",
+      "hint": "detail → div#liangSheet > div > a"
+    },
+    "detail.service-label-1": {
+      "label": "服务保障：正品货源",
+      "kind": "text",
+      "value": "正品货源",
+      "hint": "页面底部服务保障"
+    },
+    "detail.service-label-2": {
+      "label": "服务保障：全球直采",
+      "kind": "text",
+      "value": "全球直采",
+      "hint": "页面底部服务保障"
+    },
+    "detail.service-label-3": {
+      "label": "服务保障：自营仓储",
+      "kind": "text",
+      "value": "自营仓储",
+      "hint": "页面底部服务保障"
+    },
+    "detail.service-label-4": {
+      "label": "服务保障：入仓检验",
+      "kind": "text",
+      "value": "入仓检验",
+      "hint": "页面底部服务保障"
+    },
+    "detail.service-label-5": {
+      "label": "服务保障：保险保障",
+      "kind": "text",
+      "value": "保险保障",
+      "hint": "页面底部服务保障"
+    },
+    "detail.service-label-6": {
+      "label": "服务保障：无忧退换",
+      "kind": "text",
+      "value": "无忧退换",
+      "hint": "页面底部服务保障"
+    },
+    "detail.service-label-7": {
+      "label": "服务保障：万千信赖",
+      "kind": "text",
+      "value": "万千信赖",
+      "hint": "页面底部服务保障"
+    }
+  },
+  "cart": {
+    "cart.title": {
+      "label": "唯品会特卖商城-购物车-24001010817梁钰承",
+      "kind": "text",
+      "value": "唯品会特卖商城-购物车-24001010817梁钰承",
+      "hint": "cart → head > title"
+    },
+    "cart.header-title-span-1": {
+      "label": "20分钟锁单",
+      "kind": "text",
+      "value": "20分钟锁单",
+      "hint": "cart → div.liang-header-top > h1.liang-header-title > span"
+    },
+    "cart.header-right.href": {
+      "label": "链接：index.html",
+      "kind": "href",
+      "value": "index.html",
+      "hint": "cart → header.liang-header > div.liang-header-top > a.liang-header-right"
+    },
+    "cart.header-right-1": {
+      "label": "首页",
+      "kind": "text",
+      "value": "首页",
+      "hint": "cart → header.liang-header > div.liang-header-top > a.liang-header-right"
+    },
+    "cart.liangCartShipNotice-a.href": {
+      "label": "链接：index.html",
+      "kind": "href",
+      "value": "index.html",
+      "hint": "cart → main.liang-main > div#liangCartShipNotice > a"
+    },
+    "cart.liangCartShipNotice-a-1": {
+      "label": "去凑单 ›",
+      "kind": "text",
+      "value": "去凑单 ›",
+      "hint": "cart → main.liang-main > div#liangCartShipNotice > a"
+    },
+    "cart.goods-self-1": {
+      "label": "自营",
+      "kind": "text",
+      "value": "自营",
+      "hint": "cart → div#liangCartShopHead > span > span.liang-goods-self"
+    },
+    "cart.liangCartShopHead-span-2": {
+      "label": "100%正品保障",
+      "kind": "text",
+      "value": "100%正品保障",
+      "hint": "cart → main.liang-main > div#liangCartShopHead > span"
+    }
+  },
+  "profile": {
+    "profile.title": {
+      "label": "唯品会特卖商城-我的-24001010817梁钰承",
+      "kind": "text",
+      "value": "唯品会特卖商城-我的-24001010817梁钰承",
+      "hint": "profile → head > title"
+    },
+    "profile.p-1": {
+      "label": "全场折上9.5折 · 全年无限次顺丰免邮",
+      "kind": "text",
+      "value": "全场折上9.5折 · 全年无限次顺丰免邮",
+      "hint": "profile → section.liang-svip-card > div > p"
+    },
+    "profile.svip-card-a.href": {
+      "label": "链接：category.html",
+      "kind": "href",
+      "value": "category.html",
+      "hint": "profile → main.liang-main > section.liang-svip-card > a"
+    },
+    "profile.svip-card-a-1": {
+      "label": "去逛特卖 ›",
+      "kind": "text",
+      "value": "去逛特卖 ›",
+      "hint": "profile → main.liang-main > section.liang-svip-card > a"
+    },
+    "profile.cell-b-1": {
+      "label": "我的订单",
+      "kind": "text",
+      "value": "我的订单",
+      "hint": "profile → div.liang-cell-group > div.liang-cell > b"
+    },
+    "profile.cell-extra-1": {
+      "label": "查看全部订单 ›",
+      "kind": "text",
+      "value": "查看全部订单 ›",
+      "hint": "profile → div.liang-cell-group > div.liang-cell > button.liang-cell-extra"
+    },
+    "profile.span-1": {
+      "label": "优惠券",
+      "kind": "text",
+      "value": "优惠券",
+      "hint": "profile → div.liang-profile-assets > div > span"
+    },
+    "profile.span-1~2": {
+      "label": "唯品币",
+      "kind": "text",
+      "value": "唯品币",
+      "hint": "profile → div.liang-profile-assets > div > span"
+    },
+    "profile.span-1~3": {
+      "label": "零钱余额",
+      "kind": "text",
+      "value": "零钱余额",
+      "hint": "profile → div.liang-profile-assets > div > span"
+    },
+    "profile.span-1~4": {
+      "label": "收藏夹",
+      "kind": "text",
+      "value": "收藏夹",
+      "hint": "profile → div.liang-profile-assets > div > span"
+    },
+    "profile.cell.href": {
+      "label": "链接：settings.html",
+      "kind": "href",
+      "value": "settings.html",
+      "hint": "profile → main.liang-main > div.liang-cell-group > a.liang-cell"
+    },
+    "profile.cell-span-1": {
+      "label": "个人资料设置",
+      "kind": "text",
+      "value": "个人资料设置",
+      "hint": "profile → div.liang-cell-group > a.liang-cell > span"
+    },
+    "profile.cell.href~2": {
+      "label": "链接：cart.html",
+      "kind": "href",
+      "value": "cart.html",
+      "hint": "profile → main.liang-main > div.liang-cell-group > a.liang-cell"
+    },
+    "profile.cell-span-1~2": {
+      "label": "我的购物车",
+      "kind": "text",
+      "value": "我的购物车",
+      "hint": "profile → div.liang-cell-group > a.liang-cell > span"
+    },
+    "profile.cell.href~3": {
+      "label": "链接：frontend/index.html?tab=chat",
+      "kind": "href",
+      "value": "frontend/index.html?tab=chat",
+      "hint": "profile → main.liang-main > div.liang-cell-group > a.liang-cell"
+    },
+    "profile.cell-span-1~3": {
+      "label": "AI 导购与评价分析",
+      "kind": "text",
+      "value": "AI 导购与评价分析",
+      "hint": "profile → div.liang-cell-group > a.liang-cell > span"
+    },
+    "profile.cell.href~4": {
+      "label": "链接：admin.html",
+      "kind": "href",
+      "value": "admin.html",
+      "hint": "profile → main.liang-main > div.liang-cell-group > a.liang-cell"
+    },
+    "profile.cell-span-1~4": {
+      "label": "后台管理（测试入口）",
+      "kind": "text",
+      "value": "后台管理（测试入口）",
+      "hint": "profile → div.liang-cell-group > a.liang-cell > span"
+    },
+    "profile.liangAbout-span-1": {
+      "label": "关于唯品会商城",
+      "kind": "text",
+      "value": "关于唯品会商城",
+      "hint": "profile → div.liang-cell-group > a#liangAbout > span"
+    },
+    "profile.rights-banner.src": {
+      "label": "图片：services.jpg",
+      "kind": "src",
+      "value": "img/services.jpg",
+      "hint": "profile → div.liang-app > main.liang-main > img.liang-rights-banner"
+    },
+    "profile.footer.1.label": {
+      "label": "唯品会特卖商城 · lyc-24001010817 梁钰承",
+      "kind": "text",
+      "value": "唯品会特卖商城 · lyc-24001010817 梁钰承",
+      "hint": "profile → main.liang-main > footer.liang-footer > p"
+    },
+    "profile.service-label-1": {
+      "label": "服务保障：100%正品",
+      "kind": "text",
+      "value": "100%正品",
+      "hint": "页面底部服务保障"
+    },
+    "profile.service-label-2": {
+      "label": "服务保障：88元免邮",
+      "kind": "text",
+      "value": "88元免邮",
+      "hint": "页面底部服务保障"
+    },
+    "profile.service-label-3": {
+      "label": "服务保障：退换无忧",
+      "kind": "text",
+      "value": "退换无忧",
+      "hint": "页面底部服务保障"
+    }
+  },
+  "settings": {
+    "settings.title": {
+      "label": "唯品会特卖商城-个人设置-24001010817梁钰承",
+      "kind": "text",
+      "value": "唯品会特卖商城-个人设置-24001010817梁钰承",
+      "hint": "settings → head > title"
+    },
+    "settings.header-title-1": {
+      "label": "账户设置",
+      "kind": "text",
+      "value": "账户设置",
+      "hint": "settings → header.liang-header > div.liang-header-top > h1.liang-header-title"
+    },
+    "settings.header-right.href": {
+      "label": "链接：profile.html",
+      "kind": "href",
+      "value": "profile.html",
+      "hint": "settings → header.liang-header > div.liang-header-top > a.liang-header-right"
+    },
+    "settings.header-right-1": {
+      "label": "我的",
+      "kind": "text",
+      "value": "我的",
+      "hint": "settings → header.liang-header > div.liang-header-top > a.liang-header-right"
+    },
+    "settings.form-item-label-1": {
+      "label": "头像",
+      "kind": "text",
+      "value": "头像",
+      "hint": "settings → form#liangSettingForm > div.liang-form-item > label"
+    },
+    "settings.liangAvatarPicker-img.src": {
+      "label": "图片：vip-favicon.ico",
+      "kind": "src",
+      "value": "img/vip-favicon.ico",
+      "hint": "settings → div.liang-form-item > div#liangAvatarPicker > img.liang-active"
+    },
+    "settings.liangAvatarPicker-img.src~2": {
+      "label": "图片：product-2-1.webp",
+      "kind": "src",
+      "value": "img/products/product-2-1.webp",
+      "hint": "settings → div.liang-form-item > div#liangAvatarPicker > img"
+    },
+    "settings.liangAvatarPicker-img.src~3": {
+      "label": "图片：product-12-1.webp",
+      "kind": "src",
+      "value": "img/products/product-12-1.webp",
+      "hint": "settings → div.liang-form-item > div#liangAvatarPicker > img"
+    },
+    "settings.form-item-label-1~2": {
+      "label": "昵称",
+      "kind": "text",
+      "value": "昵称",
+      "hint": "settings → form#liangSettingForm > div.liang-form-item > label"
+    },
+    "settings.form-item-label-1~3": {
+      "label": "性别",
+      "kind": "text",
+      "value": "性别",
+      "hint": "settings → form#liangSettingForm > div.liang-form-item > label"
+    },
+    "settings.form-item-label-1~4": {
+      "label": "生日",
+      "kind": "text",
+      "value": "生日",
+      "hint": "settings → form#liangSettingForm > div.liang-form-item > label"
+    },
+    "settings.form-item-label-1~5": {
+      "label": "收货地址",
+      "kind": "text",
+      "value": "收货地址",
+      "hint": "settings → form#liangSettingForm > div.liang-form-item > label"
+    },
+    "settings.footer.1.label": {
+      "label": "唯品会特卖商城 · lyc-24001010817 梁钰承",
+      "kind": "text",
+      "value": "唯品会特卖商城 · lyc-24001010817 梁钰承",
+      "hint": "settings → main.liang-main > footer.liang-footer > p"
+    },
+    "settings.liangNicknameInput.placeholder": {
+      "label": "占位符：请输入昵称（2-12位）",
+      "kind": "placeholder",
+      "value": "请输入昵称（2-12位）",
+      "hint": "settings.html → #liangNicknameInput"
+    },
+    "settings.liangAddress.placeholder": {
+      "label": "占位符：请输入常用收货地址",
+      "kind": "placeholder",
+      "value": "请输入常用收货地址",
+      "hint": "settings.html → #liangAddress"
+    }
+  },
+  "login": {
+    "login.title": {
+      "label": "唯品会特卖商城-登录-24001010817梁钰承",
+      "kind": "text",
+      "value": "唯品会特卖商城-登录-24001010817梁钰承",
+      "hint": "login → head > title"
+    },
+    "login.login-topbar-a.href": {
+      "label": "链接：index.html",
+      "kind": "href",
+      "value": "index.html",
+      "hint": "login → div.liang-app.liang-login > div.liang-login-topbar > a"
+    },
+    "login.login-topbar-a.href~2": {
+      "label": "链接：index.html",
+      "kind": "href",
+      "value": "index.html",
+      "hint": "login → div.liang-app.liang-login > div.liang-login-topbar > a"
+    },
+    "login.login-topbar-a-2": {
+      "label": "先逛逛 ›",
+      "kind": "text",
+      "value": "先逛逛 ›",
+      "hint": "login → div.liang-app.liang-login > div.liang-login-topbar > a"
+    },
+    "login.login-logo-row-img.src": {
+      "label": "图片：vip-favicon.ico",
+      "kind": "src",
+      "value": "img/vip-favicon.ico",
+      "hint": "login → header.liang-login-brand > div.liang-login-logo-row > img"
+    },
+    "login.login-logo-row-h1-1": {
+      "label": "唯品会",
+      "kind": "text",
+      "value": "唯品会",
+      "hint": "login → header.liang-login-brand > div.liang-login-logo-row > h1"
+    },
+    "login.login-brand-p-1": {
+      "label": "全球精选 · 品牌特卖 · 100%正品",
+      "kind": "text",
+      "value": "全球精选 · 品牌特卖 · 100%正品",
+      "hint": "login → div.liang-app.liang-login > header.liang-login-brand > p"
+    },
+    "login.login-tabs-button-1": {
+      "label": "登录",
+      "kind": "text",
+      "value": "登录",
+      "hint": "login → div.liang-login-panel > div.liang-login-tabs > button.liang-active"
+    },
+    "login.login-tabs-button-2": {
+      "label": "注册",
+      "kind": "text",
+      "value": "注册",
+      "hint": "login → div.liang-login-panel > div.liang-login-tabs > button"
+    },
+    "login.login-links-a.href": {
+      "label": "链接：index.html",
+      "kind": "href",
+      "value": "index.html",
+      "hint": "login → form#liangLoginForm > footer.liang-login-links > a"
+    },
+    "login.login-links-a-1": {
+      "label": "游客先逛逛 ›",
+      "kind": "text",
+      "value": "游客先逛逛 ›",
+      "hint": "login → form#liangLoginForm > footer.liang-login-links > a"
+    },
+    "login.login-agree-span-1": {
+      "label": "已阅读并同意《唯品会服务条款》与《隐私政策》（lyc-240",
+      "kind": "text",
+      "value": "已阅读并同意《唯品会服务条款》与《隐私政策》（lyc-24001010817）",
+      "hint": "login → form#liangLoginForm > label.liang-login-agree > span"
+    },
+    "login.liangPhone.placeholder": {
+      "label": "占位符：请输入手机号",
+      "kind": "placeholder",
+      "value": "请输入手机号",
+      "hint": "login.html → #liangPhone"
+    },
+    "login.liangPwd.placeholder": {
+      "label": "占位符：请输入密码（6-64位）",
+      "kind": "placeholder",
+      "value": "请输入密码（6-64位）",
+      "hint": "login.html → #liangPwd"
+    }
+  },
+  "register": {
+    "register.title": {
+      "label": "唯品会特卖商城-注册-24001010817梁钰承",
+      "kind": "text",
+      "value": "唯品会特卖商城-注册-24001010817梁钰承",
+      "hint": "register → head > title"
+    },
+    "register.login-topbar-a.href": {
+      "label": "链接：index.html",
+      "kind": "href",
+      "value": "index.html",
+      "hint": "register → div.liang-app.liang-login > div.liang-login-topbar > a"
+    },
+    "register.login-topbar-a.href~2": {
+      "label": "链接：index.html",
+      "kind": "href",
+      "value": "index.html",
+      "hint": "register → div.liang-app.liang-login > div.liang-login-topbar > a"
+    },
+    "register.login-topbar-a-2": {
+      "label": "先逛逛 ›",
+      "kind": "text",
+      "value": "先逛逛 ›",
+      "hint": "register → div.liang-app.liang-login > div.liang-login-topbar > a"
+    },
+    "register.login-logo-row-img.src": {
+      "label": "图片：vip-favicon.ico",
+      "kind": "src",
+      "value": "img/vip-favicon.ico",
+      "hint": "register → header.liang-login-brand > div.liang-login-logo-row > img"
+    },
+    "register.login-logo-row-h1-1": {
+      "label": "唯品会",
+      "kind": "text",
+      "value": "唯品会",
+      "hint": "register → header.liang-login-brand > div.liang-login-logo-row > h1"
+    },
+    "register.login-brand-p-1": {
+      "label": "全球精选 · 品牌特卖 · 100%正品",
+      "kind": "text",
+      "value": "全球精选 · 品牌特卖 · 100%正品",
+      "hint": "register → div.liang-app.liang-login > header.liang-login-brand > p"
+    },
+    "register.login-tabs-button-1": {
+      "label": "登录",
+      "kind": "text",
+      "value": "登录",
+      "hint": "register → div.liang-login-panel > div.liang-login-tabs > button"
+    },
+    "register.login-tabs-button-2": {
+      "label": "注册",
+      "kind": "text",
+      "value": "注册",
+      "hint": "register → div.liang-login-panel > div.liang-login-tabs > button.liang-active"
+    },
+    "register.login-links-a.href": {
+      "label": "链接：index.html",
+      "kind": "href",
+      "value": "index.html",
+      "hint": "register → form#liangLoginForm > footer.liang-login-links > a"
+    },
+    "register.login-links-a-1": {
+      "label": "游客先逛逛 ›",
+      "kind": "text",
+      "value": "游客先逛逛 ›",
+      "hint": "register → form#liangLoginForm > footer.liang-login-links > a"
+    },
+    "register.login-agree-span-1": {
+      "label": "已阅读并同意《唯品会服务条款》与《隐私政策》（lyc-240",
+      "kind": "text",
+      "value": "已阅读并同意《唯品会服务条款》与《隐私政策》（lyc-24001010817）",
+      "hint": "register → form#liangLoginForm > label.liang-login-agree > span"
+    },
+    "register.liangPhone.placeholder": {
+      "label": "占位符：请输入手机号",
+      "kind": "placeholder",
+      "value": "请输入手机号",
+      "hint": "register.html → #liangPhone"
+    },
+    "register.liangPwd.placeholder": {
+      "label": "占位符：请输入密码（6-64位）",
+      "kind": "placeholder",
+      "value": "请输入密码（6-64位）",
+      "hint": "register.html → #liangPwd"
+    }
+  },
+  "messages": {
+    "messages.title": {
+      "label": "消息中心 · 唯品会 · 24001010817梁钰承",
+      "kind": "text",
+      "value": "消息中心 · 唯品会 · 24001010817梁钰承",
+      "hint": "messages → head > title"
+    },
+    "messages.header-title-1": {
+      "label": "消息",
+      "kind": "text",
+      "value": "消息",
+      "hint": "messages → header.liang-header > div.liang-header-top > h1.liang-header-title"
+    },
+    "messages.inbox-chat.href": {
+      "label": "链接：frontend/index.html?tab=chat&from=messages",
+      "kind": "href",
+      "value": "frontend/index.html?tab=chat&from=messages",
+      "hint": "messages → div.liang-app > main.liang-main.liang-inbox > a.liang-inbox-chat"
+    },
+    "messages.strong-1": {
+      "label": "AI 导购",
+      "kind": "text",
+      "value": "AI 导购",
+      "hint": "messages → a.liang-inbox-chat > span > strong"
+    },
+    "messages.small-1": {
+      "label": "商品咨询",
+      "kind": "text",
+      "value": "商品咨询",
+      "hint": "messages → a.liang-inbox-chat > span > small"
+    },
+    "messages.main-h2-1": {
+      "label": "订单通知",
+      "kind": "text",
+      "value": "订单通知",
+      "hint": "messages → div.liang-app > main.liang-main.liang-inbox > h2"
+    },
+    "messages.empty-1": {
+      "label": "暂无订单通知",
+      "kind": "text",
+      "value": "暂无订单通知",
+      "hint": "messages → main.liang-main.liang-inbox > div#liangOrderMessages > p.liang-empty"
+    }
+  },
+  "admin": {
+    "admin.title": {
+      "label": "唯品会特卖商城-后台管理-24001010817梁钰承",
+      "kind": "text",
+      "value": "唯品会特卖商城-后台管理-24001010817梁钰承",
+      "hint": "admin → head > title"
+    },
+    "admin.header-title-1": {
+      "label": "唯品特卖 · 后台管理",
+      "kind": "text",
+      "value": "唯品特卖 · 后台管理",
+      "hint": "admin → header.liang-header.liang-header-pink > div.liang-header-top > h1.liang-header-title"
+    },
+    "admin.header-right.href": {
+      "label": "链接：profile.html",
+      "kind": "href",
+      "value": "profile.html",
+      "hint": "admin → header.liang-header.liang-header-pink > div.liang-header-top > a.liang-header-right"
+    },
+    "admin.header-right-1": {
+      "label": "我的",
+      "kind": "text",
+      "value": "我的",
+      "hint": "admin → header.liang-header.liang-header-pink > div.liang-header-top > a.liang-header-right"
+    },
+    "admin.span-1": {
+      "label": "在售商品",
+      "kind": "text",
+      "value": "在售商品",
+      "hint": "admin → div.liang-admin-stat > div > span"
+    },
+    "admin.span-1~2": {
+      "label": "库存总量",
+      "kind": "text",
+      "value": "库存总量",
+      "hint": "admin → div.liang-admin-stat > div > span"
+    },
+    "admin.span-1~3": {
+      "label": "累计销量",
+      "kind": "text",
+      "value": "累计销量",
+      "hint": "admin → div.liang-admin-stat > div > span"
+    },
+    "admin.dash-head-h2-1": {
+      "label": "经营仪表盘",
+      "kind": "text",
+      "value": "经营仪表盘",
+      "hint": "admin → section.liang-dash > div.liang-dash-head > h2"
+    },
+    "admin.dash-head-span-1": {
+      "label": "数据来源：data/products.json + 后台变更",
+      "kind": "text",
+      "value": "数据来源：MySQL 商品库实时统计",
+      "hint": "admin → section.liang-dash > div.liang-dash-head > span"
+    },
+    "admin.chart-box-h3-1": {
+      "label": "各分类在售商品数",
+      "kind": "text",
+      "value": "各分类在售商品数",
+      "hint": "admin → section.liang-dash > div.liang-chart-box > h3"
+    },
+    "admin.chart-box-h3-1~2": {
+      "label": "各分类累计销量占比",
+      "kind": "text",
+      "value": "各分类累计销量占比",
+      "hint": "admin → section.liang-dash > div.liang-chart-box > h3"
+    },
+    "admin.liangAdminTabs-button-1": {
+      "label": "商品管理",
+      "kind": "text",
+      "value": "商品管理",
+      "hint": "admin → main.liang-main > nav#liangAdminTabs > button.liang-on"
+    },
+    "admin.liangAdminTabs-button-2": {
+      "label": "分类管理",
+      "kind": "text",
+      "value": "分类管理",
+      "hint": "admin → main.liang-main > nav#liangAdminTabs > button"
+    },
+    "admin.liangAdminTabs-button-3": {
+      "label": "评价管理",
+      "kind": "text",
+      "value": "评价管理",
+      "hint": "admin → main.liang-main > nav#liangAdminTabs > button"
+    },
+    "admin.footer.1.label": {
+      "label": "后台数据基于本地 mock 接口与 localStorage",
+      "kind": "text",
+      "value": "商品与评价数据存于 MySQL，页面内容修改后前台即时生效",
+      "hint": "admin → main.liang-main > footer.liang-footer > p"
+    },
+    "admin.footer.2.label": {
+      "label": "唯品会特卖商城 · lyc-24001010817 梁钰承",
+      "kind": "text",
+      "value": "唯品会特卖商城 · lyc-24001010817 梁钰承",
+      "hint": "admin → main.liang-main > footer.liang-footer > p"
+    },
+    "admin.liangAdminTabs-button-4": {
+      "label": "页面内容",
+      "kind": "text",
+      "value": "页面内容",
+      "hint": "admin.html → nav.liang-admin-tabs button"
+    },
+    "admin.liangAdminSearch.placeholder": {
+      "label": "占位符：按商品名/品牌/分类搜索",
+      "kind": "placeholder",
+      "value": "按商品名/品牌/分类搜索",
+      "hint": "admin.html → #liangAdminSearch"
+    }
+  },
+  "frontend": {
+    "frontend.title": {
+      "label": "评价分析与 AI 导购 · 唯品会 · 2400101081",
+      "kind": "text",
+      "value": "评价分析与 AI 导购 · 唯品会 · 24001010817梁钰承",
+      "hint": "frontend → head > title"
+    },
+    "frontend.liangBack.href": {
+      "label": "链接：../index.html",
+      "kind": "href",
+      "value": "../index.html",
+      "hint": "frontend → main.liang-review > header > a#liangBack"
+    },
+    "frontend.liangBack-1": {
+      "label": "‹ 商城首页",
+      "kind": "text",
+      "value": "‹ 商城首页",
+      "hint": "frontend → main.liang-review > header > a#liangBack"
+    },
+    "frontend.a.href": {
+      "label": "链接：../messages.html",
+      "kind": "href",
+      "value": "../messages.html",
+      "hint": "frontend → main.liang-review > header > a"
+    },
+    "frontend.a-2": {
+      "label": "消息",
+      "kind": "text",
+      "value": "消息",
+      "hint": "frontend → main.liang-review > header > a"
+    },
+    "frontend.a-3": {
+      "label": "分析记录",
+      "kind": "text",
+      "value": "分析记录",
+      "hint": "frontend → main.liang-review > header > a"
+    },
+    "frontend.review-h1-1": {
+      "label": "评价分析与 AI 导购",
+      "kind": "text",
+      "value": "评价分析与 AI 导购",
+      "hint": "frontend → body > main.liang-review > h1"
+    },
+    "frontend.lead-1": {
+      "label": "既能读出购物评价的态度和关注点，也能直接向 AI 导购咨询商",
+      "kind": "text",
+      "value": "既能读出购物评价的态度和关注点，也能直接向 AI 导购咨询商品细节。",
+      "hint": "frontend → body > main.liang-review > p.liang-lead"
+    },
+    "frontend.card-label-1": {
+      "label": "选择商品",
+      "kind": "text",
+      "value": "选择商品",
+      "hint": "frontend → main.liang-review > section.liang-card > label"
+    },
+    "frontend.tab-active-1": {
+      "label": "评价分析",
+      "kind": "text",
+      "value": "评价分析",
+      "hint": "frontend → main.liang-review > div#liangTabs > button.liang-tab-active"
+    },
+    "frontend.liangTabs-button-2": {
+      "label": "AI 导购问答",
+      "kind": "text",
+      "value": "AI 导购问答",
+      "hint": "frontend → main.liang-review > div#liangTabs > button"
+    },
+    "frontend.liangLocal-1": {
+      "label": "打开本机实验服务 ›",
+      "kind": "text",
+      "value": "打开本机实验服务 ›",
+      "hint": "frontend → body > main.liang-review > a#liangLocal"
+    },
+    "frontend.liangForm-label-1": {
+      "label": "评价原文",
+      "kind": "text",
+      "value": "评价原文",
+      "hint": "frontend → div#liangPaneReview > form#liangForm > label"
+    },
+    "frontend.liangContent.placeholder": {
+      "label": "占位符：输入评价，或选择下方的商品评价",
+      "kind": "placeholder",
+      "value": "输入评价，或选择下方的商品评价",
+      "hint": "frontend → div#liangPaneReview > form#liangForm > textarea#liangContent"
+    },
+    "frontend.liangSend-1": {
+      "label": "分析评价",
+      "kind": "text",
+      "value": "分析评价",
+      "hint": "frontend → div#liangPaneReview > form#liangForm > button#liangSend"
+    },
+    "frontend.liangCancel-2": {
+      "label": "取消分析",
+      "kind": "text",
+      "value": "取消分析",
+      "hint": "frontend → div#liangPaneReview > form#liangForm > button#liangCancel"
+    },
+    "frontend.liangHistory-h2-1": {
+      "label": "分析记录",
+      "kind": "text",
+      "value": "分析记录",
+      "hint": "frontend → div#liangPaneReview > section#liangHistory > h2"
+    },
+    "frontend.liangNew-1": {
+      "label": "新建会话",
+      "kind": "text",
+      "value": "新建会话",
+      "hint": "frontend → section#liangHistory > div.liang-actions > button#liangNew"
+    },
+    "frontend.liangChips-button-1": {
+      "label": "这个多少钱？",
+      "kind": "text",
+      "value": "这个多少钱？",
+      "hint": "frontend → section.liang-card.liang-chat-card > div#liangChips > button"
+    },
+    "frontend.liangChips-button-2": {
+      "label": "适合什么场合？",
+      "kind": "text",
+      "value": "适合什么场合？",
+      "hint": "frontend → section.liang-card.liang-chat-card > div#liangChips > button"
+    },
+    "frontend.liangChips-button-3": {
+      "label": "买家评价怎么样？",
+      "kind": "text",
+      "value": "买家评价怎么样？",
+      "hint": "frontend → section.liang-card.liang-chat-card > div#liangChips > button"
+    },
+    "frontend.liangChips-button-4": {
+      "label": "规格/尺码怎么选？",
+      "kind": "text",
+      "value": "规格/尺码怎么选？",
+      "hint": "frontend → section.liang-card.liang-chat-card > div#liangChips > button"
+    },
+    "frontend.liangChatForm-label-1": {
+      "label": "向 AI 导购提问",
+      "kind": "text",
+      "value": "向 AI 导购提问",
+      "hint": "frontend → section.liang-card.liang-chat-card > form#liangChatForm > label"
+    },
+    "frontend.liangAsk.placeholder": {
+      "label": "占位符：问问价格、材质、适用场景或买家反馈（Enter 发送，Shift+Enter 换行）",
+      "kind": "placeholder",
+      "value": "问问价格、材质、适用场景或买家反馈（Enter 发送，Shift+Enter 换行）",
+      "hint": "frontend → section.liang-card.liang-chat-card > form#liangChatForm > textarea#liangAsk"
+    },
+    "frontend.liangAskSend-1": {
+      "label": "发送",
+      "kind": "text",
+      "value": "发送",
+      "hint": "frontend → form#liangChatForm > div.liang-actions.liang-chat-actions > button#liangAskSend"
+    },
+    "frontend.liangAskStop-2": {
+      "label": "停止生成",
+      "kind": "text",
+      "value": "停止生成",
+      "hint": "frontend → form#liangChatForm > div.liang-actions.liang-chat-actions > button#liangAskStop"
+    },
+    "frontend.liangAskClear-3": {
+      "label": "清空对话",
+      "kind": "text",
+      "value": "清空对话",
+      "hint": "frontend → form#liangChatForm > div.liang-actions.liang-chat-actions > button#liangAskClear"
+    }
+  }
+}

@@ -1,0 +1,35 @@
+/* 姓名：【lyc】 | 学号：【24001010817】 | 时间：2026-12-07 | 大模型：GPT-6（Codex） */
+.lyc_channel .lyc_home_head{background:#ff0049;color:white}
+.lyc_channel .lyc_channels a:first-child:not([aria-current]){font-weight:normal;color:white}
+.lyc_channel .lyc_channels a:first-child:not([aria-current])::after{display:none}
+.lyc_channel .lyc_channels a[aria-current]{position:relative;font-weight:bold;color:white}
+.lyc_channel .lyc_channels a[aria-current]::after{content:'';position:absolute;bottom:3px;left:50%;transform:translateX(-50%);width:20px;height:3px;border-radius:3px;background:currentColor}
+#lyc_channel_body{padding:0 4px calc(68px + env(safe-area-inset-bottom));min-height:75vh;background:#f4f4f5;color:#222}
+.lyc_catalog{background:#fff;border-radius:0 0 4px 4px;padding:10px 0 12px}
+.lyc_groups{display:flex;justify-content:center;gap:4px;flex-wrap:wrap;margin-bottom:7px}
+.lyc_groups button{background:#f3f3f5;color:#555;border:1px solid transparent;border-radius:2px;font-size:clamp(10px,3vw,13px);padding:4px 6px}
+.lyc_groups button[aria-pressed=true]{color:#dd36b2;background:#fff;border-color:#ed8bd4}
+.lyc_shortcuts{display:grid;grid-template-columns:repeat(5,minmax(0,1fr));column-gap:2px;row-gap:8px}
+.lyc_shortcuts a{display:grid;justify-items:center;align-content:center;gap:4px;min-width:0;aspect-ratio:.90;color:#333;font-size:clamp(10px,2.9vw,13px);text-align:center}
+.lyc_shortcuts i{width:70%;aspect-ratio:1;background-size:500% 400%;background-repeat:no-repeat}
+.lyc_stream{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:5px;padding-top:5px}
+.lyc_stream>div{min-width:0;display:flex;flex-direction:column;gap:5px}
+.lyc_poster img,.lyc_streamcard img,.lyc_festival img{display:block;width:100%}.lyc_poster img{border-radius:7px}
+.lyc_streamcard{display:block;background:white;color:#202020;overflow:hidden}
+.lyc_streamphoto{aspect-ratio:4/5;background:#f5f3f3;position:relative}.lyc_streamphoto img{width:100%;height:100%;object-fit:contain;mix-blend-mode:multiply}
+.lyc_streamphoto i{position:absolute;right:6px;top:0;background:#ff0052;font:700 10px/1.05 sans-serif;color:white;text-align:center;clip-path:polygon(0 0,100% 0,100% 82%,50% 100%,0 82%);padding:3px 4px 8px}
+.lyc_streamtext{padding:7px 8px 9px;line-height:1.4}.lyc_streamtext p{margin:3px 0;font-size:13px}.lyc_streamtext small{background:#222;color:white;font-size:10px;padding:1px 4px;border-radius:3px}.lyc_streamtext span{color:#777;font-size:11px}.lyc_streamtext b,.lyc_streamtext em{color:#ec43aa}.lyc_streamtext em{font-size:10px;font-style:normal}
+.lyc_beautycoupon{display:flex;align-items:center;justify-content:space-between;margin-top:5px;gap:2px;background:#ff2756;color:#e82d44;border:3px solid #ff2756;border-radius:7px}.lyc_beautycoupon b{flex:1;white-space:nowrap;padding:6px 3px;background:white;border-radius:3px;text-align:center}.lyc_beautycoupon small{font-size:10px}.lyc_beautycoupon strong{padding:3px 6px;background:#ffed9a;font-size:11px;border-radius:5px}
+#lyc_channel_body.lyc_festival{background:#ff0049;padding-inline:8px}.lyc_festivalhero{width:calc(100% + 16px)!important;max-width:none;margin-inline:-8px}
+.lyc_topdeals{display:flex;gap:5px;overflow-x:auto;scrollbar-width:none;padding-bottom:6px}.lyc_topdeals a{flex:0 0 17.5%;background:white;border-radius:7px;overflow:hidden}
+.lyc_festival .lyc_panel{margin:8px 0;padding:9px 7px;background:linear-gradient(#ffebf4,#fff 34px);border-radius:11px}
+.lyc_festival h2{font-size:15px;margin:0 0 7px;font-weight:700}.lyc_panel h2 a,.lyc_venuebody h2{display:flex;align-items:center;justify-content:space-between;color:inherit}.lyc_panel h2 small,.lyc_venuebody h2 a{font:normal 11px sans-serif}
+.lyc_deals,.lyc_vouchers{display:grid;grid-template-columns:repeat(4,minmax(0,1fr));gap:5px}.lyc_deals a,.lyc_topdeals a,.lyc_branddeals a{display:flex;flex-direction:column;align-items:center;text-align:center;min-width:0;color:#333}
+.lyc_deals img,.lyc_topdeals img,.lyc_branddeals img{width:100%;aspect-ratio:1;object-fit:contain;background:#f6f5f5;border-radius:4px}
+.lyc_deals span,.lyc_topdeals span,.lyc_branddeals b{display:block;max-width:100%;overflow:hidden;white-space:nowrap;text-overflow:ellipsis;font-size:11px}
+.lyc_deals b,.lyc_topdeals b{font-size:13px;color:#ec1483}.lyc_panelpair{display:grid;grid-template-columns:1fr 1fr;gap:6px}.lyc_panelpair .lyc_panel{margin:0;min-width:0}.lyc_panelpair .lyc_deals{grid-template-columns:1fr 1fr}
+.lyc_subsidy,.lyc_vouchers a{background:linear-gradient(160deg,#fff4ec,#ffdfdf);color:#b52d30;border-radius:5px;text-align:center}.lyc_subsidy{display:flex;align-items:center;justify-content:space-around;padding:5px 2px;gap:2px;margin-bottom:5px}.lyc_subsidy b{font-size:22px}.lyc_subsidy small,.lyc_subsidy strong,.lyc_subsidy span{font-size:11px}.lyc_subsidy span,.lyc_vouchers small{background:#ff1745;color:white;border-radius:5px;padding:3px 5px}
+.lyc_vouchers a{display:grid;gap:4px;justify-items:center;padding:6px 0;font-size:11px}.lyc_vouchers b{font-size:18px}.lyc_vouchers small{font-size:10px}
+.lyc_featurelinks{display:grid;grid-template-columns:1fr 1fr;gap:5px;margin-block:8px}.lyc_featurelinks img{border-radius:7px}
+.lyc_venues{display:grid;grid-template-columns:48px minmax(0,1fr);gap:7px;color:#fff;padding-block:8px}.lyc_venues nav{display:flex;flex-direction:column}.lyc_venues button{padding:12px 7px;color:#fff;background:transparent;font-size:13px}.lyc_venues button[aria-pressed=true]{background:#ff7a17}.lyc_venuebody h2 a{color:#fff}.lyc_branddeals{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:5px}.lyc_branddeals a{background:#fff;border-radius:7px;gap:4px;overflow:hidden;padding-bottom:6px}.lyc_branddeals span{background:#ff1671;color:#fff;font-size:10px;border-radius:12px;padding:2px 6px}
+.lyc_channel .lyc_channels a:nth-child(2):not([aria-current]){color:white}.lyc_channel .lyc_channels a:nth-child(2)[aria-current]{color:#fff32c}

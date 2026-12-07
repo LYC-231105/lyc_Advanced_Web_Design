@@ -1239,7 +1239,8 @@ button:disabled {
     font-size: 13px;
 }
 
-.liang-cat-promo span {
+/* lyc_0817 · 2026-12-07 13:36:00 · DeepSeek-V4.1-Flash · 分类页胶囊标签 —— 副标题选择器收窄为 div span，避免继承色覆盖「低至2折」标签的白色文字。 */
+.liang-cat-promo div span {
     font-size: 11px;
     color: #b84a7c;
 }
@@ -2742,8 +2743,6 @@ button:disabled {
 
 /* lyc_0817 · 2026-12-03 16:02:21 · GPT-5（Codex） · 稳定首屏与消息布局。 */
 html { overflow-y: scroll; background: #e9eaee; }
-@view-transition { navigation: auto; }
-::view-transition-old(root), ::view-transition-new(root) { animation: none; }
 #liangDetailGallery, #liangReviewBlock, #liangServiceBlock { scroll-margin-top: 46px; }
 .liang-home { container-type: inline-size; }
 /* 轮播和四列特卖尚未填充时也保持与商品图片相应的高度。 */
@@ -2757,6 +2756,186 @@ html { overflow-y: scroll; background: #e9eaee; }
 .liang-inbox-chat > :last-child { margin-left: auto; color: #777; }
 .liang-inbox small { display: block; color: #666; font-size: 12px; margin-top: 3px; }
 .liang-inbox summary { cursor: pointer; }.liang-inbox details p { margin-top: 8px; }
+
+/* ============================================================
+   lyc_0817 · 2026-12-07 14:30:00 · DeepSeek-V4.1-Flash · 后台页面内容编辑器 —— 页面选择、字段表单、JSON 模式与保存操作条。
+   ============================================================ */
+.liang-content { padding: 0 10px 14px; }
+
+.liang-content-bar {
+    display: flex;
+    align-items: center;
+    gap: 8px;
+    padding: 8px 0 10px;
+}
+
+.liang-content-bar label {
+    flex-shrink: 0;
+    font-size: 12px;
+    color: var(--liang-text-sub);
+}
+
+.liang-content-bar select {
+    height: 34px;
+    padding: 0 8px;
+    font-size: 13px;
+    color: var(--liang-text);
+    background: #ffffff;
+    border: 1px solid var(--liang-line);
+    border-radius: 8px;
+}
+
+.liang-content-bar input {
+    flex: 1;
+    min-width: 0;
+    height: 34px;
+    padding: 0 12px;
+    font-size: 13px;
+    background: #ffffff;
+    border-radius: 17px;
+}
+
+.liang-content-modes {
+    display: flex;
+    gap: 8px;
+    margin-bottom: 10px;
+}
+
+.liang-content-modes button {
+    flex: 1;
+    height: 30px;
+    font-size: 12px;
+    color: var(--liang-text-sec);
+    background: #ffffff;
+    border: 1px solid var(--liang-line);
+    border-radius: 15px;
+}
+
+.liang-content-modes button.liang-on {
+    color: #ffffff;
+    border-color: transparent;
+    background: linear-gradient(90deg, var(--liang-crimson), var(--liang-pink));
+}
+
+.liang-content-scope {
+    display: flex;
+    align-items: baseline;
+    justify-content: space-between;
+    margin: 14px 2px 8px;
+    font-size: 13px;
+    font-weight: 700;
+    color: var(--liang-text);
+}
+
+.liang-content-scope span {
+    font-size: 11px;
+    font-weight: 400;
+    color: var(--liang-text-sub);
+}
+
+.liang-content-group {
+    margin-bottom: 8px;
+    background: #ffffff;
+    border-radius: 10px;
+    overflow: hidden;
+}
+
+.liang-content-group > summary {
+    display: flex;
+    justify-content: space-between;
+    padding: 10px 12px;
+    font-size: 12px;
+    font-weight: 600;
+    color: var(--liang-pink);
+    cursor: pointer;
+    list-style: none;
+}
+
+.liang-content-group > summary::-webkit-details-marker { display: none; }
+
+.liang-content-group > summary span {
+    font-weight: 400;
+    color: var(--liang-text-sub);
+}
+
+.liang-content-item {
+    display: block;
+    padding: 8px 12px 10px;
+    border-top: 1px solid #f6f6f8;
+}
+
+.liang-content-label {
+    display: block;
+    margin-bottom: 5px;
+    font-size: 12px;
+    line-height: 1.4;
+    color: var(--liang-text);
+    word-break: break-all;
+}
+
+.liang-content-label small {
+    display: block;
+    margin-top: 2px;
+    font-size: 10px;
+    font-family: ui-monospace, SFMono-Regular, Menlo, monospace;
+    color: var(--liang-text-sub);
+}
+
+.liang-content-item input,
+.liang-content-item textarea,
+.liang-content-json {
+    width: 100%;
+    min-height: 30px;
+    padding: 6px 10px;
+    font-size: 12px;
+    line-height: 1.5;
+    color: var(--liang-text);
+    background: #f7f7f9;
+    border: 1px solid var(--liang-line);
+    border-radius: 8px;
+    resize: vertical;
+}
+
+.liang-content-item input:focus,
+.liang-content-item textarea:focus,
+.liang-content-json:focus {
+    background: #ffffff;
+    border-color: var(--liang-pink-light);
+    outline: none;
+}
+
+.liang-content-json {
+    font-family: ui-monospace, SFMono-Regular, Menlo, monospace;
+    white-space: pre;
+}
+
+.liang-content-actions {
+    display: flex;
+    gap: 8px;
+    margin-top: 12px;
+}
+
+.liang-content-actions .liang-save-btn {
+    flex: 1;
+    margin: 0;
+}
+
+.liang-content-reset {
+    flex-shrink: 0;
+    padding: 0 14px;
+    font-size: 12px;
+    color: var(--liang-text-sec);
+    background: #ffffff;
+    border: 1px solid var(--liang-line);
+    border-radius: 18px;
+}
+
+.liang-content-tip {
+    margin-top: 8px;
+    font-size: 11px;
+    text-align: center;
+    color: var(--liang-text-sub);
+}
 
 /* ---------- 小屏与无障碍适配（确保 320px 零横向溢出） ---------- */
 @media (max-width: 360px) {
@@ -2777,3 +2956,5 @@ html { overflow-y: scroll; background: #e9eaee; }
 @media (prefers-reduced-motion: reduce) {
     *, *::before, *::after { scroll-behavior: auto !important; transition: none !important; animation: none !important; }
 }
+
+.lyc_service_labels{display:flex;flex-wrap:wrap;justify-content:center;gap:6px 14px;margin:10px;padding:10px;background:#fff;border-radius:8px;color:#5c4c56;font-size:12px}.lyc_service_labels span::before{content:"✓";margin-right:3px;color:#bd267d}.liang-rights-banner[hidden]{display:none}

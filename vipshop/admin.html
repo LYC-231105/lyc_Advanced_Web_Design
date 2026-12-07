@@ -1,16 +1,13 @@
-<!DOCTYPE html>
-<!--
+<!DOCTYPE html><!--
   唯品会特卖商城 - 后台管理页（移动端商家中心布局）
   高级网页设计I · 课程实践（选题：唯品会）
   个人信息：lyc-24001010817（梁钰承）
   lyc_0817 · 2026-12-03 15:14:00 · Gemini 4 Carbon · 后台管理页更新 —— 唯品会商家中心视觉风格、Canvas 经营仪表盘与 iconfont 矢量图标统一。
--->
-<html lang="zh-CN">
-<head>
+--><html lang="zh-CN"><head>
     <meta charset="UTF-8">
     <meta name="viewport" content="width=device-width, initial-scale=1.0, viewport-fit=cover">
-    <title>唯品会特卖商城-后台管理-24001010817梁钰承</title>
-    <link rel="stylesheet" href="css/liang.css">
+    <title data-cfg="admin.title">唯品会特卖商城-后台管理-24001010817梁钰承</title>
+    <link rel="stylesheet" href="css/liangyucheng.css">
     <link rel="icon" href="img/vip-favicon.ico">
 <link rel="stylesheet" href="css/liang-navigation.css"></head>
 <body>
@@ -21,8 +18,8 @@
                 <button class="liang-header-back" type="button" aria-label="返回上一页">
                     <svg class="liang-svg-icon" aria-hidden="true"><use href="#liang-icon-back"></use></svg>
                 </button>
-                <h1 class="liang-header-title">唯品特卖 · 后台管理</h1>
-                <a class="liang-header-right" href="profile.html">我的</a>
+                <h1 class="liang-header-title" data-cfg="admin.header-title-1">唯品特卖 · 后台管理</h1>
+                <a class="liang-header-right" href="profile.html" data-cfg-href="admin.header-right.href" data-cfg="admin.header-right-1">我的</a>
             </div>
         </header>
 
@@ -30,37 +27,58 @@
 
             <!-- 经营数据统计 -->
             <div class="liang-admin-stat">
-                <div><b id="liangStatCount">0</b><span>在售商品</span></div>
-                <div><b id="liangStatStock">0</b><span>库存总量</span></div>
-                <div><b id="liangStatSales">0</b><span>累计销量</span></div>
+                <div><b id="liangStatCount">0</b><span data-cfg="admin.span-1">在售商品</span></div>
+                <div><b id="liangStatStock">0</b><span data-cfg="admin.span-1~2">库存总量</span></div>
+                <div><b id="liangStatSales">0</b><span data-cfg="admin.span-1~3">累计销量</span></div>
             </div>
 
             <!-- 仪表盘：canvas 图表由接口数据实时计算 -->
             <section class="liang-dash">
                 <div class="liang-dash-head">
-                    <h2>经营仪表盘</h2>
-                    <span>数据来源：data/products.json + 后台变更</span>
+                    <h2 data-cfg="admin.dash-head-h2-1">经营仪表盘</h2>
+                    <span data-cfg="admin.dash-head-span-1">数据来源：MySQL 商品库实时统计</span>
                 </div>
                 <div class="liang-chart-box">
-                    <h3>各分类在售商品数</h3>
+                    <h3 data-cfg="admin.chart-box-h3-1">各分类在售商品数</h3>
                     <canvas id="liangChartBar" height="150" aria-label="各分类在售商品数柱状图"></canvas>
                 </div>
                 <div class="liang-chart-box">
-                    <h3>各分类累计销量占比</h3>
+                    <h3 data-cfg="admin.chart-box-h3-1~2">各分类累计销量占比</h3>
                     <canvas id="liangChartRing" height="150" aria-label="各分类累计销量占比环形图"></canvas>
                 </div>
             </section>
 
-            <!-- 实体切换：商品 / 分类 / 评价 -->
+            <!-- 实体切换：商品 / 分类 / 评价 / 页面内容 -->
             <nav class="liang-admin-tabs" id="liangAdminTabs">
-                <button type="button" data-ent="goods" class="liang-on">商品管理</button>
-                <button type="button" data-ent="category">分类管理</button>
-                <button type="button" data-ent="comment">评价管理</button>
+                <button type="button" data-ent="goods" class="liang-on" data-cfg="admin.liangAdminTabs-button-1">商品管理</button>
+                <button type="button" data-ent="category" data-cfg="admin.liangAdminTabs-button-2">分类管理</button>
+                <button type="button" data-ent="comment" data-cfg="admin.liangAdminTabs-button-3">评价管理</button>
+                <button type="button" data-ent="content" data-cfg="admin.liangAdminTabs-button-4">页面内容</button>
             </nav>
+
+            <!-- 页面内容配置：表单模式与 JSON 模式共用同一份字段数据 -->
+            <section class="liang-content" id="liangContentPanel" hidden="">
+                <div class="liang-content-bar">
+                    <label for="liangContentPage">选择页面</label>
+                    <select id="liangContentPage"></select>
+                    <input type="search" id="liangContentSearch" placeholder="搜索文案或字段名">
+                </div>
+                <div class="liang-content-modes" id="liangContentModes">
+                    <button type="button" data-mode="form" class="liang-on">表单模式</button>
+                    <button type="button" data-mode="json">JSON 模式</button>
+                </div>
+                <div class="liang-content-form" id="liangContentForm"></div>
+                <textarea class="liang-content-json" id="liangContentJson" rows="16" spellcheck="false" hidden=""></textarea>
+                <div class="liang-content-actions">
+                    <button type="button" class="liang-save-btn" id="liangContentSave">保存本页</button>
+                    <button type="button" class="liang-content-reset" id="liangContentReset">恢复本页默认</button>
+                </div>
+                <p class="liang-content-tip" id="liangContentTip">共 0 项</p>
+            </section>
 
             <!-- 工具栏：关键词搜索过滤 + 新增 -->
             <div class="liang-admin-toolbar">
-                <input type="search" id="liangAdminSearch" placeholder="按商品名/品牌/分类搜索">
+                <input type="search" id="liangAdminSearch" placeholder="按商品名/品牌/分类搜索" data-cfg-placeholder="admin.liangAdminSearch.placeholder">
                 <button id="liangAdminAddBtn" type="button">+ 新增</button>
             </div>
 
@@ -79,8 +97,8 @@
             <p class="liang-admin-tip" id="liangAdminTip">共 0 条记录</p>
 
             <footer class="liang-footer">
-                <p>后台数据基于本地 mock 接口与 localStorage 模拟</p>
-                <p>唯品会特卖商城 · lyc-24001010817 梁钰承</p>
+                <p data-cfg="admin.footer.1.label">商品与评价数据存于 MySQL，页面内容修改后前台即时生效</p>
+                <p data-cfg="admin.footer.2.label">唯品会特卖商城 · lyc-24001010817 梁钰承</p>
             </footer>
         </main>
 
@@ -97,7 +115,7 @@
 
         <button class="liang-backtop" type="button" aria-label="返回顶部">
             <svg class="liang-svg-icon" aria-hidden="true"><use href="#liang-icon-top"></use></svg>
-            <span>顶部</span>
+            <span data-cfg="global.backtop.label">顶部</span>
         </button>
     </div>
 
@@ -105,5 +123,6 @@
     <script src="js/liang-mock.js"></script>
     <script src="js/liang-common.js"></script>
     <script src="js/admin.js"></script>
-</body>
-</html>
+
+
+</body></html>

@@ -1,3 +1,4 @@
+/* 姓名：梁钰承（lyc） | 学号：24001010817 | 维护日期：2026-12-07 | 模型：GPT-6（Codex） */
 /* 商城浏览器回归检查。默认测试 8817 服务，可通过 VIPSHOP_BASE_URL 指向静态预览。 */
 const assert = require('node:assert/strict');
 const fs = require('node:fs');

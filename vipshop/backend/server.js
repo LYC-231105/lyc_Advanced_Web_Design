@@ -1,207 +1,209 @@
+/* 姓名：梁钰承（lyc） | 学号：24001010817 | 维护日期：2026-12-07 | 模型：GPT-6（Codex） */
 /* lyc_0817 · 2026-11-30 13:42:02 · gpt-6.2-astra · 实验服务 —— 提供评价分析、会话管理与商城静态入口。 */
-const express=require('express');
-const cors=require('cors');
-const path=require('node:path');
-const fs=require('node:fs');
-const {pool}=require('./db');
-const {analyze}=require('./analysis');
-const {loadCatalog,buildSystem,streamAnswer}=require('./chat');
-const root=path.resolve(__dirname,'..');
+const lyc_express=require('express');
+const lyc_cors=require('cors');
+const lyc_path=require('node:path');
+const lyc_fs=require('node:fs');
+const {pool: lyc_pool}=require('./db');
+const {analyze: lyc_analyze}=require('./analysis');
+const {loadCatalog: lyc_loadCatalog,buildSystem: lyc_buildSystem,streamAnswer: lyc_streamAnswer}=require('./chat');
+const lyc_root=lyc_path.resolve(__dirname,'..');
 
-const app=express();
-app.use('/api',cors(),express.json({limit:'20kb'}));
-const ok=(res,data)=>res.json({code:0,message:'成功',msg:'成功',data});
-const fail=(status,msg)=>Object.assign(Error(msg),{status});
-const route=fn=>(req,res,next)=>Promise.resolve(fn(req,res)).catch(next);
-require('./shop').install(app);
-app.use('/api/ai',(req,res,next)=>{
-  const owner=req.get('X-Session-Owner') || '';
-  if(!/^[a-f0-9]{8}(?:-[a-f0-9]{4}){3}-[a-f0-9]{12}$/i.test(owner)) return next(fail(400,'缺少有效的浏览器会话标识'));
-  req.owner=owner;
-  next();
+const lyc_app=lyc_express();
+lyc_app.use('/api',lyc_cors(),lyc_express.json({limit:'20kb'}));
+const lyc_ok=(lyc_res,lyc_data)=>lyc_res.json({code:0,message:'成功',msg:'成功',data: lyc_data});
+const lyc_fail=(lyc_status,lyc_msg)=>Object.assign(Error(lyc_msg),{status: lyc_status});
+const lyc_route=lyc_fn=>(lyc_req,lyc_res,lyc_next)=>Promise.resolve(lyc_fn(lyc_req,lyc_res)).catch(lyc_next);
+require('./shop').install(lyc_app);
+require('./content').install(lyc_app);
+lyc_app.use('/api/ai',(lyc_req,lyc_res,lyc_next)=>{
+  const lyc_owner=lyc_req.get('X-Session-Owner') || '';
+  if(!/^[a-f0-9]{8}(?:-[a-f0-9]{4}){3}-[a-f0-9]{12}$/i.test(lyc_owner)) return lyc_next(lyc_fail(400,'缺少有效的浏览器会话标识'));
+  lyc_req.owner=lyc_owner;
+  lyc_next();
 });
-const router=express.Router();
-app.use('/api/ai',router);
-router.get('/sessions',route(async(req,res)=>{
-  const [rows]=await pool.execute('SELECT id,title FROM lyc_session WHERE owner=? ORDER BY id DESC',[req.owner]);
-  ok(res,rows);
+const lyc_router=lyc_express.Router();
+lyc_app.use('/api/ai',lyc_router);
+lyc_router.get('/sessions',lyc_route(async(lyc_req,lyc_res)=>{
+  const [lyc_rows]=await lyc_pool.execute('SELECT id,title FROM lyc_session WHERE owner=? ORDER BY id DESC',[lyc_req.owner]);
+  lyc_ok(lyc_res,lyc_rows);
 }));
-router.get('/sessions/:id',route(async(req,res)=>{
-  const [rows]=await pool.execute('SELECT a.id,a.product_id,a.content,a.result,a.model FROM lyc_analysis a JOIN lyc_session s ON s.id=a.session_id WHERE s.id=? AND s.owner=? ORDER BY a.id',[req.params.id,req.owner]);
-  if(!rows.length) throw fail(404,'记录不存在');
-  ok(res,rows);
+lyc_router.get('/sessions/:id',lyc_route(async(lyc_req,lyc_res)=>{
+  const [lyc_rows]=await lyc_pool.execute('SELECT a.id,a.product_id,a.content,a.result,a.model FROM lyc_analysis a JOIN lyc_session s ON s.id=a.session_id WHERE s.id=? AND s.owner=? ORDER BY a.id',[lyc_req.params.id,lyc_req.owner]);
+  if(!lyc_rows.length) throw lyc_fail(404,'记录不存在');
+  lyc_ok(lyc_res,lyc_rows);
 }));
-router.patch('/sessions/:id',route(async(req,res)=>{
-  const title=typeof req.body?.title==='string' && req.body.title.trim();
-  if(!title || title.length>60) throw fail(400,'名称需为 1 至 60 字');
-  const [r]=await pool.execute('UPDATE lyc_session SET title=? WHERE id=? AND owner=?',[title,req.params.id,req.owner]);
-  if(!r.affectedRows) throw fail(404,'记录不存在');
-  ok(res,null);
+lyc_router.patch('/sessions/:id',lyc_route(async(lyc_req,lyc_res)=>{
+  const lyc_title=typeof lyc_req.body?.title==='string' && lyc_req.body.title.trim();
+  if(!lyc_title || lyc_title.length>60) throw lyc_fail(400,'名称需为 1 至 60 字');
+  const [lyc_r]=await lyc_pool.execute('UPDATE lyc_session SET title=? WHERE id=? AND owner=?',[lyc_title,lyc_req.params.id,lyc_req.owner]);
+  if(!lyc_r.affectedRows) throw lyc_fail(404,'记录不存在');
+  lyc_ok(lyc_res,null);
 }));
-router.delete('/sessions/:id',route(async(req,res)=>{
-  const [r]=await pool.execute('DELETE FROM lyc_session WHERE id=? AND owner=?',[req.params.id,req.owner]);
-  if(!r.affectedRows) throw fail(404,'记录不存在');
-  ok(res,null);
+lyc_router.delete('/sessions/:id',lyc_route(async(lyc_req,lyc_res)=>{
+  const [lyc_r]=await lyc_pool.execute('DELETE FROM lyc_session WHERE id=? AND owner=?',[lyc_req.params.id,lyc_req.owner]);
+  if(!lyc_r.affectedRows) throw lyc_fail(404,'记录不存在');
+  lyc_ok(lyc_res,null);
 }));
 /* lyc_0817 · 2026-11-30 13:42:02 · gpt-6.2-astra · 分析事务 —— 校验输入，真实调用模型，并原子保存原文与结果。 */
-let budgetDay='', analysesToday=0, activeAnalyses=0;
-router.post('/chat',route(async(req,res)=>{
-  const {productId,content,sessionId}=req.body || {};
-  if((!Number.isSafeInteger(productId) || productId < 1)) throw fail(400,'请选择有效商品');
-  if(typeof content!=='string' || !content.trim() || content.length>2000) throw fail(400,'评价需为 1 至 2000 字');
-  if(!/[\p{L}\p{Extended_Pictographic}]/u.test(content)) throw fail(400,'请写一点商品使用感受，例如“穿起来有点紧”。');
-  if(sessionId!=null && (!Number.isSafeInteger(sessionId) || sessionId<1)) throw fail(400,'会话编号无效');
-  if(sessionId){
-    const [rows]=await pool.execute('SELECT id FROM lyc_session WHERE id=? AND owner=?',[sessionId,req.owner]);
-    if(!rows.length) throw fail(404,'会话已删除');
+let lyc_budgetDay='', lyc_analysesToday=0, lyc_activeAnalyses=0;
+lyc_router.post('/chat',lyc_route(async(lyc_req,lyc_res)=>{
+  const {productId: lyc_productId,content: lyc_content,sessionId: lyc_sessionId}=lyc_req.body || {};
+  if((!Number.isSafeInteger(lyc_productId) || lyc_productId < 1)) throw lyc_fail(400,'请选择有效商品');
+  if(typeof lyc_content!=='string' || !lyc_content.trim() || lyc_content.length>2000) throw lyc_fail(400,'评价需为 1 至 2000 字');
+  if(!/[\p{L}\p{Extended_Pictographic}]/u.test(lyc_content)) throw lyc_fail(400,'请写一点商品使用感受，例如“穿起来有点紧”。');
+  if(lyc_sessionId!=null && (!Number.isSafeInteger(lyc_sessionId) || lyc_sessionId<1)) throw lyc_fail(400,'会话编号无效');
+  if(lyc_sessionId){
+    const [lyc_rows]=await lyc_pool.execute('SELECT id FROM lyc_session WHERE id=? AND owner=?',[lyc_sessionId,lyc_req.owner]);
+    if(!lyc_rows.length) throw lyc_fail(404,'会话已删除');
   }
-  const controller=new AbortController();
-  res.on('close',()=>{if(!res.writableEnded) controller.abort();});
-  const traces=[];
-  const trace=(label,data)=>{console.log(label,JSON.stringify(data));traces.push({label,data});};
-  const today=new Date().toISOString().slice(0,10);
-  if(today!==budgetDay){budgetDay=today;analysesToday=0;}
-  if(activeAnalyses>=3) throw fail(429,'当前分析人数较多，请稍后再试');
-  if(analysesToday>=Number(process.env.AI_DAILY_LIMIT || 100)) throw fail(429,'演示服务今日分析额度已用完');
-  ++analysesToday;
-  ++activeAnalyses;
-  let output;
-  try{output=await analyze(content.trim(),controller.signal,trace);}finally{--activeAnalyses;}
-  const db=await pool.getConnection();
+  const lyc_controller=new AbortController();
+  lyc_res.on('close',()=>{if(!lyc_res.writableEnded) lyc_controller.abort();});
+  const lyc_traces=[];
+  const lyc_trace=(lyc_label,lyc_data)=>{console.log(lyc_label,JSON.stringify(lyc_data));lyc_traces.push({label: lyc_label,data: lyc_data});};
+  const lyc_today=new Date().toISOString().slice(0,10);
+  if(lyc_today!==lyc_budgetDay){lyc_budgetDay=lyc_today;lyc_analysesToday=0;}
+  if(lyc_activeAnalyses>=3) throw lyc_fail(429,'当前分析人数较多，请稍后再试');
+  if(lyc_analysesToday>=Number(process.env.AI_DAILY_LIMIT || 100)) throw lyc_fail(429,'演示服务今日分析额度已用完');
+  ++lyc_analysesToday;
+  ++lyc_activeAnalyses;
+  let lyc_output;
+  try{lyc_output=await lyc_analyze(lyc_content.trim(),lyc_controller.signal,lyc_trace);}finally{--lyc_activeAnalyses;}
+  const lyc_db=await lyc_pool.getConnection();
   try {
-    await db.beginTransaction();
-    let id=sessionId;
-    if(id){
-      const [rows]=await db.execute('SELECT id FROM lyc_session WHERE id=? AND owner=? FOR UPDATE',[id,req.owner]);
-      if(!rows.length) throw fail(404,'会话已删除');
+    await lyc_db.beginTransaction();
+    let lyc_id=lyc_sessionId;
+    if(lyc_id){
+      const [lyc_rows]=await lyc_db.execute('SELECT id FROM lyc_session WHERE id=? AND owner=? FOR UPDATE',[lyc_id,lyc_req.owner]);
+      if(!lyc_rows.length) throw lyc_fail(404,'会话已删除');
     }else{
-      const [r]=await db.execute('INSERT INTO lyc_session(owner,title) VALUES (?,?)',[req.owner,Array.from(content.trim()).slice(0,24).join('')]);
-      id=r.insertId;
+      const [lyc_r]=await lyc_db.execute('INSERT INTO lyc_session(owner,title) VALUES (?,?)',[lyc_req.owner,Array.from(lyc_content.trim()).slice(0,24).join('')]);
+      lyc_id=lyc_r.insertId;
     }
-    await db.execute('INSERT INTO lyc_analysis(session_id,product_id,content,result,model) VALUES (?,?,?,?,?)',[id,productId,content.trim(),JSON.stringify(output.result),output.model]);
-    controller.signal.throwIfAborted();
-    await db.commit();
-    ok(res,{sessionId:id,...output,traces});
-  } catch(e){await db.rollback();throw e;}finally{db.release();}
+    await lyc_db.execute('INSERT INTO lyc_analysis(session_id,product_id,content,result,model) VALUES (?,?,?,?,?)',[lyc_id,lyc_productId,lyc_content.trim(),JSON.stringify(lyc_output.result),lyc_output.model]);
+    lyc_controller.signal.throwIfAborted();
+    await lyc_db.commit();
+    lyc_ok(lyc_res,{sessionId:lyc_id,...lyc_output,traces: lyc_traces});
+  } catch(lyc_e){await lyc_db.rollback();throw lyc_e;}finally{lyc_db.release();}
 }));
 /* lyc_0817 · 2026-11-30 18:00:00 · Claude Opus 5.5 · AI 导购路由 —— 提供商品问答历史查询、清空与 SSE 流式思考回答。 */
-let activeChats=0;
-function sanitizeProductSnapshot(raw){
-  if(!raw || typeof raw!=='object') return null;
-  const clip=(v,max=200)=>typeof v==='string'?v.trim().slice(0,max):'';
-  const name=clip(raw.name,200);
-  if(!name) return null;
-  const priceNum=Number(raw.price);
-  const specs=Array.isArray(raw.specs)?raw.specs.map(s=>clip(String(s),40)).filter(Boolean).slice(0,12):[];
+let lyc_activeChats=0;
+function lyc_sanitizeProductSnapshot(lyc_raw){
+  if(!lyc_raw || typeof lyc_raw!=='object') return null;
+  const lyc_clip=(lyc_v,lyc_max=200)=>typeof lyc_v==='string'?lyc_v.trim().slice(0,lyc_max):'';
+  const lyc_name=lyc_clip(lyc_raw.name,200);
+  if(!lyc_name) return null;
+  const lyc_priceNum=Number(lyc_raw.price);
+  const lyc_specs=Array.isArray(lyc_raw.specs)?lyc_raw.specs.map(lyc_s=>lyc_clip(String(lyc_s),40)).filter(Boolean).slice(0,12):[];
   return {
-    name,
-    price:Number.isFinite(priceNum)?priceNum:0,
-    desc:clip(raw.desc,200),
-    category:clip(raw.category,60) || '精选好物',
-    specs
+    name: lyc_name,
+    price:Number.isFinite(lyc_priceNum)?lyc_priceNum:0,
+    desc:lyc_clip(lyc_raw.desc,200),
+    category:lyc_clip(lyc_raw.category,60) || '精选好物',
+    specs: lyc_specs
   };
 }
-router.get('/ask',route(async(req,res)=>{
-  const productId=Number(req.query.productId);
-  if(!Number.isSafeInteger(productId) || productId<1) throw fail(400,'请选择有效商品');
-  const [rows]=await pool.execute(
+lyc_router.get('/ask',lyc_route(async(lyc_req,lyc_res)=>{
+  const lyc_productId=Number(lyc_req.query.productId);
+  if(!Number.isSafeInteger(lyc_productId) || lyc_productId<1) throw lyc_fail(400,'请选择有效商品');
+  const [lyc_rows]=await lyc_pool.execute(
     'SELECT id,role,content,reasoning,model FROM (SELECT id,role,content,reasoning,model FROM lyc_chat_message WHERE owner=? AND product_id=? ORDER BY id DESC LIMIT 50) t ORDER BY id ASC',
-    [req.owner,productId]
+    [lyc_req.owner,lyc_productId]
   );
-  ok(res,rows);
+  lyc_ok(lyc_res,lyc_rows);
 }));
-router.delete('/ask',route(async(req,res)=>{
-  const productId=Number(req.query.productId);
-  if(!Number.isSafeInteger(productId) || productId<1) throw fail(400,'请选择有效商品');
-  await pool.execute('DELETE FROM lyc_chat_message WHERE owner=? AND product_id=?',[req.owner,productId]);
-  ok(res,null);
+lyc_router.delete('/ask',lyc_route(async(lyc_req,lyc_res)=>{
+  const lyc_productId=Number(lyc_req.query.productId);
+  if(!Number.isSafeInteger(lyc_productId) || lyc_productId<1) throw lyc_fail(400,'请选择有效商品');
+  await lyc_pool.execute('DELETE FROM lyc_chat_message WHERE owner=? AND product_id=?',[lyc_req.owner,lyc_productId]);
+  lyc_ok(lyc_res,null);
 }));
-router.post('/ask',route(async(req,res)=>{
-  const {productId,question,product:rawSnapshot}=req.body || {};
-  if(!Number.isSafeInteger(productId) || productId<1) throw fail(400,'请选择有效商品');
-  if(typeof question!=='string' || !question.trim() || question.trim().length>500) throw fail(400,'问题需为 1 至 500 字');
-  const q=question.trim();
-  const shop=require('./shop');
-  const product=await shop.byId(productId);
-  const reviews=await shop.list('comments',{productId});
-  const today=new Date().toISOString().slice(0,10);
-  if(today!==budgetDay){budgetDay=today;analysesToday=0;}
-  if(activeChats>=3) throw fail(429,'当前咨询人数较多，请稍后再试');
-  if(analysesToday>=Number(process.env.AI_DAILY_LIMIT || 100)) throw fail(429,'演示服务今日额度已用完');
-  const [historyRows]=await pool.execute(
+lyc_router.post('/ask',lyc_route(async(lyc_req,lyc_res)=>{
+  const {productId: lyc_productId,question: lyc_question,product:lyc_rawSnapshot}=lyc_req.body || {};
+  if(!Number.isSafeInteger(lyc_productId) || lyc_productId<1) throw lyc_fail(400,'请选择有效商品');
+  if(typeof lyc_question!=='string' || !lyc_question.trim() || lyc_question.trim().length>500) throw lyc_fail(400,'问题需为 1 至 500 字');
+  const lyc_q=lyc_question.trim();
+  const lyc_shop=require('./shop');
+  const lyc_product=await lyc_shop.byId(lyc_productId);
+  const lyc_reviews=await lyc_shop.list('comments',{productId: lyc_productId});
+  const lyc_today=new Date().toISOString().slice(0,10);
+  if(lyc_today!==lyc_budgetDay){lyc_budgetDay=lyc_today;lyc_analysesToday=0;}
+  if(lyc_activeChats>=3) throw lyc_fail(429,'当前咨询人数较多，请稍后再试');
+  if(lyc_analysesToday>=Number(process.env.AI_DAILY_LIMIT || 100)) throw lyc_fail(429,'演示服务今日额度已用完');
+  const [lyc_historyRows]=await lyc_pool.execute(
     'SELECT role,content FROM (SELECT id,role,content FROM lyc_chat_message WHERE owner=? AND product_id=? ORDER BY id DESC LIMIT 10) t ORDER BY id ASC',
-    [req.owner,productId]
+    [lyc_req.owner,lyc_productId]
   );
-  const messages=[
-    {role:'system',content:buildSystem(product,reviews)},
-    ...historyRows.map(r=>({role:r.role,content:r.content})),
-    {role:'user',content:q}
+  const lyc_messages=[
+    {role:'system',content:lyc_buildSystem(lyc_product,lyc_reviews)},
+    ...lyc_historyRows.map(lyc_r=>({role:lyc_r.role,content:lyc_r.content})),
+    {role:'user',content:lyc_q}
   ];
-  ++analysesToday;
-  ++activeChats;
-  const controller=new AbortController();
-  res.on('close',()=>{if(!res.writableEnded) controller.abort();});
-  res.setHeader('Content-Type','text/event-stream; charset=utf-8');
-  res.setHeader('Cache-Control','no-cache');
-  res.setHeader('X-Accel-Buffering','no');
-  res.flushHeaders();
-  const send=(event,obj)=>{
-    if(!res.writableEnded && !res.destroyed){
-      res.write('event: '+event+'\ndata: '+JSON.stringify(obj)+'\n\n');
+  ++lyc_analysesToday;
+  ++lyc_activeChats;
+  const lyc_controller=new AbortController();
+  lyc_res.on('close',()=>{if(!lyc_res.writableEnded) lyc_controller.abort();});
+  lyc_res.setHeader('Content-Type','text/event-stream; charset=utf-8');
+  lyc_res.setHeader('Cache-Control','no-cache');
+  lyc_res.setHeader('X-Accel-Buffering','no');
+  lyc_res.flushHeaders();
+  const lyc_send=(lyc_event,lyc_obj)=>{
+    if(!lyc_res.writableEnded && !lyc_res.destroyed){
+      lyc_res.write('event: '+lyc_event+'\ndata: '+JSON.stringify(lyc_obj)+'\n\n');
     }
   };
   try {
-    const out=await streamAnswer({
-      messages,
-      signal:controller.signal,
-      onReasoning:text=>send('reasoning',{text}),
-      onAnswer:text=>send('answer',{text})
+    const lyc_out=await lyc_streamAnswer({
+      messages: lyc_messages,
+      signal:lyc_controller.signal,
+      onReasoning:lyc_text=>lyc_send('reasoning',{text: lyc_text}),
+      onAnswer:lyc_text=>lyc_send('answer',{text: lyc_text})
     });
-    controller.signal.throwIfAborted();
-    if(!out.answer.trim()) throw Error('模型未返回有效回答');
-    const db=await pool.getConnection();
+    lyc_controller.signal.throwIfAborted();
+    if(!lyc_out.answer.trim()) throw Error('模型未返回有效回答');
+    const lyc_db=await lyc_pool.getConnection();
     try{
-      await db.beginTransaction();
-      await db.execute(
+      await lyc_db.beginTransaction();
+      await lyc_db.execute(
         'INSERT INTO lyc_chat_message(owner,product_id,role,content,reasoning,model) VALUES (?,?,?,?,?,?)',
-        [req.owner,productId,'user',q,null,null]
+        [lyc_req.owner,lyc_productId,'user',lyc_q,null,null]
       );
-      await db.execute(
+      await lyc_db.execute(
         'INSERT INTO lyc_chat_message(owner,product_id,role,content,reasoning,model) VALUES (?,?,?,?,?,?)',
-        [req.owner,productId,'assistant',out.answer,out.reasoning || null,out.model]
+        [lyc_req.owner,lyc_productId,'assistant',lyc_out.answer,lyc_out.reasoning || null,lyc_out.model]
       );
-      controller.signal.throwIfAborted();
-      await db.commit();
-    }catch(dbErr){
-      await db.rollback();
-      throw dbErr;
+      lyc_controller.signal.throwIfAborted();
+      await lyc_db.commit();
+    }catch(lyc_dbErr){
+      await lyc_db.rollback();
+      throw lyc_dbErr;
     }finally{
-      db.release();
+      lyc_db.release();
     }
-    send('done',{model:out.model});
-    if(!res.writableEnded) res.end();
-  }catch(err){
-    if(controller.signal.aborted){
-      if(!res.writableEnded) res.end();
+    lyc_send('done',{model:lyc_out.model});
+    if(!lyc_res.writableEnded) lyc_res.end();
+  }catch(lyc_err){
+    if(lyc_controller.signal.aborted){
+      if(!lyc_res.writableEnded) lyc_res.end();
       return;
     }
-    console.error('导购请求失败',err.name,err.message);
-    const msg=err.name==='TimeoutError'?'AI 回复超时，请重试':'AI 服务暂时不可用';
-    send('error',{msg});
-    if(!res.writableEnded) res.end();
+    console.error('导购请求失败',lyc_err.name,lyc_err.message);
+    const lyc_msg=lyc_err.name==='TimeoutError'?'AI 回复超时，请重试':'AI 服务暂时不可用';
+    lyc_send('error',{msg: lyc_msg});
+    if(!lyc_res.writableEnded) lyc_res.end();
   }finally{
-    --activeChats;
+    --lyc_activeChats;
   }
 }));
-app.use('/api',(req,res,next)=>next(fail(404,'接口不存在')));
-app.use((err,req,res,next)=>{
-  const status=err.status || (err.name==='TimeoutError'?504:err.name==='AbortError'?499:500);
-  const msg=status===500?'服务连接异常，请检查数据库和模型服务':status===504?'模型请求超时':err.message;
-  console.error('请求失败',req.path,status,err.code || err.name);
-  if(!res.destroyed)res.status(status).json({code:status,message:msg,msg,data:null});
+lyc_app.use('/api',(lyc_req,lyc_res,lyc_next)=>lyc_next(lyc_fail(404,'接口不存在')));
+lyc_app.use((lyc_err,lyc_req,lyc_res,lyc_next)=>{
+  const lyc_status=lyc_err.status || (lyc_err.name==='TimeoutError'?504:lyc_err.name==='AbortError'?499:500);
+  const lyc_msg=lyc_status===500?'服务连接异常，请检查数据库和模型服务':lyc_status===504?'模型请求超时':lyc_err.message;
+  console.error('请求失败',lyc_req.path,lyc_status,lyc_err.code || lyc_err.name);
+  if(!lyc_res.destroyed)lyc_res.status(lyc_status).json({code:lyc_status,message:lyc_msg,msg: lyc_msg,data:null});
 });
 /* lyc_0817 · 2026-11-30 13:42:02 · gpt-6.2-astra · 静态托管 —— 仅发布前端目录、商城资源及九个原有页面。 */
-for(const dir of ['frontend','css','js','img','data'])app.use('/'+dir,express.static(path.join(root,dir)));
-app.get('/',(req,res)=>res.sendFile(path.join(root,'index.html')));
-for(const file of fs.readdirSync(root).filter(n=>/^[a-z]+\.html$/.test(n)))app.get('/'+file,(req,res)=>res.sendFile(path.join(root,file)));
-app.listen(Number(process.env.PORT || 8817),'127.0.0.1',()=>console.log('商城服务 http://127.0.0.1:'+ (process.env.PORT || 8817)));
+for(const lyc_dir of ['frontend','css','js','img','data'])lyc_app.use('/'+lyc_dir,lyc_express.static(lyc_path.join(lyc_root,lyc_dir)));
+lyc_app.get('/',(lyc_req,lyc_res)=>lyc_res.sendFile(lyc_path.join(lyc_root,'index.html')));
+for(const lyc_file of lyc_fs.readdirSync(lyc_root).filter(lyc_n=>/^[a-z]+\.html$/.test(lyc_n)))lyc_app.get('/'+lyc_file,(lyc_req,lyc_res)=>lyc_res.sendFile(lyc_path.join(lyc_root,lyc_file)));
+lyc_app.listen(Number(process.env.PORT || 8817),'127.0.0.1',()=>console.log('商城服务 http://127.0.0.1:'+ (process.env.PORT || 8817)));

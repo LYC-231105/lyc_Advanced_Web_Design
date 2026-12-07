@@ -1,3 +1,4 @@
+# 姓名：梁钰承（lyc） | 学号：24001010817 | 维护日期：2026-12-07 | 模型：GPT-6（Codex）
 """Download real SVG icons from iconfont.cn, record provenance, and build js/liang-icons.js.
 
 lyc_0817 · 2026-12-03 14:38:00 · Gemini 4 Carbon · iconfont 图标下载器 —— 从 iconfont.cn 官方搜索接口下载原始 SVG，生成来源清单与 symbol 符号注入脚本。
