@@ -1,3 +1,4 @@
+# 姓名：梁钰承（lyc） | 学号：24001010817 | 维护日期：2026-12-07 | 模型：GPT-6（Codex）
 """Keep the file:// preview snapshot in sync with the five HTTP JSON interfaces."""
 import json
 from pathlib import Path

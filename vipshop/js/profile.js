@@ -1,45 +1,29 @@
+/* 姓名：梁钰承（lyc） | 学号：24001010817 | 维护日期：2026-12-07 | 模型：GPT-6（Codex） */
 /* ============================================================
    唯品会特卖商城 - 个人中心脚本
    24001010817 梁钰承
    JS效果：登录态读取与展示（localStorage）、关于弹层
    ============================================================ */
 
-liangCurrentUser().then(function(user){
+liangCurrentUser().then(function(lyc_user){
 
-if (user) {
-    document.getElementById("liangNickname").textContent = user.nickname || "唯品会用户";
-    var phone = user.phone || "";
+if (lyc_user) {
+    document.getElementById("liangNickname").textContent = lyc_user.nickname || "唯品会用户";
+    var lyc_phone = lyc_user.phone || "";
     document.getElementById("liangUserPhone").textContent =
-        phone ? "手机号：" + phone.slice(0, 3) + "****" + phone.slice(7) : "欢迎回来~";
-    var levelEl = document.getElementById("liangLevel");
-    levelEl.textContent = "个人资料";
-    levelEl.href = "settings.html";
-    if (user.avatar) {
-        document.getElementById("liangAvatar").src = user.avatar;
+        lyc_phone ? "手机号：" + lyc_phone.slice(0, 3) + "****" + lyc_phone.slice(7) : "欢迎回来~";
+    var lyc_levelEl = document.getElementById("liangLevel");
+    lyc_levelEl.setAttribute("aria-label", "个人资料");
+    lyc_levelEl.href = "settings.html?edit=profile";
+    if (lyc_user.avatar) {
+        document.getElementById("liangAvatar").src = lyc_user.avatar;
     }
 } });
 
-/* ---------- 关于弹层（JS效果13：自定义弹窗） ---------- */
-document.getElementById("liangAbout").addEventListener("click", function () {
-    liangToast("唯品会特卖商城 v1.0 | 24001010817 梁钰承 | 高级网页设计I期末作品", 2600);
-});
-
-/* 模拟结算后的本地订单回显，不再把所有订单入口跳到购物车。 */
-var ordersPanel = document.getElementById("liangOrdersPanel");
-document.querySelectorAll("[data-orders]").forEach(function (button) {
-    button.addEventListener("click", function () {
-        var status = button.dataset.orders;
-        var orders = liangReadList("liang_orders").filter(function (order) {
-            return status === "全部" || order.status === status;
-        });
-        document.getElementById("liangOrdersTitle").textContent = status + "订单";
-        document.getElementById("liangOrdersList").innerHTML = orders.length ? orders.map(function (order) {
-            return '<li class="liang-order-card"><p>模拟订单 ' + order.id + ' · ' + liangEscape(order.status) + '</p>' +
-                order.items.map(function (item) { return '<div class="liang-order-product"><img src="' + liangEscape(item.img) + '" alt="' + liangEscape(item.name) + '"><span>' + liangEscape(item.name) + ' × ' + item.count + '</span></div>'; }).join("") +
-                '<p>合计 ¥' + Number(order.total).toFixed(2) + '</p><small>' + liangEscape(order.createdAt) + '</small></li>';
-        }).join("") : '<li class="liang-empty">暂无' + liangEscape(status) + '订单</li>';
-        ordersPanel.hidden = false;
-        ordersPanel.scrollIntoView({ behavior: "smooth", block: "start" });
+/* lyc_0817 · 2026-12-07 16:30:00 · GPT-6（Codex） · 按入口直达订单中心状态页 */
+const lyc_orderViews = {'全部':'all','待付款':'pay','待收货':'ship','待评价':'review','退换售后':'service'};
+document.querySelectorAll('[data-orders]').forEach(lyc_button => {
+    lyc_button.addEventListener('click', () => {
+        location.assign('frontend/orders.html?view=' + lyc_orderViews[lyc_button.dataset.orders]);
     });
 });
-document.getElementById("liangOrdersClose").addEventListener("click", function () { ordersPanel.hidden = true; });

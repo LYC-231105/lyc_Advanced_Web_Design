@@ -1,3 +1,4 @@
+/* 姓名：梁钰承（lyc） | 学号：24001010817 | 维护日期：2026-12-07 | 模型：GPT-6（Codex） */
 /* lyc_0817 · 2026-11-30 15:15:00 · gpt-6.2-astra · 提示词对照 —— 用 curl 在同一百炼空间复现三次实验。 */
 const fs = require('node:fs');
 const path = require('node:path');

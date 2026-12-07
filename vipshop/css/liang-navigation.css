@@ -1,3 +1,4 @@
+/* 姓名：梁钰承（lyc） | 学号：24001010817 | 维护日期：2026-12-07 | 模型：GPT-6（Codex） */
 /* lyc_0817 · 2026-12-03 18:35:01 · GPT-5（Codex） · 顶栏更多页面与窄屏菜单。 */
 .liang-quick-nav { position: relative; flex: none; margin-inline-start: 4px; z-index: 120; }
 .liang-quick-nav summary { display: grid; place-items: center; width: 34px; height: 34px; cursor: pointer; font: bold 15px/1 sans-serif; color: inherit; list-style: none; }

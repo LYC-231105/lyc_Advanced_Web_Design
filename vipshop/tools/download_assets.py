@@ -1,3 +1,4 @@
+# 姓名：梁钰承（lyc） | 学号：24001010817 | 维护日期：2026-12-07 | 模型：GPT-6（Codex）
 """Download the photographed demo catalog; record origins and SHA-256 hashes.
 
 Run from any directory with Python 3. No generated images or runtime remote URLs.

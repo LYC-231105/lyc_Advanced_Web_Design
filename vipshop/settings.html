@@ -1,19 +1,16 @@
-<!DOCTYPE html>
-<!--
+<!DOCTYPE html><!--
   唯品会特卖商城 - 个人设置页（移动端 1:1 布局还原）
   高级网页设计I · 课程实践（选题：唯品会）
   个人信息：lyc-24001010817（梁钰承）
   lyc_0817 · 2026-12-03 15:10:00 · Gemini 4 Carbon · 个人设置页重构 —— 洁净白底吸顶栏、圆角分组表单卡片与退出登录按钮。
--->
-<html lang="zh-CN">
-<head>
+--><html lang="zh-CN"><head>
     <meta charset="UTF-8">
     <meta name="viewport" content="width=device-width, initial-scale=1.0, viewport-fit=cover">
-    <title>唯品会特卖商城-个人设置-24001010817梁钰承</title>
+    <title data-cfg="settings.title">唯品会特卖商城-个人设置-24001010817梁钰承</title>
     <link rel="stylesheet" href="css/liangyucheng.css">
     <link rel="icon" href="img/vip-favicon.ico">
-<link rel="stylesheet" href="css/liang-navigation.css"></head>
-<body>
+<link rel="stylesheet" href="css/liang-navigation.css"><link rel="stylesheet" href="frontend/css/storefront.css"><link rel="stylesheet" href="frontend/css/member-shop.css"></head>
+<body class="lyc_settings">
     <div class="liang-app">
 
         <header class="liang-header">
@@ -21,41 +18,41 @@
                 <button class="liang-header-back" type="button" aria-label="返回上一页">
                     <svg class="liang-svg-icon" aria-hidden="true"><use href="#liang-icon-back"></use></svg>
                 </button>
-                <h1 class="liang-header-title">账户设置</h1>
-                <a class="liang-header-right" href="profile.html">我的</a>
+                <h1 class="liang-header-title">设置</h1>
+                <a class="liang-header-right" href="profile.html" data-cfg-href="settings.header-right.href" data-cfg="settings.header-right-1">我的</a>
             </div>
         </header>
 
         <main class="liang-main" style="padding-bottom:calc(70px + var(--liang-safe-bottom))">
 
-            <form class="liang-form" id="liangSettingForm">
+            <section id="lyc_settings_menu"></section><section id="lyc_edit_profile" hidden><form class="liang-form" id="liangSettingForm">
 
                 <!-- 头像选择：预设头像切换 + 本地上传预览（FileReader） -->
                 <div class="liang-form-item">
-                    <label>头像</label>
+                    <label data-cfg="settings.form-item-label-1">头像</label>
                     <div class="liang-avatar-picker" id="liangAvatarPicker">
-                        <img src="img/vip-favicon.ico" data-src="img/vip-favicon.ico" alt="默认头像" class="liang-active">
-                        <img src="img/products/product-2-1.webp" data-src="img/products/product-2-1.webp" alt="口红头像">
-                        <img src="img/products/product-12-1.webp" data-src="img/products/product-12-1.webp" alt="板鞋头像">
+                        <img src="img/vip-favicon.ico" data-src="img/vip-favicon.ico" alt="默认头像" class="liang-active" data-cfg-src="settings.liangAvatarPicker-img.src">
+                        <img src="img/products/product-2-1.webp" data-src="img/products/product-2-1.webp" alt="口红头像" data-cfg-src="settings.liangAvatarPicker-img.src~2">
+                        <img src="img/products/product-12-1.webp" data-src="img/products/product-12-1.webp" alt="板鞋头像" data-cfg-src="settings.liangAvatarPicker-img.src~3">
                         <label class="liang-avatar-upload">
                             本地上传
                             <input type="file" id="liangAvatarFile" accept="image/*">
                         </label>
-                        <img id="liangAvatarPreview" alt="当前头像预览" src="img/vip-favicon.ico" hidden>
+                        <img id="liangAvatarPreview" alt="当前头像预览" src="img/vip-favicon.ico" hidden="">
                     </div>
                 </div>
 
                 <!-- 昵称 -->
                 <div class="liang-form-item">
-                    <label for="liangNicknameInput">昵称</label>
-                    <input type="text" id="liangNicknameInput" maxlength="12" placeholder="请输入昵称（2-12位）">
+                    <label for="liangNicknameInput" data-cfg="settings.form-item-label-1~2">昵称</label>
+                    <input type="text" id="liangNicknameInput" maxlength="12" placeholder="请输入昵称（2-12位）" data-cfg-placeholder="settings.liangNicknameInput.placeholder">
                 </div>
 
                 <!-- 性别 -->
                 <div class="liang-form-item">
-                    <label>性别</label>
+                    <label data-cfg="settings.form-item-label-1~3">性别</label>
                     <div class="liang-form-radio-group">
-                        <label><input type="radio" name="liangGender" value="男" checked>男</label>
+                        <label><input type="radio" name="liangGender" value="男" checked="">男</label>
                         <label><input type="radio" name="liangGender" value="女">女</label>
                         <label><input type="radio" name="liangGender" value="保密">保密</label>
                     </div>
@@ -63,21 +60,21 @@
 
                 <!-- 生日 -->
                 <div class="liang-form-item">
-                    <label for="liangBirthday">生日</label>
+                    <label for="liangBirthday" data-cfg="settings.form-item-label-1~4">生日</label>
                     <input type="date" id="liangBirthday">
                 </div>
 
                 <!-- 收货地址 -->
                 <div class="liang-form-item">
-                    <label for="liangAddress">收货地址</label>
-                    <input type="text" id="liangAddress" maxlength="50" placeholder="请输入常用收货地址">
+                    <label for="liangAddress" data-cfg="settings.form-item-label-1~5">收货地址</label>
+                    <input type="text" id="liangAddress" maxlength="50" placeholder="请输入常用收货地址" data-cfg-placeholder="settings.liangAddress.placeholder">
                 </div>
             </form>
 
             <!-- 保存到 localStorage -->
             <button class="liang-save-btn" id="liangSaveBtn" type="button">保 存</button>
 
-            <!-- 退出登录 -->
+            </section><!-- 退出登录 -->
             <div class="liang-cell-group" style="margin-top:16px">
                 <a class="liang-cell" href="javascript:void(0)" id="liangLogout" style="justify-content:center;color:var(--liang-red);font-weight:600">
                     退出登录
@@ -85,47 +82,26 @@
             </div>
 
             <footer class="liang-footer">
-                <p>唯品会特卖商城 · lyc-24001010817 梁钰承</p>
+                <p data-cfg="settings.footer.1.label">唯品会特卖商城 · lyc-24001010817 梁钰承</p>
             </footer>
         </main>
 
-        <nav class="liang-tabbar" aria-label="底部导航">
-            <a href="index.html">
-                <span class="liang-tab-iconwrap">
-                    <svg class="liang-svg-icon liang-tab-svg" aria-hidden="true"><use href="#liang-icon-home"></use></svg>
-                </span>
-                <span>首页</span>
-            </a>
-            <a href="category.html">
-                <span class="liang-tab-iconwrap">
-                    <svg class="liang-svg-icon liang-tab-svg" aria-hidden="true"><use href="#liang-icon-category"></use></svg>
-                </span>
-                <span>分类</span>
-            </a>
-            <a href="cart.html">
-                <span class="liang-tab-iconwrap">
-                    <svg class="liang-svg-icon liang-tab-svg" aria-hidden="true"><use href="#liang-icon-cart"></use></svg>
-                    <span class="liang-cart-badge" style="display:none"></span>
-                </span>
-                <span>购物车</span>
-            </a>
-            <a class="liang-active" href="profile.html">
-                <span class="liang-tab-iconwrap">
-                    <svg class="liang-svg-icon liang-tab-svg" aria-hidden="true"><use href="#liang-icon-profile"></use></svg>
-                </span>
-                <span>我的</span>
-            </a>
-        </nav>
+        <nav class="liang-tabbar lyc_tabs" aria-label="底部导航"><a href="index.html"><span class="liang-tab-iconwrap"><img class="lyc_icon" src="img/icons/home.svg" alt=""></span><span>首页</span></a>
+<a href="frontend/favorites.html"><span class="liang-tab-iconwrap"><img class="lyc_icon" src="img/icons/collect.svg" alt=""></span><span>收藏</span></a>
+<a href="messages.html"><span class="liang-tab-iconwrap"><img class="lyc_icon" src="img/icons/message.svg" alt=""><span class="lyc_unread" hidden></span></span><span>消息</span></a>
+<a href="cart.html"><span class="liang-tab-iconwrap"><img class="lyc_icon" src="img/icons/cart.svg" alt=""><span class="liang-cart-badge" style="display:none"></span></span><span>购物车</span></a>
+<a href="profile.html"><span class="liang-tab-iconwrap"><img class="lyc_icon" src="img/icons/profile.svg" alt=""></span><span>个人中心</span></a></nav>
 
         <button class="liang-backtop" type="button" aria-label="返回顶部">
             <svg class="liang-svg-icon" aria-hidden="true"><use href="#liang-icon-top"></use></svg>
-            <span>顶部</span>
+            <span data-cfg="global.backtop.label">顶部</span>
         </button>
     </div>
 
     <script src="js/liang-icons.js"></script>
     <script src="js/liang-mock.js"></script>
     <script src="js/liang-common.js"></script>
-    <script src="js/settings.js"></script>
-</body>
-</html>
+    <script src="frontend/js/settings-menu.js"></script><script src="js/settings.js"></script>
+
+
+<script src="frontend/js/storefront.js"></script></body></html>

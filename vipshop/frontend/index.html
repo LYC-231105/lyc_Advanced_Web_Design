@@ -1,46 +1,47 @@
-<!doctype html>
-<!-- lyc_0817 · 2026-11-30 18:05:00 · Claude Opus 5.5 · 商品评价分析与 AI 导购 —— 切换评价情感分析与流式深度思考导购问答。 -->
-<html lang="zh-CN"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1">
-<title>评价分析与 AI 导购 · 唯品会 · 24001010817梁钰承</title><link rel="stylesheet" href="../css/liangyucheng.css"><link rel="stylesheet" href="review.css"><link rel="stylesheet" href="../css/liang-navigation.css"></head>
-<body><main class="liang-review">
-<header><a id="liangBack" href="../index.html">‹ 商城首页</a><a href="../messages.html">消息</a><a href="#liangHistory">分析记录</a></header>
-<h1>评价分析与 AI 导购</h1><p class="liang-lead">既能读出购物评价的态度和关注点，也能直接向 AI 导购咨询商品细节。</p>
+<!DOCTYPE html>
+<!-- 姓名：梁钰承（lyc） | 学号：24001010817 | 维护日期：2026-12-07 | 模型：GPT-6（Codex） -->
+<!-- lyc_0817 · 2026-11-30 18:05:00 · Claude Opus 5.5 · 商品评价分析与 AI 导购 —— 切换评价情感分析与流式深度思考导购问答。 --><html lang="zh-CN"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1">
+<title data-cfg="frontend.title">评价分析与 AI 导购 · 唯品会 · 24001010817梁钰承</title><link rel="stylesheet" href="../css/liangyucheng.css"><link rel="stylesheet" href="review.css"><link rel="stylesheet" href="../css/liang-navigation.css"></head>
+<body><div class="liang-review">
+<header><a id="liangBack" href="../index.html" data-cfg-href="frontend.liangBack.href" data-cfg="frontend.liangBack-1">‹ 商城首页</a><a href="../messages.html" data-cfg-href="frontend.a.href" data-cfg="frontend.a-2">消息</a><a href="favorites.html">收藏</a><a href="orders.html">订单</a><a href="coupons.html">领券</a><a href="channel.html">频道</a><a href="#liangHistory" data-cfg="frontend.a-3">分析记录</a></header><main>
+<h1 data-cfg="frontend.review-h1-1">评价分析与 AI 导购</h1><p class="liang-lead" data-cfg="frontend.lead-1">既能读出购物评价的态度和关注点，也能直接向 AI 导购咨询商品细节。</p>
 <section class="liang-card">
-<label for="liangProduct">选择商品</label><div class="liang-product"><img id="liangPhoto" alt="" width="56" height="56"><select id="liangProduct" required></select></div>
+<label for="liangProduct" data-cfg="frontend.card-label-1">选择商品</label><div class="liang-product"><img id="liangPhoto" alt="" width="56" height="56"><select id="liangProduct" required=""></select></div>
 </section>
 <div id="liangTabs" class="liang-tabs" role="tablist">
-<button type="button" role="tab" data-tab="review" aria-selected="true" class="liang-tab-active">评价分析</button>
-<button type="button" role="tab" data-tab="chat" aria-selected="false">AI 导购问答</button>
+<button type="button" role="tab" data-tab="review" aria-selected="true" class="liang-tab-active" data-cfg="frontend.tab-active-1">评价分析</button>
+<button type="button" role="tab" data-tab="chat" aria-selected="false" data-cfg="frontend.liangTabs-button-2">AI 导购问答</button>
 </div>
-<a id="liangLocal" hidden href="http://127.0.0.1:8817/frontend/index.html">打开本机实验服务 ›</a>
+<a id="liangLocal" hidden="" href="http://127.0.0.1:8817/frontend/index.html" data-cfg="frontend.liangLocal-1">打开本机实验服务 ›</a>
 <div id="liangPaneReview" role="tabpanel">
 <form id="liangForm">
-<label for="liangContent">评价原文</label><textarea id="liangContent" required maxlength="2000" rows="4" placeholder="输入评价，或选择下方的商品评价"></textarea>
+<label for="liangContent" data-cfg="frontend.liangForm-label-1">评价原文</label><textarea id="liangContent" required="" maxlength="2000" rows="4" placeholder="输入评价，或选择下方的商品评价" data-cfg-placeholder="frontend.liangContent.placeholder"></textarea>
 <div id="liangSamples" class="liang-actions"></div>
-<button class="liang-primary" id="liangSend">分析评价</button><button type="button" id="liangCancel" hidden>取消分析</button></form>
+<button class="liang-primary" id="liangSend" data-cfg="frontend.liangSend-1">分析评价</button><button type="button" id="liangCancel" hidden="" data-cfg="frontend.liangCancel-2">取消分析</button></form>
 <p role="status" id="liangStatus"></p>
 <section id="liangOutput" aria-live="polite"></section>
-<section id="liangHistory"><h2>分析记录</h2><div class="liang-actions"><button type="button" id="liangNew">新建会话</button></div><div id="liangList"></div></section>
+<section id="liangHistory"><h2 data-cfg="frontend.liangHistory-h2-1">分析记录</h2><div class="liang-actions"><button type="button" id="liangNew" data-cfg="frontend.liangNew-1">新建会话</button></div><div id="liangList"></div></section>
 </div>
-<div id="liangPaneChat" role="tabpanel" hidden>
+<div id="liangPaneChat" role="tabpanel" hidden="">
 <section class="liang-card liang-chat-card">
 <div id="liangChatLog" class="liang-chat-log" aria-live="polite"></div>
 <div id="liangChips" class="liang-chips">
-<button type="button">这个多少钱？</button>
-<button type="button">适合什么场合？</button>
-<button type="button">买家评价怎么样？</button>
-<button type="button">规格/尺码怎么选？</button>
+<button type="button" data-cfg="frontend.liangChips-button-1">这个多少钱？</button>
+<button type="button" data-cfg="frontend.liangChips-button-2">适合什么场合？</button>
+<button type="button" data-cfg="frontend.liangChips-button-3">买家评价怎么样？</button>
+<button type="button" data-cfg="frontend.liangChips-button-4">规格/尺码怎么选？</button>
 </div>
 <form id="liangChatForm" class="liang-chat-form">
-<label for="liangAsk">向 AI 导购提问</label>
-<textarea id="liangAsk" required maxlength="500" rows="3" placeholder="问问价格、材质、适用场景或买家反馈（Enter 发送，Shift+Enter 换行）"></textarea>
+<label for="liangAsk" data-cfg="frontend.liangChatForm-label-1">向 AI 导购提问</label>
+<textarea id="liangAsk" required="" maxlength="500" rows="3" placeholder="问问价格、材质、适用场景或买家反馈（Enter 发送，Shift+Enter 换行）" data-cfg-placeholder="frontend.liangAsk.placeholder"></textarea>
 <div class="liang-actions liang-chat-actions">
-<button class="liang-primary" id="liangAskSend">发送</button>
-<button type="button" id="liangAskStop" hidden>停止生成</button>
-<button type="button" id="liangAskClear">清空对话</button>
+<button class="liang-primary" id="liangAskSend" data-cfg="frontend.liangAskSend-1">发送</button>
+<button type="button" id="liangAskStop" hidden="" data-cfg="frontend.liangAskStop-2">停止生成</button>
+<button type="button" id="liangAskClear" data-cfg="frontend.liangAskClear-3">清空对话</button>
 </div>
 </form>
 <p role="status" id="liangAskStatus"></p>
 </section>
 </div>
-</main><script src="../js/liang-common.js"></script><script src="review.js"></script><script src="chat.js"></script></body></html>
+</main><footer class="liang-footer"><a href="../index.html">返回商城首页</a></footer></div><script src="../js/liang-common.js"></script><script src="review.js"></script><script src="chat.js"></script>
+</body></html>
