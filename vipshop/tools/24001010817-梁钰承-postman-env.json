@@ -1,0 +1,30 @@
+{
+  "name": "24001010817-梁钰承-本机",
+  "values": [
+    {
+      "key": "baseUrl",
+      "value": "http://127.0.0.1:8817",
+      "type": "default",
+      "enabled": true
+    },
+    {
+      "key": "phone",
+      "value": "13800000170",
+      "type": "default",
+      "enabled": true
+    },
+    {
+      "key": "password",
+      "value": "LyC817test",
+      "type": "default",
+      "enabled": true
+    },
+    {
+      "key": "owner",
+      "value": "aedbb81c-a86b-4fcf-8e78-3bc1414f3ec8",
+      "type": "default",
+      "enabled": true
+    }
+  ],
+  "_postman_variable_scope": "environment"
+}
