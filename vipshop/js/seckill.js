@@ -6,12 +6,12 @@
    ============================================================ */
 
 /* ---------- 场次时间轴 Tab 切换 ---------- */
-var timelineEl = document.getElementById("liangSeckillTimeline");
-if (timelineEl) {
-    timelineEl.addEventListener("click", function (lyc_e) {
+var lyc_timelineEl = document.getElementById("liangSeckillTimeline");
+if (lyc_timelineEl) {
+    lyc_timelineEl.addEventListener("click", function (lyc_e) {
         var lyc_btn = lyc_e.target.closest(".liang-seckill-slot");
         if (!lyc_btn) return;
-        timelineEl.querySelectorAll(".liang-seckill-slot").forEach(function (lyc_b) {
+        lyc_timelineEl.querySelectorAll(".liang-seckill-slot").forEach(function (lyc_b) {
             lyc_b.classList.toggle("liang-active", lyc_b === lyc_btn);
         });
         var lyc_tipEl = document.getElementById("liangSeckillStageTip");

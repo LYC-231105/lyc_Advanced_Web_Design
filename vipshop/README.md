@@ -15,7 +15,7 @@
 
 运行与验收参考 [阿里云百炼 DeepSeek API](https://help.aliyun.com/zh/model-studio/deepseek-api)、[Node.js 24 文档](https://nodejs.org/docs/latest-v24.x/api/)、[Express 4 文档](https://expressjs.com/en/4x/api.html) 和本目录的 [AGENTS.md](AGENTS.md)。逐项测试结果见[实验验收记录](docs/llm/实验验收记录.md)。本仓库中的另一个课堂服务也使用 8817，两者需分别启动。
 
-当前分析服务通过阿里云百炼调用 `deepseek-v4.1-flash`。服务端私有配置保存模型凭据。跨网络演示时，先启动商城，再双击「公网演示.bat」，把窗口中 `tunneled with tls termination` 后面的 HTTPS 地址发给访问者。对方直接用浏览器打开即可。本机需保持联网，商城、数据库和隧道需持续运行。免费演示域名可能轮换，以隧道当前输出为准。
+当前分析服务通过阿里云百炼调用 `deepseek-v4.1-flash`。服务端私有配置保存模型凭据。跨网络演示时，先启动商城，再双击「public-demo.bat」，把窗口中 `tunneled with tls termination` 后面的 HTTPS 地址发给访问者。对方直接用浏览器打开即可。本机需保持联网，商城、数据库和隧道需持续运行。免费演示域名可能轮换，以隧道当前输出为准。
 
 纯数字或标点评价会提示补充使用感受。每个服务进程最多同时处理 3 条评价，默认每天最多接受 100 次分析请求（UTC 日期切换或进程重启后重新计数），可用服务端环境变量 `AI_DAILY_LIMIT` 调整。
 
@@ -28,6 +28,15 @@
 同页新增 **AI 导购问答** 模块（`/api/ai/ask`）：顾客可针对当前商品自由提问，后端结合商品参数、买家评价及最近 10 条历史对话，调用百炼模型流式返回思考过程（`reasoning_content`）与导购答复，思考过程折叠展示并支持随时停止生成、按商品保存与清空对话。原有九页的静态运行方式见下文。
 
 接口及数据库说明分别在 backend/yuan_interface.md 和 backend/yuan_database.md。完整建表和八条样例在 backend/schema.sql。开发记录在 yuanlei_prompt.md，实测截图和提示词对照在 docs/llm。
+
+## 课程验收材料
+
+- [开发提示词记录](24001010817-梁钰承-prompt.md)
+- [接口文档与请求、响应示例](24001010817-梁钰承-interface.md)
+- [数据库文档](24001010817-梁钰承-database.md)与[样例 SQL](24001010817-梁钰承.sql)
+- [Chrome、Edge 兼容性记录与逐接口截图](verification/README.md)
+
+项目采用原生 HTML、CSS、JavaScript，Express 提供同源接口和静态页面，MySQL 持久化数据。首次运行需在 `backend/` 配置 `.env`，执行 `npm ci`、`npm run db:init`、`npm start`。如已导入样例 SQL，可直接启动。也可双击 `start.bat`。启动后访问 `http://127.0.0.1:8817/`。模型配置放在服务端 `.env`。逐接口回归脚本 `tools/course-evidence.cjs` 在临时测试库运行，需另备 Playwright 运行环境、本机 Chrome 和 Edge。参数为测试输出目录。真实模型能力曾通过独立合成评价验证。
 
 ## 一、项目介绍（以下第一至九节为早期静态版本档案）
 

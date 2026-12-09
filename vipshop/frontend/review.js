@@ -167,11 +167,17 @@ async function liangInit(){
  const [lyc_products,lyc_comments]=await Promise.all(['products','comments'].map(async lyc_name=>{
    const lyc_url='/api/shop/'+lyc_name;
    console.log('商城数据请求','GET',lyc_url);
-   const lyc_res=await fetch(lyc_url);
-   const lyc_data=await lyc_res.json();
-   console.log('商城数据响应',lyc_url,lyc_res.status,lyc_data);
-   if(!lyc_res.ok)throw Error('无法读取商城数据');
-   return lyc_data.data;
+   try{
+     const lyc_res=await fetch(lyc_url);
+     const lyc_data=await lyc_res.json();
+     console.log('商城数据响应',lyc_url,lyc_res.status,lyc_data);
+     if(!lyc_res.ok)throw Error('无法读取商城数据');
+     return lyc_data.data;
+   }catch(lyc_err){
+     /* lyc_0817 · 2026-12-09 11:36:40 · DeepSeek-V4.1-Flash · 静态托管兜底 —— 无 /api 时改读 data/*.json。 */
+     console.log('商城数据回退本地 JSON',lyc_url);
+     return await liangAPI('shop/'+lyc_name);
+   }
  }));
  liangState.products=LiangCatalog.merge(lyc_products);liangState.comments=lyc_comments;
  for(const lyc_p of liangState.products){const lyc_option=liangNode('option',lyc_p.name);lyc_option.value=lyc_p.id;liangEl('Product').append(lyc_option);}

@@ -230,16 +230,93 @@ var LiangUser = {
     }
 };
 
+/* lyc_0817 · 2026-12-09 11:36:20 · DeepSeek-V4.1-Flash · 静态托管只读兜底 —— 部署到 GitHub Pages 等纯静态环境后
+   /api 无人应答，此处改用同目录 data/*.json 就地组装接口数据，保证商品列表、详情、评价、分类仍可浏览；
+   仅当接口出现 404/405 或网络中断时启用，本机运行 Express 后端（node backend/server.js）时完全不触发。 */
+var LiangStaticApi = (function () {
+    var lyc_cache = {};
+    function lyc_read(lyc_name) {
+        if (!lyc_cache[lyc_name]) {
+            /* 页面既可能在站点根目录，也可能在 frontend/ 子目录，两种相对路径依次尝试 */
+            var lyc_urls = ['data/' + lyc_name + '.json', '../data/' + lyc_name + '.json'];
+            function lyc_try(lyc_i) {
+                if (lyc_i >= lyc_urls.length) throw Error('静态数据缺失：data/' + lyc_name + '.json');
+                return fetch(lyc_urls[lyc_i], { cache: 'no-store' }).then(function (lyc_res) {
+                    if (!lyc_res.ok) return lyc_try(lyc_i + 1);
+                    return lyc_res.json();
+                }, function () { return lyc_try(lyc_i + 1); });
+            }
+            lyc_cache[lyc_name] = lyc_try(0)
+                /* 本地 JSON 是 {code,msg,data} 信封结构，取出 data 与后端返回保持一致 */
+                .then(function (lyc_packet) { return lyc_packet && lyc_packet.data ? lyc_packet.data : lyc_packet; })
+                .catch(function (lyc_err) { delete lyc_cache[lyc_name]; throw lyc_err; });
+        }
+        return lyc_cache[lyc_name];
+    }
+    function lyc_fail(lyc_status, lyc_msg) {
+        return Promise.reject(Object.assign(Error(lyc_msg), { status: lyc_status }));
+    }
+    function lyc_list(lyc_name) { return lyc_read(lyc_name).then(function (lyc_data) { return LiangCatalog.merge(lyc_data); }); }
+    return {
+        resolve: function (lyc_path) {
+            var lyc_route = String(lyc_path).split('?')[0];
+            var lyc_query = String(lyc_path).split('?')[1] || '';
+            var lyc_params = new URLSearchParams(lyc_query);
+            var lyc_head = lyc_route.split('/')[0];
+            if (lyc_head === 'shop') {
+                var lyc_rest = lyc_route.slice('shop/'.length);
+                if (lyc_rest === 'products') {
+                    return lyc_list('products').then(function (lyc_data) {
+                        var lyc_q = String(lyc_params.get('q') || '').trim().toLowerCase();
+                        if (!lyc_q) return lyc_data;
+                        return lyc_data.filter(function (lyc_g) {
+                            return (lyc_g.name + ' ' + lyc_g.brand).toLowerCase().indexOf(lyc_q) > -1;
+                        });
+                    });
+                }
+                if (lyc_rest.indexOf('products/') === 0) {
+                    var lyc_id = Number(lyc_rest.slice('products/'.length));
+                    return lyc_list('products').then(function (lyc_data) {
+                        var lyc_hit = lyc_data.find(function (lyc_g) { return lyc_g.id === lyc_id; });
+                        return lyc_hit || lyc_fail(404, '商品不存在：' + lyc_id);
+                    });
+                }
+                if (lyc_rest === 'comments') {
+                    return lyc_list('comments').then(function (lyc_data) {
+                        var lyc_pid = Number(lyc_params.get('productId'));
+                        if (!lyc_pid) return lyc_data;
+                        return lyc_data.filter(function (lyc_c) { return Number(lyc_c.productId) === lyc_pid; });
+                    });
+                }
+                if (lyc_rest === 'categories') return lyc_list('categories');
+                /* 页面文案覆盖值留空，静态 HTML 原文即为默认文案 */
+                if (lyc_rest.indexOf('content/') === 0) return Promise.resolve({ values: {} });
+                return lyc_fail(404, '静态演示版无此接口：' + lyc_path);
+            }
+            if (lyc_head === 'auth') return lyc_fail(401, '静态演示版未接入登录服务');
+            if (lyc_head === 'admin') return lyc_fail(401, '静态演示版未接入后台管理服务');
+            if (lyc_head === 'ai') return lyc_fail(503, '静态演示版未接入 AI 服务，请在本机运行后端体验');
+            return lyc_fail(503, '静态演示版无此接口：' + lyc_path);
+        }
+    };
+})();
+
 /* lyc_0817 · 2026-12-03 16:00:00 · GPT-5 Codex · JSON 请求与鉴权：仅向本站接口发送会话，匿名浏览不强制登录。 */
 async function liangAPI(lyc_path, lyc_method, lyc_body) {
     const lyc_token=sessionStorage.getItem('liang_token'),lyc_headers={'Content-Type':'application/json'};
     if(lyc_token) lyc_headers.Authorization='Bearer '+lyc_token;
-    const lyc_res=await fetch('/api/'+lyc_path,{method:lyc_method||'GET',headers: lyc_headers,body:lyc_body && JSON.stringify(lyc_body),cache:'no-store'});
-    const lyc_packet=await lyc_res.json();
+    let lyc_res=null,lyc_packet=null,lyc_offline=false;
+    try{
+        lyc_res=await fetch('/api/'+lyc_path,{method:lyc_method||'GET',headers: lyc_headers,body:lyc_body && JSON.stringify(lyc_body),cache:'no-store'});
+        if(lyc_res.ok) lyc_packet=await lyc_res.json();
+        else if(lyc_res.status!==404 && lyc_res.status!==405) lyc_packet=await lyc_res.json().catch(()=>({message:'接口异常（'+lyc_res.status+'）'}));
+    }catch(lyc_e){lyc_offline=true;}
+    /* 纯静态托管（GitHub Pages）没有 /api，回退到本地 JSON 只读数据 */
+    if(lyc_offline||!lyc_res||lyc_res.status===404||lyc_res.status===405) return LiangStaticApi.resolve(lyc_path);
     if(!lyc_res.ok){
         if(lyc_res.status===401 && (lyc_path==='auth/me'||lyc_path.startsWith('admin/'))){
             sessionStorage.removeItem('liang_token');localStorage.removeItem(LiangUser.KEY);
-            if(lyc_path.startsWith('admin/'))location.replace('/login.html?next=admin');
+            if(lyc_path.startsWith('admin/'))location.replace('login.html?next=admin');
         }
         throw Object.assign(Error(lyc_packet.message||lyc_packet.msg),{status:lyc_res.status});
     }

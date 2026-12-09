@@ -10,18 +10,18 @@ var LiangAdmin = {
 };
 
 /* lyc_0817 · 2026-12-03 16:00:00 · GPT-5 Codex · 后台列表与图表分别读取分页和聚合接口。 */
-var adminBase={goods:[],categories:[],pageRows:[]}, liangRequest=0;
-function adminCategories(){return adminBase.categories;}
-function adminRows(){return adminBase.pageRows;}
-function adminEntity(){return {goods:'products',category:'categories',comment:'comments'}[LiangAdmin.ent];}
+var lyc_adminBase={goods:[],categories:[],pageRows:[]}, liangRequest=0;
+function lyc_adminCategories(){return lyc_adminBase.categories;}
+function lyc_adminRows(){return lyc_adminBase.pageRows;}
+function lyc_adminEntity(){return {goods:'products',category:'categories',comment:'comments'}[LiangAdmin.ent];}
 
 /* ---------- 表格渲染 ---------- */
-var adminListEl = document.getElementById("liangAdminList");
-var adminHeadEl = document.getElementById("liangAdminHead");
-var adminSearchEl = document.getElementById("liangAdminSearch");
-var adminAddBtn = document.getElementById("liangAdminAddBtn");
+var lyc_adminListEl = document.getElementById("liangAdminList");
+var lyc_adminHeadEl = document.getElementById("liangAdminHead");
+var lyc_adminSearchEl = document.getElementById("liangAdminSearch");
+var lyc_adminAddBtn = document.getElementById("liangAdminAddBtn");
 
-var ADMIN_HEAD = {
+var lyc_ADMIN_HEAD = {
     goods: '<span style="width:44px"></span><span class="liang-admin-name">商品名称</span>'
         + '<span class="liang-admin-price">售价</span><span class="liang-admin-stock">库存</span>'
         + '<span class="liang-admin-act">操作</span>',
@@ -31,13 +31,13 @@ var ADMIN_HEAD = {
         + '<span class="liang-admin-act">操作</span>'
 };
 
-var ADMIN_PLACEHOLDER = {
+var lyc_ADMIN_PLACEHOLDER = {
     goods: "按商品名/品牌/分类搜索",
     category: "按分类名称搜索",
     comment: "按评价内容/昵称搜索"
 };
 
-function adminRowHTML(lyc_row) {
+function lyc_adminRowHTML(lyc_row) {
     var lyc_id = liangEscape(String(lyc_row.id || lyc_row.name));
     var lyc_act = '<span class="liang-admin-act">'
         + '<button type="button" class="liang-admin-edit" data-act="edit" data-id="' + lyc_id + '">编辑</button>'
@@ -71,24 +71,24 @@ function adminRowHTML(lyc_row) {
         + lyc_act + "</div>";
 }
 
-async function adminRender() {
+async function lyc_adminRender() {
     var lyc_generation=++liangRequest;
     try {
-        const [lyc_data,lyc_stats,lyc_goods]=await Promise.all([liangAPI('admin/'+adminEntity()+'?'+new URLSearchParams({page:LiangAdmin.page,size:LiangAdmin.size,q:LiangAdmin.kw})),liangAPI('admin/stats'),liangAPI('shop/products')]);
+        const [lyc_data,lyc_stats,lyc_goods]=await Promise.all([liangAPI('admin/'+lyc_adminEntity()+'?'+new URLSearchParams({page:LiangAdmin.page,size:LiangAdmin.size,q:LiangAdmin.kw})),liangAPI('admin/stats'),liangAPI('shop/products')]);
         if(lyc_generation!==liangRequest)return;
-        adminBase.categories=lyc_stats.categories;adminBase.goods=lyc_goods;
+        lyc_adminBase.categories=lyc_stats.categories;lyc_adminBase.goods=lyc_goods;
         var lyc_pageRows=lyc_data.list.map(lyc_r=>LiangAdmin.ent==='category'?Object.assign({},lyc_r,lyc_stats.categories.find(lyc_c=>lyc_c.id===lyc_r.id)):lyc_r);
-        adminBase.pageRows=lyc_pageRows;LiangAdmin.page=lyc_data.page;
+        lyc_adminBase.pageRows=lyc_pageRows;LiangAdmin.page=lyc_data.page;
         var lyc_totalPage=Math.max(1,Math.ceil(lyc_data.total/lyc_data.size));
         document.getElementById('liangStatCount').textContent=lyc_stats.count;
         document.getElementById('liangStatStock').textContent=lyc_stats.stock;
         document.getElementById('liangStatSales').textContent=lyc_stats.sales;
-        adminHeadEl.innerHTML=ADMIN_HEAD[LiangAdmin.ent];adminSearchEl.placeholder=ADMIN_PLACEHOLDER[LiangAdmin.ent];
+        lyc_adminHeadEl.innerHTML=lyc_ADMIN_HEAD[LiangAdmin.ent];lyc_adminSearchEl.placeholder=lyc_ADMIN_PLACEHOLDER[LiangAdmin.ent];
 
     if (!lyc_pageRows.length) {
-        adminListEl.innerHTML = '<p class="liang-admin-empty">没有匹配的记录</p>';
+        lyc_adminListEl.innerHTML = '<p class="liang-admin-empty">没有匹配的记录</p>';
     } else {
-        adminListEl.innerHTML = lyc_pageRows.map(adminRowHTML).join("");
+        lyc_adminListEl.innerHTML = lyc_pageRows.map(lyc_adminRowHTML).join("");
     }
 
     document.getElementById("liangPageInfo").textContent = LiangAdmin.page + " / " + lyc_totalPage;
@@ -96,14 +96,14 @@ async function adminRender() {
     document.getElementById("liangPagePrev").disabled = LiangAdmin.page <= 1;
     document.getElementById("liangPageNext").disabled = LiangAdmin.page >= lyc_totalPage;
 
-    drawCharts();
-    }catch(lyc_e){if(lyc_generation===liangRequest){adminListEl.textContent='加载失败：'+lyc_e.message;adminBase.pageRows=[];}}
+    lyc_drawCharts();
+    }catch(lyc_e){if(lyc_generation===liangRequest){lyc_adminListEl.textContent='加载失败：'+lyc_e.message;lyc_adminBase.pageRows=[];}}
 }
 
 /* ---------- 仪表盘图表：canvas 手绘，数据来自商品接口 ---------- */
-var CHART_COLORS = ["#f10180", "#ff5bac", "#ffa6c9", "#c2185b", "#ffc1d6"];
+var lyc_CHART_COLORS = ["#f10180", "#ff5bac", "#ffa6c9", "#c2185b", "#ffc1d6"];
 
-function chartCanvas(lyc_el) {
+function lyc_chartCanvas(lyc_el) {
     var lyc_dpr = window.devicePixelRatio || 1;
     var lyc_w = Math.max(200, lyc_el.parentNode.clientWidth - 24);
     var lyc_h = 150;
@@ -118,13 +118,13 @@ function chartCanvas(lyc_el) {
 }
 
 /* 柱状图：各分类在售商品数（canvas + requestAnimationFrame 生长动画） */
-function drawBarChart(lyc_animate) {
+function lyc_drawBarChart(lyc_animate) {
     var lyc_el = document.getElementById("liangChartBar");
     if (!lyc_el) return;
-    var lyc_data = adminCategories();
+    var lyc_data = lyc_adminCategories();
     var lyc_peak = Math.max.apply(null, lyc_data.map(function (lyc_d) { return lyc_d.count; }).concat([1]));
     var lyc_max = Math.ceil(lyc_peak * 1.15);   /* 顶部留白，避免柱顶数字与刻度重叠 */
-    var lyc_box = chartCanvas(lyc_el), lyc_ctx = lyc_box.ctx;
+    var lyc_box = lyc_chartCanvas(lyc_el), lyc_ctx = lyc_box.ctx;
     var lyc_padL = 22, lyc_padB = 20, lyc_padT = 10;
     var lyc_barW = (lyc_box.w - lyc_padL) / Math.max(1, lyc_data.length);
 
@@ -147,7 +147,7 @@ function drawBarChart(lyc_animate) {
             var lyc_x = lyc_padL + lyc_barW * lyc_i + lyc_barW * 0.22;
             var lyc_w = lyc_barW * 0.56;
             var lyc_y = lyc_box.h - lyc_padB - lyc_bh;
-            lyc_ctx.fillStyle = CHART_COLORS[lyc_i % CHART_COLORS.length];
+            lyc_ctx.fillStyle = lyc_CHART_COLORS[lyc_i % lyc_CHART_COLORS.length];
             lyc_ctx.fillRect(lyc_x, lyc_y, lyc_w, lyc_bh);
             lyc_ctx.fillStyle = "#222";
             lyc_ctx.font = "bold 11px sans-serif";
@@ -175,11 +175,11 @@ function drawBarChart(lyc_animate) {
 }
 
 /* 环形图：各分类累计销量占比 */
-function drawRingChart() {
+function lyc_drawRingChart() {
     var lyc_el = document.getElementById("liangChartRing");
     if (!lyc_el) return;
-    var lyc_data = adminCategories();
-    var lyc_box = chartCanvas(lyc_el), lyc_ctx = lyc_box.ctx;
+    var lyc_data = lyc_adminCategories();
+    var lyc_box = lyc_chartCanvas(lyc_el), lyc_ctx = lyc_box.ctx;
     var lyc_total = lyc_data.reduce(function (lyc_s, lyc_d) { return lyc_s + lyc_d.sales; }, 0) || 1;
     var lyc_cx = 58, lyc_cy = lyc_box.h / 2, lyc_r = 46, lyc_r2 = 26;
     var lyc_start = -Math.PI / 2;
@@ -190,7 +190,7 @@ function drawRingChart() {
         lyc_ctx.moveTo(lyc_cx, lyc_cy);
         lyc_ctx.arc(lyc_cx, lyc_cy, lyc_r, lyc_start, lyc_start + lyc_angle);
         lyc_ctx.closePath();
-        lyc_ctx.fillStyle = CHART_COLORS[lyc_i % CHART_COLORS.length];
+        lyc_ctx.fillStyle = lyc_CHART_COLORS[lyc_i % lyc_CHART_COLORS.length];
         lyc_ctx.fill();
         lyc_start += lyc_angle;
     });
@@ -203,7 +203,7 @@ function drawRingChart() {
     /* 图例 */
     var lyc_lx = 118, lyc_ly = 20;
     lyc_data.forEach(function (lyc_d, lyc_i) {
-        lyc_ctx.fillStyle = CHART_COLORS[lyc_i % CHART_COLORS.length];
+        lyc_ctx.fillStyle = lyc_CHART_COLORS[lyc_i % lyc_CHART_COLORS.length];
         lyc_ctx.fillRect(lyc_lx, lyc_ly - 8, 9, 9);
         lyc_ctx.fillStyle = "#333";
         lyc_ctx.font = "11px sans-serif";
@@ -212,24 +212,24 @@ function drawRingChart() {
     });
 }
 
-function drawCharts() {
-    drawBarChart(true);
-    drawRingChart();
+function lyc_drawCharts() {
+    lyc_drawBarChart(true);
+    lyc_drawRingChart();
 }
 
 /* 窗口尺寸变化时重绘：跳过生长动画，只保留最终状态 */
-function redrawCharts() {
-    drawBarChart(false);
-    drawRingChart();
+function lyc_redrawCharts() {
+    lyc_drawBarChart(false);
+    lyc_drawRingChart();
 }
 
 /* ---------- 弹层表单：字段按实体动态生成 ---------- */
-var sheetMask = document.getElementById("liangSheetMask");
-var sheet = document.getElementById("liangSheet");
-var sheetForm = document.getElementById("liangSheetForm");
+var lyc_sheetMask = document.getElementById("liangSheetMask");
+var lyc_sheet = document.getElementById("liangSheet");
+var lyc_sheetForm = document.getElementById("liangSheetForm");
 
-function adminFormFields() {
-    var lyc_catNames = adminCategories().map(function (lyc_c) { return lyc_c.name; });
+function lyc_adminFormFields() {
+    var lyc_catNames = lyc_adminCategories().map(function (lyc_c) { return lyc_c.name; });
     if (LiangAdmin.ent === "goods") {
         return [
             { key: "brand", label: "品牌", type: "text", placeholder: "如：PUMA 彪马" },
@@ -251,8 +251,8 @@ function adminFormFields() {
     return [
         {
             key: "productId", label: "所属商品", type: "select",
-            options: adminBase.goods.map(function (lyc_g) { return String(lyc_g.id); }),
-            labels: adminBase.goods.map(function (lyc_g) { return lyc_g.name; })
+            options: lyc_adminBase.goods.map(function (lyc_g) { return String(lyc_g.id); }),
+            labels: lyc_adminBase.goods.map(function (lyc_g) { return lyc_g.name; })
         },
         { key: "user", label: "昵称", type: "text", placeholder: "如：林*夏" },
         { key: "stars", label: "星级", type: "select", options: ["5", "4", "3", "2", "1"] },
@@ -261,15 +261,15 @@ function adminFormFields() {
     ];
 }
 
-function adminOpenSheet(lyc_row) {
+function lyc_adminOpenSheet(lyc_row) {
     LiangAdmin.editing = lyc_row || null;
     var lyc_isEdit = !!lyc_row;
     var lyc_nameMap = { goods: "商品", category: "分类", comment: "评价" };
     document.getElementById("liangSheetTitle").textContent = (lyc_isEdit ? "编辑" : "新增") + lyc_nameMap[LiangAdmin.ent];
 
-    var lyc_fields = adminFormFields();
-    sheetForm.innerHTML = lyc_fields.map(function (lyc_f) {
-        var lyc_val = lyc_isEdit && lyc_row[lyc_f.key] != null ? lyc_row[lyc_f.key] : (lyc_f.options ? lyc_f.options[0] : lyc_f.key === "img" ? (adminBase.goods[0]?.img || "") : "");
+    var lyc_fields = lyc_adminFormFields();
+    lyc_sheetForm.innerHTML = lyc_fields.map(function (lyc_f) {
+        var lyc_val = lyc_isEdit && lyc_row[lyc_f.key] != null ? lyc_row[lyc_f.key] : (lyc_f.options ? lyc_f.options[0] : lyc_f.key === "img" ? (lyc_adminBase.goods[0]?.img || "") : "");
         if(lyc_f.list && Array.isArray(lyc_val)) lyc_val=lyc_val.join("\n");
         var lyc_input;
         if (lyc_f.type === "select") {
@@ -287,41 +287,41 @@ function adminOpenSheet(lyc_row) {
         return '<div class="liang-form-item"><label for="liangF_' + lyc_f.key + '">' + lyc_f.label + "</label>" + lyc_input + "</div>";
     }).join("");
 
-    sheetMask.classList.add("liang-show");
-    sheet.classList.add("liang-show");
+    lyc_sheetMask.classList.add("liang-show");
+    lyc_sheet.classList.add("liang-show");
 }
 
-function adminCloseSheet() {
-    sheetMask.classList.remove("liang-show");
-    sheet.classList.remove("liang-show");
+function lyc_adminCloseSheet() {
+    lyc_sheetMask.classList.remove("liang-show");
+    lyc_sheet.classList.remove("liang-show");
     LiangAdmin.editing = null;
 }
 
-function adminFieldValue(lyc_key) {
+function lyc_adminFieldValue(lyc_key) {
     var lyc_el = document.getElementById("liangF_" + lyc_key);
     return lyc_el ? lyc_el.value.trim() : "";
 }
 
 /* lyc_0817 · 2026-12-03 16:00:00 · GPT-5 Codex · 表单提交成功后重新获取列表和统计。 */
-async function adminSave(){
+async function lyc_adminSave(){
     const lyc_row=LiangAdmin.editing,lyc_btn=document.getElementById('liangSheetSave'),lyc_payload={};
-    for(const lyc_f of adminFormFields()){
-        const lyc_value=adminFieldValue(lyc_f.key);
+    for(const lyc_f of lyc_adminFormFields()){
+        const lyc_value=lyc_adminFieldValue(lyc_f.key);
         lyc_payload[lyc_f.key]=lyc_f.list?(lyc_value?lyc_value.split(/\r?\n/).map(lyc_s=>lyc_s.trim()).filter(Boolean):[]):lyc_value;
     }
     if(LiangAdmin.ent==='goods'){lyc_payload.marketPrice=lyc_payload.marketPrice||lyc_payload.price;lyc_payload.specLabel=lyc_payload.specLabel||'规格';}
     if(LiangAdmin.ent==='comment'){lyc_payload.user=lyc_payload.user||'匿名';lyc_payload.time=lyc_payload.time||new Date().toISOString().slice(0,10);}
     lyc_btn.disabled=true;
-    try{await liangAPI('admin/'+adminEntity()+(lyc_row?'/'+lyc_row.id:''),lyc_row?'PUT':'POST',lyc_payload);adminCloseSheet();await adminRender();liangToast('已保存');}
+    try{await liangAPI('admin/'+lyc_adminEntity()+(lyc_row?'/'+lyc_row.id:''),lyc_row?'PUT':'POST',lyc_payload);lyc_adminCloseSheet();await lyc_adminRender();liangToast('已保存');}
     catch(lyc_e){liangToast(lyc_e.message);}finally{lyc_btn.disabled=false;}
 }
-async function adminDelete(lyc_id){
+async function lyc_adminDelete(lyc_id){
     if(!confirm('确认删除这条记录？删除商品也会删除它的评价。'))return;
-    try{await liangAPI('admin/'+adminEntity()+'/'+encodeURIComponent(lyc_id),'DELETE');await adminRender();liangToast('已删除');}catch(lyc_e){liangToast(lyc_e.message);}
+    try{await liangAPI('admin/'+lyc_adminEntity()+'/'+encodeURIComponent(lyc_id),'DELETE');await lyc_adminRender();liangToast('已删除');}catch(lyc_e){liangToast(lyc_e.message);}
 }
 
-function adminFindRow(lyc_id) {
-    return adminRows().find(function (lyc_r) { return String(lyc_r.id || lyc_r.name) === String(lyc_id); });
+function lyc_adminFindRow(lyc_id) {
+    return lyc_adminRows().find(function (lyc_r) { return String(lyc_r.id || lyc_r.name) === String(lyc_id); });
 }
 
 /* ---------- 事件绑定 ---------- */
@@ -331,104 +331,104 @@ document.getElementById("liangAdminTabs").addEventListener("click", function (ly
     LiangAdmin.ent = lyc_btn.getAttribute("data-ent");
     LiangAdmin.page = 1;
     LiangAdmin.kw = "";
-    adminSearchEl.value = "";
+    lyc_adminSearchEl.value = "";
     Array.prototype.forEach.call(this.querySelectorAll("button"), function (lyc_b) {
         lyc_b.classList.toggle("liang-on", lyc_b === lyc_btn);
     });
     if (LiangAdmin.ent === "content") {
-        contentShow(true);
-        contentLoadPages().catch(function (lyc_err) { contentTip.textContent = "读取失败：" + lyc_err.message; });
+        lyc_contentShow(true);
+        lyc_contentLoadPages().catch(function (lyc_err) { lyc_contentTip.textContent = "读取失败：" + lyc_err.message; });
         return;
     }
-    contentShow(false);
-    adminRender();
+    lyc_contentShow(false);
+    lyc_adminRender();
 });
 
-adminSearchEl.addEventListener("input", function () {
+lyc_adminSearchEl.addEventListener("input", function () {
     LiangAdmin.kw = this.value.trim();
     LiangAdmin.page = 1;
-    adminRender();
+    lyc_adminRender();
 });
 
-adminAddBtn.addEventListener("click", function () { adminOpenSheet(null); });
+lyc_adminAddBtn.addEventListener("click", function () { lyc_adminOpenSheet(null); });
 
-adminListEl.addEventListener("click", function (lyc_e) {
+lyc_adminListEl.addEventListener("click", function (lyc_e) {
     var lyc_btn = lyc_e.target.closest("button[data-act]");
     if (!lyc_btn) return;
     var lyc_id = lyc_btn.getAttribute("data-id");
     if (lyc_btn.getAttribute("data-act") === "del") {
-        adminDelete(lyc_id);
+        lyc_adminDelete(lyc_id);
     } else {
-        var lyc_row = adminFindRow(lyc_id);
-        if (lyc_row) adminOpenSheet(lyc_row);
+        var lyc_row = lyc_adminFindRow(lyc_id);
+        if (lyc_row) lyc_adminOpenSheet(lyc_row);
     }
 });
 
-document.getElementById("liangSheetClose").addEventListener("click", adminCloseSheet);
-sheetMask.addEventListener("click", adminCloseSheet);
-document.getElementById("liangSheetSave").addEventListener("click", adminSave);
+document.getElementById("liangSheetClose").addEventListener("click", lyc_adminCloseSheet);
+lyc_sheetMask.addEventListener("click", lyc_adminCloseSheet);
+document.getElementById("liangSheetSave").addEventListener("click", lyc_adminSave);
 
 document.getElementById("liangPagePrev").addEventListener("click", function () {
-    if (LiangAdmin.page > 1) { LiangAdmin.page--; adminRender(); }
+    if (LiangAdmin.page > 1) { LiangAdmin.page--; lyc_adminRender(); }
 });
 document.getElementById("liangPageNext").addEventListener("click", function () {
     LiangAdmin.page++;
-    adminRender();
+    lyc_adminRender();
 });
 
-window.addEventListener("resize", redrawCharts);
+window.addEventListener("resize", lyc_redrawCharts);
 
 /* ---------- 页面内容配置：表单 + JSON 双模式，保存时只提交被改动的字段 ---------- */
-var ContentAdmin = {page: "", mode: "form", fields: [], defaults: {}, values: {}, pages: []};
-var contentPanel = document.getElementById("liangContentPanel");
-var contentForm = document.getElementById("liangContentForm");
-var contentJson = document.getElementById("liangContentJson");
-var contentPageSel = document.getElementById("liangContentPage");
-var contentTip = document.getElementById("liangContentTip");
+var lyc_ContentAdmin = {page: "", mode: "form", fields: [], defaults: {}, values: {}, pages: []};
+var lyc_contentPanel = document.getElementById("liangContentPanel");
+var lyc_contentForm = document.getElementById("liangContentForm");
+var lyc_contentJson = document.getElementById("liangContentJson");
+var lyc_contentPageSel = document.getElementById("liangContentPage");
+var lyc_contentTip = document.getElementById("liangContentTip");
 
-var CONTENT_GROUPS = [
+var lyc_CONTENT_GROUPS = [
     {key: "text", name: "文案"},
     {key: "placeholder", name: "输入框提示"},
     {key: "src", name: "图片"},
     {key: "href", name: "链接"}
 ];
 
-function contentShow(lyc_on) {
-    contentPanel.hidden = !lyc_on;
+function lyc_contentShow(lyc_on) {
+    lyc_contentPanel.hidden = !lyc_on;
     document.querySelectorAll(".liang-admin-stat, .liang-dash, .liang-admin-toolbar, .liang-admin-table, .liang-pager, #liangAdminTip")
         .forEach(function (lyc_el) { lyc_el.hidden = lyc_on; });
 }
 
-async function contentLoadPages() {
+async function lyc_contentLoadPages() {
     var lyc_data = await liangAPI("admin/content");
-    ContentAdmin.pages = lyc_data.pages;
-    contentPageSel.innerHTML = lyc_data.pages.map(function (lyc_p) {
+    lyc_ContentAdmin.pages = lyc_data.pages;
+    lyc_contentPageSel.innerHTML = lyc_data.pages.map(function (lyc_p) {
         return '<option value="' + lyc_p.page + '">' + liangEscape(lyc_p.name) + "（" + lyc_p.count + " 项）</option>";
     }).join("");
-    ContentAdmin.page = lyc_data.pages[0].page;
-    contentPageSel.value = ContentAdmin.page;
-    await contentOpen(ContentAdmin.page);
+    lyc_ContentAdmin.page = lyc_data.pages[0].page;
+    lyc_contentPageSel.value = lyc_ContentAdmin.page;
+    await lyc_contentOpen(lyc_ContentAdmin.page);
 }
 
-async function contentOpen(lyc_page) {
-    contentTip.textContent = "正在读取…";
+async function lyc_contentOpen(lyc_page) {
+    lyc_contentTip.textContent = "正在读取…";
     try {
         var lyc_data = await liangAPI("admin/content/" + encodeURIComponent(lyc_page));
-        ContentAdmin.page = lyc_data.page;
-        ContentAdmin.fields = lyc_data.fields;
-        ContentAdmin.defaults = {};
-        lyc_data.fields.forEach(function (lyc_f) { ContentAdmin.defaults[lyc_f.key] = lyc_f.default; });
-        ContentAdmin.values = Object.assign({}, lyc_data.values);
-        contentRender();
-        contentTip.textContent = "共 " + lyc_data.fields.length + " 项，其中全局通用 "
+        lyc_ContentAdmin.page = lyc_data.page;
+        lyc_ContentAdmin.fields = lyc_data.fields;
+        lyc_ContentAdmin.defaults = {};
+        lyc_data.fields.forEach(function (lyc_f) { lyc_ContentAdmin.defaults[lyc_f.key] = lyc_f.default; });
+        lyc_ContentAdmin.values = Object.assign({}, lyc_data.values);
+        lyc_contentRender();
+        lyc_contentTip.textContent = "共 " + lyc_data.fields.length + " 项，其中全局通用 "
             + lyc_data.fields.filter(function (lyc_f) { return lyc_f.scope === "global"; }).length + " 项";
     } catch (lyc_e) {
-        contentTip.textContent = "读取失败：" + lyc_e.message;
+        lyc_contentTip.textContent = "读取失败：" + lyc_e.message;
     }
 }
 
-function contentInput(lyc_f) {
-    var lyc_value = ContentAdmin.values[lyc_f.key] == null ? "" : String(ContentAdmin.values[lyc_f.key]);
+function lyc_contentInput(lyc_f) {
+    var lyc_value = lyc_ContentAdmin.values[lyc_f.key] == null ? "" : String(lyc_ContentAdmin.values[lyc_f.key]);
     var lyc_common = ' data-key="' + liangEscape(lyc_f.key) + '"';
     if (lyc_f.kind === "text" && lyc_value.length > 34) {
         return "<textarea rows=\"2\"" + lyc_common + ">" + liangEscape(lyc_value) + "</textarea>";
@@ -437,16 +437,16 @@ function contentInput(lyc_f) {
         + (lyc_f.kind === "src" ? ' placeholder="img/products/xxx.webp"' : "") + ">";
 }
 
-function contentRender() {
-    contentJson.hidden = ContentAdmin.mode !== "json";
-    contentForm.hidden = ContentAdmin.mode !== "form";
-    if (ContentAdmin.mode === "json") {
+function lyc_contentRender() {
+    lyc_contentJson.hidden = lyc_ContentAdmin.mode !== "json";
+    lyc_contentForm.hidden = lyc_ContentAdmin.mode !== "form";
+    if (lyc_ContentAdmin.mode === "json") {
         var lyc_only = {};
-        ContentAdmin.fields.forEach(function (lyc_f) { lyc_only[lyc_f.key] = ContentAdmin.values[lyc_f.key]; });
-        contentJson.value = JSON.stringify(lyc_only, null, 2);
+        lyc_ContentAdmin.fields.forEach(function (lyc_f) { lyc_only[lyc_f.key] = lyc_ContentAdmin.values[lyc_f.key]; });
+        lyc_contentJson.value = JSON.stringify(lyc_only, null, 2);
         return;
     }
-    var lyc_scopes = ContentAdmin.fields.reduce(function (lyc_acc, lyc_f) {
+    var lyc_scopes = lyc_ContentAdmin.fields.reduce(function (lyc_acc, lyc_f) {
         (lyc_acc[lyc_f.scope] = lyc_acc[lyc_f.scope] || []).push(lyc_f);
         return lyc_acc;
     }, {});
@@ -455,7 +455,7 @@ function contentRender() {
         var lyc_list = lyc_scopes[lyc_scope];
         lyc_html += '<h3 class="liang-content-scope">' + liangEscape(lyc_list[0].scopeName)
             + "<span>" + lyc_list.length + " 项</span></h3>";
-        CONTENT_GROUPS.forEach(function (lyc_group) {
+        lyc_CONTENT_GROUPS.forEach(function (lyc_group) {
             var lyc_items = lyc_list.filter(function (lyc_f) { return lyc_f.kind === lyc_group.key; });
             if (!lyc_items.length) return;
             lyc_html += '<details class="liang-content-group"' + (lyc_group.key === "text" ? " open" : "") + ">"
@@ -465,53 +465,53 @@ function contentRender() {
                     + liangEscape((lyc_f.label + " " + lyc_f.key).toLowerCase()) + '">'
                     + '<span class="liang-content-label">' + liangEscape(lyc_f.label)
                     + "<small>" + liangEscape(lyc_f.key) + "</small></span>"
-                    + contentInput(lyc_f) + "</label>";
+                    + lyc_contentInput(lyc_f) + "</label>";
             });
             lyc_html += "</details>";
         });
     });
-    contentForm.innerHTML = lyc_html || '<p class="liang-admin-empty">该页面没有可配置项</p>';
-    contentForm.querySelectorAll("[data-key]").forEach(function (lyc_input) {
+    lyc_contentForm.innerHTML = lyc_html || '<p class="liang-admin-empty">该页面没有可配置项</p>';
+    lyc_contentForm.querySelectorAll("[data-key]").forEach(function (lyc_input) {
         lyc_input.addEventListener("input", function () {
-            ContentAdmin.values[lyc_input.getAttribute("data-key")] = lyc_input.value;
+            lyc_ContentAdmin.values[lyc_input.getAttribute("data-key")] = lyc_input.value;
         });
     });
 }
 
-function contentChanged() {
+function lyc_contentChanged() {
     var lyc_payload = {};
-    ContentAdmin.fields.forEach(function (lyc_f) {
-        var lyc_v = ContentAdmin.values[lyc_f.key];
+    lyc_ContentAdmin.fields.forEach(function (lyc_f) {
+        var lyc_v = lyc_ContentAdmin.values[lyc_f.key];
         if (lyc_v == null) return;
-        if (String(lyc_v) !== String(ContentAdmin.defaults[lyc_f.key])) lyc_payload[lyc_f.key] = lyc_v;
+        if (String(lyc_v) !== String(lyc_ContentAdmin.defaults[lyc_f.key])) lyc_payload[lyc_f.key] = lyc_v;
     });
     return lyc_payload;
 }
 
-function contentCollect() {
-    if (ContentAdmin.mode === "json") {
+function lyc_contentCollect() {
+    if (lyc_ContentAdmin.mode === "json") {
         var lyc_parsed;
-        try { lyc_parsed = JSON.parse(contentJson.value); }
+        try { lyc_parsed = JSON.parse(lyc_contentJson.value); }
         catch (lyc_e) { throw new Error("JSON 格式有误：" + lyc_e.message); }
         if (!lyc_parsed || typeof lyc_parsed !== "object" || Array.isArray(lyc_parsed)) throw new Error("JSON 顶层必须是对象");
-        Object.assign(ContentAdmin.values, lyc_parsed);
+        Object.assign(lyc_ContentAdmin.values, lyc_parsed);
     } else {
-        contentForm.querySelectorAll("[data-key]").forEach(function (lyc_input) {
-            ContentAdmin.values[lyc_input.getAttribute("data-key")] = lyc_input.value;
+        lyc_contentForm.querySelectorAll("[data-key]").forEach(function (lyc_input) {
+            lyc_ContentAdmin.values[lyc_input.getAttribute("data-key")] = lyc_input.value;
         });
     }
 }
 
-async function contentSave() {
+async function lyc_contentSave() {
     var lyc_btn = document.getElementById("liangContentSave");
     lyc_btn.disabled = true;
     try {
-        contentCollect();
-        var lyc_payload = contentChanged();
+        lyc_contentCollect();
+        var lyc_payload = lyc_contentChanged();
         if (!Object.keys(lyc_payload).length) { liangToast("没有修改需要保存"); return; }
-        await liangAPI("admin/content/" + encodeURIComponent(ContentAdmin.page), "PUT", {values: lyc_payload});
+        await liangAPI("admin/content/" + encodeURIComponent(lyc_ContentAdmin.page), "PUT", {values: lyc_payload});
         liangToast("已保存 " + Object.keys(lyc_payload).length + " 项");
-        await contentOpen(ContentAdmin.page);
+        await lyc_contentOpen(lyc_ContentAdmin.page);
     } catch (lyc_e) {
         liangToast(lyc_e.message);
     } finally {
@@ -519,13 +519,13 @@ async function contentSave() {
     }
 }
 
-async function contentReset() {
-    var lyc_label = contentPageSel.options[contentPageSel.selectedIndex].text;
+async function lyc_contentReset() {
+    var lyc_label = lyc_contentPageSel.options[lyc_contentPageSel.selectedIndex].text;
     if (!confirm("确认把「" + lyc_label + "」恢复到默认文案？该页的后台修改会被清除。")) return;
     try {
-        var lyc_r = await liangAPI("admin/content/" + encodeURIComponent(ContentAdmin.page), "DELETE");
+        var lyc_r = await liangAPI("admin/content/" + encodeURIComponent(lyc_ContentAdmin.page), "DELETE");
         liangToast("已恢复默认（清除 " + lyc_r.removed + " 项修改）");
-        await contentOpen(ContentAdmin.page);
+        await lyc_contentOpen(lyc_ContentAdmin.page);
     } catch (lyc_e) {
         liangToast(lyc_e.message);
     }
@@ -534,29 +534,29 @@ async function contentReset() {
 document.getElementById("liangContentModes").addEventListener("click", function (lyc_e) {
     var lyc_btn = lyc_e.target.closest("button[data-mode]");
     if (!lyc_btn) return;
-    try { contentCollect(); } catch (lyc_err) { liangToast(lyc_err.message); return; }
-    ContentAdmin.mode = lyc_btn.getAttribute("data-mode");
+    try { lyc_contentCollect(); } catch (lyc_err) { liangToast(lyc_err.message); return; }
+    lyc_ContentAdmin.mode = lyc_btn.getAttribute("data-mode");
     this.querySelectorAll("button").forEach(function (lyc_b) { lyc_b.classList.toggle("liang-on", lyc_b === lyc_btn); });
-    contentRender();
+    lyc_contentRender();
 });
 
-contentPageSel.addEventListener("change", function () { contentOpen(this.value); });
+lyc_contentPageSel.addEventListener("change", function () { lyc_contentOpen(this.value); });
 
 document.getElementById("liangContentSearch").addEventListener("input", function () {
     var lyc_word = this.value.trim().toLowerCase();
-    contentForm.querySelectorAll(".liang-content-item").forEach(function (lyc_item) {
+    lyc_contentForm.querySelectorAll(".liang-content-item").forEach(function (lyc_item) {
         lyc_item.hidden = !!lyc_word && lyc_item.getAttribute("data-search").indexOf(lyc_word) === -1;
     });
 });
 
-document.getElementById("liangContentSave").addEventListener("click", contentSave);
-document.getElementById("liangContentReset").addEventListener("click", contentReset);
+document.getElementById("liangContentSave").addEventListener("click", lyc_contentSave);
+document.getElementById("liangContentReset").addEventListener("click", lyc_contentReset);
 
-adminRender();
+lyc_adminRender();
 
 /* 支持 admin.html?ent=content 直接打开指定标签页 */
-var wantedEnt = new URLSearchParams(location.search).get("ent");
-if (wantedEnt) {
-    var wantedBtn = document.querySelector('#liangAdminTabs button[data-ent="' + wantedEnt + '"]');
-    if (wantedBtn) wantedBtn.click();
+var lyc_wantedEnt = new URLSearchParams(location.search).get("ent");
+if (lyc_wantedEnt) {
+    var lyc_wantedBtn = document.querySelector('#liangAdminTabs button[data-ent="' + lyc_wantedEnt + '"]');
+    if (lyc_wantedBtn) lyc_wantedBtn.click();
 }

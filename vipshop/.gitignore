@@ -4,4 +4,5 @@ backend/node_modules/
 提交材料/*.zip
 历史材料/
 vipshop交付包/
+release/
 tools/__pycache__/
