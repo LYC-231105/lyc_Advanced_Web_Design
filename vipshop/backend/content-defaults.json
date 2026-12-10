@@ -487,9 +487,9 @@
       "hint": "index → nav.liang-nav > a.liang-nav-item > p"
     },
     "index.nav-item.href~10": {
-      "label": "链接：frontend/index.html?tab=chat",
+      "label": "链接：ai.html?tab=chat",
       "kind": "href",
-      "value": "frontend/index.html?tab=chat",
+      "value": "ai.html?tab=chat",
       "hint": "index → div.liang-combo-card > nav.liang-nav > a.liang-nav-item"
     },
     "index.nav-item-img.src~10": {
@@ -661,9 +661,9 @@
       "hint": "index → main.liang-main > footer.liang-footer > p"
     },
     "index.footer.2.href": {
-      "label": "链接：frontend/index.html",
+      "label": "链接：ai.html",
       "kind": "href",
-      "value": "frontend/index.html",
+      "value": "ai.html",
       "hint": "index → footer.liang-footer > p > a"
     },
     "index.footer.2.label": {
@@ -1279,9 +1279,9 @@
       "hint": "profile → div.liang-cell-group > a.liang-cell > span"
     },
     "profile.cell.href~3": {
-      "label": "链接：frontend/index.html?tab=chat",
+      "label": "链接：ai.html?tab=chat",
       "kind": "href",
-      "value": "frontend/index.html?tab=chat",
+      "value": "ai.html?tab=chat",
       "hint": "profile → main.liang-main > div.liang-cell-group > a.liang-cell"
     },
     "profile.cell-span-1~3": {
@@ -1617,9 +1617,9 @@
       "hint": "messages → header.liang-header > div.liang-header-top > h1.liang-header-title"
     },
     "messages.inbox-chat.href": {
-      "label": "链接：frontend/index.html?tab=chat&from=messages",
+      "label": "链接：ai.html?tab=chat&from=messages",
       "kind": "href",
-      "value": "frontend/index.html?tab=chat&from=messages",
+      "value": "ai.html?tab=chat&from=messages",
       "hint": "messages → div.liang-app > main.liang-main.liang-inbox > a.liang-inbox-chat"
     },
     "messages.strong-1": {

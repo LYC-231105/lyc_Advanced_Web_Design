@@ -27,6 +27,6 @@ if (lyc_user) {
 const lyc_orderViews = {'全部':'all','待付款':'pay','待收货':'ship','待评价':'review','退换售后':'service'};
 document.querySelectorAll('[data-orders]').forEach(lyc_button => {
     lyc_button.addEventListener('click', () => {
-        location.assign('frontend/orders.html?view=' + lyc_orderViews[lyc_button.dataset.orders]);
+        location.assign('orders.html?view=' + lyc_orderViews[lyc_button.dataset.orders]);
     });
 });

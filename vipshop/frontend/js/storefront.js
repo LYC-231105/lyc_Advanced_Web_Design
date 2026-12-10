@@ -71,10 +71,10 @@
     }
     function lyc_outfits() {
         const lyc_ids = lyc_saved(lyc_looksKey);
-        lyc_state.innerHTML = `<div>${lyc_empty(lyc_ids.length ? `已收藏 ${lyc_ids.length} 套穿搭` : '还没有收藏穿搭哦，快去逛逛吧～')}</div><a data-lyc-browse href="frontend/favorites.html?view=discover">去逛穿搭</a>`;
-        const lyc_outfit = lyc_i => `<article class="lyc_lookcard"><img loading="lazy" src="frontend/images/street-${lyc_i+1}.webp" alt="${lyc_looks[lyc_i]}"><div><span>${lyc_looks[lyc_i]}</span><button type="button" data-lyc-look="${lyc_i}" aria-label="收藏${lyc_looks[lyc_i]}" aria-pressed="${lyc_ids.includes(lyc_i)}"><img src="img/icons/collect.svg" alt=""></button></div></article>`;
+        lyc_state.innerHTML = `<div>${lyc_empty(lyc_ids.length ? `已收藏 ${lyc_ids.length} 套穿搭` : '还没有收藏穿搭哦，快去逛逛吧～')}</div><a data-lyc-browse href="favorites.html?view=discover">去逛穿搭</a>`;
+        const lyc_outfit = lyc_i => `<article class="lyc_lookcard"><img loading="lazy" src="img/street-${lyc_i+1}.webp" alt="${lyc_looks[lyc_i]}"><div><span>${lyc_looks[lyc_i]}</span><button type="button" data-lyc-look="${lyc_i}" aria-label="收藏${lyc_looks[lyc_i]}" aria-pressed="${lyc_ids.includes(lyc_i)}"><img src="img/icons/collect.svg" alt=""></button></div></article>`;
         if (lyc_view === 'discover') {
-            lyc_state.innerHTML = '<a href="frontend/favorites.html?view=looks">‹ 穿搭收藏</a><h1>逛穿搭</h1>';
+            lyc_state.innerHTML = '<a href="favorites.html?view=looks">‹ 穿搭收藏</a><h1>逛穿搭</h1>';
             const lyc_style = ['男装','女装','男装','运动'];
             lyc_feed.innerHTML = lyc_looks.map((lyc_title, lyc_i) => {
                 const lyc_matches = lyc_products.filter(lyc_item => lyc_item.category === lyc_style[lyc_i]);

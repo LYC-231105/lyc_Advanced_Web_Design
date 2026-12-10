@@ -188,15 +188,18 @@ function liangInitBacktop() {
 /* lyc_0817 · 2026-12-03 18:35:01 · GPT-5（Codex） · 快捷导航：在现有顶栏增加可收起的页面入口，地址相对于商城根目录。 */
 function liangInitQuickNavigation() {
     if (document.body.matches(".lyc_cart, .lyc_profile")) return;
-    var lyc_ai = !!document.querySelector('.liang-review');
     var lyc_host = document.querySelector('.liang-home-brand-top, .liang-header-top, .liang-login-topbar, .liang-profile-head, .liang-review header');
     if (!lyc_host) return;
-    var lyc_entries = [['首页','index.html'],['分类','category.html'],['商品频道','frontend/channel.html'],['领券中心','frontend/coupons.html'],['收藏','frontend/favorites.html'],['我的订单','frontend/orders.html'],['秒杀','seckill.html'],['商品详情','detail.html?id=1'],['消息','messages.html'],['购物车','cart.html'],['个人中心','profile.html'],['登录','login.html'],['注册','register.html'],['设置','settings.html'],['商品管理','admin.html'],['评价分析与 AI 导购','frontend/index.html']];
+    var lyc_entries = [['首页','index.html'],['分类','category.html'],['商品频道','channel.html'],['领券中心','coupons.html'],['收藏','favorites.html'],['我的订单','orders.html'],['秒杀','seckill.html'],['商品详情','detail.html?id=1'],['消息','messages.html'],['购物车','cart.html'],['个人中心','profile.html'],['登录','login.html'],['注册','register.html'],['设置','settings.html'],['商品管理','admin.html'],['评价分析与 AI 导购','ai.html']];
     var lyc_menu = document.createElement('details'); lyc_menu.className = 'liang-quick-nav';
     var lyc_trigger = document.createElement('summary'); lyc_trigger.textContent = '•••'; lyc_trigger.setAttribute('aria-label','更多页面'); lyc_trigger.title = '更多页面'; lyc_menu.appendChild(lyc_trigger);
     var lyc_nav = document.createElement('nav'); lyc_nav.setAttribute('aria-label','更多页面');
-    lyc_entries.forEach(function (lyc_item) { var lyc_a = document.createElement('a'); lyc_a.href = (lyc_ai ? '../' : '') + lyc_item[1]; lyc_a.textContent = lyc_item[0]; lyc_nav.appendChild(lyc_a); });
+    lyc_entries.forEach(function (lyc_item) { var lyc_a = document.createElement('a'); lyc_a.href = lyc_item[1]; lyc_a.textContent = lyc_item[0]; if (lyc_item[1] === 'admin.html') lyc_a.setAttribute('data-lyc-admin', ''); lyc_nav.appendChild(lyc_a); });
     lyc_menu.appendChild(lyc_nav); lyc_host.appendChild(lyc_menu);
+    /* lyc_0817 · 2026-12-10 15:05:00 · DeepSeek-V4.1-Flash · 后台入口分角色 —— 「商品管理」只对管理员展示，普通用户登录后不显示，登录状态刷新时同步更新 */
+    function lyc_syncAdmin() { var lyc_a = lyc_nav.querySelector('[data-lyc-admin]'); if (lyc_a) lyc_a.style.display = LiangAuth.isAdmin() ? '' : 'none'; }
+    lyc_syncAdmin();
+    document.addEventListener('liang:user', lyc_syncAdmin);
     document.addEventListener('click', function (lyc_e) { if (!lyc_menu.contains(lyc_e.target)) lyc_menu.open = false; });
     document.addEventListener('keydown', function (lyc_e) { if (lyc_menu.open && lyc_e.key === 'Escape') {lyc_menu.open = false; lyc_trigger.focus();} });
     window.addEventListener('pageshow', function () {lyc_menu.open = false;});
@@ -307,12 +310,14 @@ var LiangAuth = {
     /* 当前用户（localStorage 缓存，登录成功由 liangCurrentUser 写入） */
     user: function () { return LiangUser.read(); },
     isLogged: function () { return !!LiangUser.read(); },
-    /* 登录页地址：frontend/ 下的页面要退回上一级，next 用「仓库内相对路径」保证根目录的登录页也能正确回跳 */
+    /* lyc_0817 · 2026-12-10 15:05:00 · DeepSeek-V4.1-Flash · 角色判断 —— 仅 root 管理员返回 true，普通用户拿不到后台入口 */
+    isAdmin: function () { var lyc_u = LiangUser.read(); return !!lyc_u && lyc_u.role === 'admin'; },
+    /* lyc_0817 · 2026-12-10 14:30:00 · DeepSeek-V4.1-Flash · 登录页地址 —— 所有页面与 login.html 同在 frontend/ 根目录，按当前目录拼绝对路径，本机 Express、静态托管和 file:// 预览都能正确回跳 */
     loginURL: function () {
-        var lyc_inFrontend = location.pathname.indexOf('/frontend/') > -1;
         var lyc_file = location.pathname.split('/').pop() || 'index.html';
-        var lyc_here = (lyc_inFrontend ? 'frontend/' : '') + lyc_file + location.search;
-        return (lyc_inFrontend ? '../' : '') + 'login.html?next=' + encodeURIComponent(lyc_here);
+        var lyc_dir = location.pathname.slice(0, location.pathname.length - lyc_file.length);
+        var lyc_here = lyc_file + location.search;
+        return lyc_dir + 'login.html?next=' + encodeURIComponent(lyc_here);
     },
     /* 动作拦截：返回 false 表示已拦下，调用方应直接 return */
     require: function (lyc_reason) {
@@ -362,7 +367,10 @@ async function liangCurrentUser(){
     try {const lyc_account=await liangAPI('auth/me');let profile={};
         try {profile=JSON.parse(localStorage.getItem('liang_profile_'+lyc_account.phone))||{};}catch(lyc_e){}
         /* lyc_0817 · 2026-12-10 13:40:00 · DeepSeek-V4.1-Flash · root 显示为管理员，其余按手机号后四位 */
-        const lyc_user=Object.assign({nickname: lyc_account.phone==='root' ? '管理员' : '用户'+lyc_account.phone.slice(-4)},profile,lyc_account);LiangUser.write(lyc_user);return lyc_user;
+        const lyc_user=Object.assign({nickname: lyc_account.phone==='root' ? '管理员' : '用户'+lyc_account.phone.slice(-4)},profile,lyc_account);LiangUser.write(lyc_user);
+        /* lyc_0817 · 2026-12-10 15:05:00 · DeepSeek-V4.1-Flash · 用户就绪通知 —— 角色确定后广播，后台入口按管理员身份重新显示或隐藏 */
+        document.dispatchEvent(new CustomEvent('liang:user',{detail: lyc_user}));
+        return lyc_user;
     } catch(lyc_e){if(lyc_e.status!==401)liangToast('无法读取登录状态');return null;}
 }
 
@@ -373,6 +381,8 @@ var LiangContent = (function () {
         var lyc_parts = location.pathname.split("/").filter(Boolean);
         if (['favorites.html','orders.html','channel.html','coupons.html'].includes(lyc_parts.at(-1))) return 'global';
         var lyc_last = lyc_parts[lyc_parts.length - 1] || "index.html";
+        /* lyc_0817 · 2026-12-10 14:15:00 · DeepSeek-V4.1-Flash · 页面键映射 —— AI 页已独立为 ai.html，仍沿用后台既有的 frontend 内容页键，并兼容旧的 frontend/index.html 地址 */
+        if (lyc_last === "ai.html") return "frontend";
         if (lyc_parts.includes("frontend") && lyc_last === "index.html") return "frontend";
         if (!/\.html?$/i.test(lyc_last)) return "index";
         return lyc_last.replace(/\.html?$/i, "");

@@ -1423,3 +1423,66 @@
 - **使用模型**：DeepSeek-V4.1-Flash
 - **提示词内容**：
   把现在这个最新的项目发布到https://github.com/LYC-231105/lyc_Advanced_Web_Design
+
+---
+
+## 记录 136
+
+- **时间**：2026-12-10 13:55:35
+- **使用模型**：DeepSeek-V4.1-Flash
+- **提示词内容**：
+  https://gitee.com/Liang-Yu-Cheng/advanced-web-design-pracitice，这个仓库也提交。然后把GitHub上的运行网址给我
+
+---
+
+## 记录 137
+
+- **时间**：2026-12-10 14:09:52
+- **使用模型**：DeepSeek-V4.1-Flash
+- **提示词内容**：
+  现有的功能都不变的前提下：帮我整理一下vipshop这个项目的各个文件，前端的全部放到一个文件夹中，后端的全部放到一个文件夹中，接进去的api单独放一个文件中。
+
+---
+
+## 记录 138
+
+- **时间**：2026-12-10 14:40:00
+- **使用模型**：DeepSeek-V4.1-Flash
+- **提示词内容**：
+  你给我的网址现在运行不了（截图显示 127.0.0.1:8817 报错 Error: ENOENT: no such file or directory, stat 'D://Advanced Web Design\vipshop\index.html'）
+
+---
+
+## 记录 139
+
+- **时间**：2026-12-10 15:00:00
+- **使用模型**：DeepSeek-V4.1-Flash
+- **提示词内容**：
+  在其他已有功能不变的前提下，改：普通用户登录时就不需要后台管理这个入口了
+
+---
+
+## 记录 139
+
+- **时间**：2026-12-10 15:10:00
+- **使用模型**：DeepSeek-V4.1-Flash
+- **提示词内容**：
+  这两个文件（liangyucheng_prompt.md、liangyucheng2_prompt.md）合并成一个，以后在合并后的这个文件里进行要求的增加就行
+
+---
+
+## 记录 140
+
+- **时间**：2026-12-10 15:20:00
+- **使用模型**：DeepSeek-V4.1-Flash
+- **提示词内容**：
+  把这两个文件（liangyucheng_prompt.md、24001010817-梁钰承-prompt.md）也合并了，以第一个文件的命名为主，以后在合并后的这个文件里进行要求的增加就行
+
+---
+
+## 记录 141
+
+- **时间**：2026-12-10 15:30:00
+- **使用模型**：DeepSeek-V4.1-Flash
+- **提示词内容**：
+  把现在最新的版本分别提交到 https://github.com/LYC-231105/lyc_Advanced_Web_Design 和 https://gitee.com/Liang-Yu-Cheng/advanced-web-design-pracitice

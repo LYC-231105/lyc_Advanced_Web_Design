@@ -19,7 +19,7 @@
 
 纯数字或标点评价会提示补充使用感受。每个服务进程最多同时处理 3 条评价，默认每天最多接受 100 次分析请求（UTC 日期切换或进程重启后重新计数），可用服务端环境变量 `AI_DAILY_LIMIT` 调整。
 
-从商城顶栏“更多页面”或商品详情的评价区进入 AI 首页，点击 AI 页顶栏“消息”可直达消息列表。商城首页为 http://127.0.0.1:8817/，AI 首页为 http://127.0.0.1:8817/frontend/index.html。本项目按个人学号尾号 817 使用端口 8817。Express 提供完整服务；纯静态托管不包含模型接口。现版共 16 页，包含消息、频道、收藏、订单和领券页面。以下原商城介绍保留早期版本的统计。
+从商城顶栏“更多页面”或商品详情的评价区进入 AI 首页，点击 AI 页顶栏“消息”可直达消息列表。商城首页为 http://127.0.0.1:8817/，AI 首页为 http://127.0.0.1:8817/ai.html。本项目按个人学号尾号 817 使用端口 8817。Express 提供完整服务；纯静态托管不包含模型接口。现版共 16 页，包含消息、频道、收藏、订单和领券页面。以下原商城介绍保留早期版本的统计。
 
 首次复现需要 Node.js 24 或以上、MySQL 8.0，以及兼容 chat/completions 的模型账号。将 backend/.env.example 复制为 backend/.env，填写 MySQL 与模型参数。Windows 下双击 start.bat。也可进入 backend，依次运行 npm ci、npm run db:init、npm start。初始化仅建立配置指定的实验库，默认名为 lyc_vipshop_ai。本机已配置私有凭据文件，backend/.env 选择从当前 Windows 用户目录读取。配置真实凭据后使用上述 Express 服务托管项目。
 
@@ -27,11 +27,11 @@
 
 同页新增 **AI 导购问答** 模块（`/api/ai/ask`）：顾客可针对当前商品自由提问，后端结合商品参数、买家评价及最近 10 条历史对话，调用百炼模型流式返回思考过程（`reasoning_content`）与导购答复，思考过程折叠展示并支持随时停止生成、按商品保存与清空对话。原有九页的静态运行方式见下文。
 
-接口及数据库说明分别在 backend/yuan_interface.md 和 backend/yuan_database.md。完整建表和八条样例在 backend/schema.sql。开发记录在 yuanlei_prompt.md，实测截图和提示词对照在 docs/llm。
+接口及数据库说明分别在 backend/yuan_interface.md 和 backend/yuan_database.md。完整建表和八条样例在 backend/schema.sql。开发记录统一在 liangyucheng_prompt.md，实测截图和提示词对照在 docs/llm。
 
 ## 课程验收材料
 
-- [开发提示词记录](24001010817-梁钰承-prompt.md)
+- [开发提示词记录](liangyucheng_prompt.md)
 - [接口文档与请求、响应示例](24001010817-梁钰承-interface.md)
 - [数据库文档](24001010817-梁钰承-database.md)与[样例 SQL](24001010817-梁钰承.sql)
 - [Chrome、Edge 兼容性记录与逐接口截图](verification/README.md)
@@ -60,50 +60,55 @@
 
 ```text
 vipshop/
-├── index.html          # 首页（一级页面）
-├── category.html       # 分类页（二级页面）
-├── seckill.html        # 限时秒杀（二级页面）
-├── detail.html         # 商品详情（三级页面）
-├── cart.html           # 购物车
-├── profile.html        # 我的（个人中心）
-├── settings.html       # 个人设置
-├── login.html          # 登录 / 注册
-├── admin.html          # 后台管理页面
-├── css/
-│   └── liang.css       # 全局公共样式（liang- 前缀布局选择器）
-├── js/
-│   ├── liang-common.js # 公共脚本（fetch封装/Toast/购物车/返回顶部）
-│   ├── index.js / category.js / detail.js / cart.js
-│   ├── seckill.js / profile.js / settings.js / login.js / admin.js
-├── data/               # 本地 mock 数据接口
-│   ├── banners.json    # 接口1：轮播图
-│   ├── products.json   # 接口2：商品列表
-│   ├── seckill.json    # 接口3：限时秒杀
-│   ├── categories.json # 接口4：商品分类
-│   └── comments.json   # 接口5：商品评价
-├── img/                # 全部图片均为本地资源
+├── frontend/                      # 前端：站点根目录，Express 直接托管该目录
+│   ├── index.html                 # 首页（一级页面）
+│   ├── category.html              # 分类页（二级页面）
+│   ├── seckill.html               # 限时秒杀（二级页面）
+│   ├── detail.html                # 商品详情（三级页面）
+│   ├── cart.html                  # 购物车
+│   ├── profile.html               # 我的（个人中心）
+│   ├── settings.html              # 个人设置
+│   ├── login.html / register.html # 登录 / 注册
+│   ├── messages.html              # 消息中心
+│   ├── admin.html                 # 后台管理页面
+│   ├── ai.html                    # 评价分析与 AI 导购
+│   ├── coupons.html / favorites.html / orders.html / channel.html
+│   ├── css/                       # 全局样式、导航样式、页面样式与 iconfont
+│   ├── js/                        # 公共脚本、页面脚本、图标符号与离线快照
+│   ├── data/                      # 本地 mock 数据接口（5 个 JSON）
+│   └── img/                       # 全部本地图片与图标
+├── backend/                       # 后端：Node.js + Express + MySQL
+│   ├── api.js                     # 全站接口总表：所有 /api 路由集中在此
+│   ├── server.js                  # 服务入口：中间件、静态托管与启动
+│   ├── db.js / analysis.js / chat.js / secrets.js
+│   ├── init.js / grant-admin.js / export-demo.js / shop-check.js
+│   ├── content-defaults.json      # 页面内容配置默认值
+│   └── schema.sql / *.sql / *.md  # 建表语句、样例数据与接口、数据库文档
+├── tools/                         # 资源下载、快照同步与回归检查脚本
+├── docs/ verification/            # 报告截图与验收材料
+├── start.bat / public-demo.bat    # 一键启动与公网演示
 └── README.md
 ```
 
 ## 四、安装与运行
 
-推荐通过本地 HTTP 服务器运行，以实际执行 `fetch()` 并读取 5 个 JSON 接口。直接双击 `index.html` 也可预览：仅在 `file://` 协议下使用自动同步的 `js/liang-mock.js` 数据快照，不把 HTTP 接口错误伪装为加载成功：
+推荐通过本地 HTTP 服务器运行，以实际执行 `fetch()` 并读取 5 个 JSON 接口。直接双击 `frontend/index.html` 也可预览：仅在 `file://` 协议下使用自动同步的 `js/liang-mock.js` 数据快照，不把 HTTP 接口错误伪装为加载成功：
 
 **方式一：VS Code（推荐）**
 1. 用 VS Code 打开 `vipshop` 文件夹；
 2. 安装插件 **Live Server**；
-3. 在 `index.html` 上右键 → **Open with Live Server**。
+3. 在 `frontend/index.html` 上右键 → **Open with Live Server**。
 
 **方式二：Python**
 ```bash
-cd vipshop
+cd vipshop/frontend
 python -m http.server 8080
 # 浏览器访问 http://localhost:8080
 ```
 
 **方式三：Node.js**
 ```bash
-cd vipshop
+cd vipshop/frontend
 npx serve .
 # 或 npx http-server -p 8080
 ```
@@ -155,13 +160,13 @@ npx serve .
 
 ## 八、图片资源与官网参考
 
-项目运行时只引用 `vipshop/img/` 中的本地图片。148 张商品样例图片来自 DummyJSON 与 Fake Store API 商品样例网站，站点图标来自唯品会官网，共149份下载资源；没有使用 AI 生成图片。下载地址、来源页面、下载日期与 SHA-256 校验值见 `data/image-sources.json`。商品、售价、库存、评价和登录均为课程模拟数据，不代表唯品会实时商品或正式交易。
+项目运行时只引用 `vipshop/frontend/img/` 中的本地图片。148 张商品样例图片来自 DummyJSON 与 Fake Store API 商品样例网站，站点图标来自唯品会官网，共149份下载资源；没有使用 AI 生成图片。下载地址、来源页面、下载日期与 SHA-256 校验值见 `frontend/data/image-sources.json`。商品、售价、库存、评价和登录均为课程模拟数据，不代表唯品会实时商品或正式交易。
 
 2026-10-24 将底部的首页、分类、购物车、我的四个代码绘制图标替换为从 [iconfont](https://www.iconfont.cn/) 公开搜索接口下载的线性 SVG 图标，并同步详情页的首页、购物车图标。原始 SVG 文件保存在 `img/icons/`，未修改下载图形的路径；来源、图标 ID、上传者 ID、下载日期和校验值记录在 `img/icons/sources.json`。页面使用 `<img>` 引用，CSS 滤镜统一灰色和粉色选中态，支持 HTTP 和直接双击打开页面。
 
 2026-10-15 实际访问了 [唯品会官网](https://www.vip.com/) 与 [唯品会手机版](https://m.vip.com/v3/index.html#/)。移动端首页参考其浅粉品牌区、白色搜索框、粉色下划线频道栏、三个特卖入口和“今日特卖”分区，继续保留课程要求的9页结构及分类/后台入口。首页显示4件秒杀商品，同排等宽且图片完整展示，完整秒杀列表通过“更多”进入。没有对应商品的“内衣”分类已删除；网站的登录弹层、营销跳转及真实购买流程未复制到演示项目。
 
-现有51件商品：女装10款、美妆11款、鞋包16款（包含6款包袋）、男装8款、运动11款，运动鞋同时归入鞋包和运动。各分类按商品类型细分栏目，新增商品的图片、规格和详情页均保持关联。本次新增36件商品、95张下载图片，保存在 `img/products/`。
+现有51件商品：女装10款、美妆11款、鞋包16款（包含6款包袋）、男装8款、运动11款，运动鞋同时归入鞋包和运动。各分类按商品类型细分栏目，新增商品的图片、规格和详情页均保持关联。本次新增36件商品、95张下载图片，保存在 `frontend/img/products/`。
 
 `tools/download_assets.py` 用于重新下载并生成资源清单，`tools/build_mock.py` 用于同步 `file://` 预览快照，`tools/verify.cjs` 用于验证多视口、图片、交互、库存、购物车和本地运行。
 

@@ -13,9 +13,10 @@ import urllib.request
 from pathlib import Path
 
 ROOT = Path(__file__).resolve().parents[1]
-ICONS_DIR = ROOT / "img" / "icons"
+FRONTEND = ROOT / "frontend"
+ICONS_DIR = FRONTEND / "img" / "icons"
 SOURCES_PATH = ICONS_DIR / "sources.json"
-SYMBOLS_JS_PATH = ROOT / "js" / "liang-icons.js"
+SYMBOLS_JS_PATH = FRONTEND / "js" / "liang-icons.js"
 
 # 已有 4 个底层导航图标保持原字节不变；其余全站图标从 iconfont.cn 实时检索并保存原始 show_svg
 NEW_ICONS = [
@@ -164,7 +165,7 @@ def main():
 
     for slug, query in NEW_ICONS:
         rel_file = f"img/icons/{slug}.svg"
-        target_path = ROOT / rel_file
+        target_path = FRONTEND / rel_file
         used_query, icon = search_icon(opener, token, query)
         svg_text = icon["show_svg"]
         target_path.write_text(svg_text, encoding="utf-8")

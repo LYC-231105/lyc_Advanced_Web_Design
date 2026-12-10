@@ -13,13 +13,20 @@
     try { lyc_prefs = JSON.parse(localStorage.getItem('lyc_preferences') || '{}') || {}; } catch {}
     function lyc_row([lyc_label,lyc_value]) {
         const lyc_href = {admin:'admin.html',profile:'settings.html?edit=profile',address:'settings.html?edit=address',messages:'messages.html'}[lyc_value];
-        if (lyc_href) return `<a href="${lyc_href}">${lyc_label}<i>›</i></a>`;
+        if (lyc_href) return `<a href="${lyc_href}"${lyc_value === 'admin' ? ' data-lyc-admin' : ''}>${lyc_label}<i>›</i></a>`;
         if (typeof lyc_value === 'boolean') return `<label>${lyc_label}<input data-pref="${lyc_label}" type="checkbox" ${lyc_prefs[lyc_label] ?? lyc_value ? 'checked' : ''}></label>`;
         return `<button type="button" data-label="${lyc_label}">${lyc_label}<i>${Array.isArray(lyc_value) ? liangEscape(lyc_prefs[lyc_label] || lyc_value[0]) + '　' : ''}›</i></button>`;
     }
     function lyc_draw() {
-        lyc_menu.innerHTML = `<a class="lyc_memberrow" href="settings.html?edit=profile"><img src="frontend/images/member-avatar.webp" alt=""><span><b data-lyc-member>唯品会会员</b><small>白银会员</small></span><i>查看个人资料　›</i></a>` + lyc_groups.map(lyc_group=>`<div class="lyc_prefgroup">${lyc_group.map(lyc_row).join('')}</div>`).join('');
+        lyc_menu.innerHTML = `<a class="lyc_memberrow" href="settings.html?edit=profile"><img src="img/member-avatar.webp" alt=""><span><b data-lyc-member>唯品会会员</b><small>白银会员</small></span><i>查看个人资料　›</i></a>` + lyc_groups.map(lyc_group=>`<div class="lyc_prefgroup">${lyc_group.map(lyc_row).join('')}</div>`).join('');
+        lyc_syncAdmin();
     }
+    /* lyc_0817 · 2026-12-10 15:05:00 · DeepSeek-V4.1-Flash · 后台入口分角色 —— 普通用户登录后隐藏「后台管理」，只有 root 管理员可见，登录状态刷新时同步 */
+    function lyc_syncAdmin() {
+        const lyc_admin = lyc_menu.querySelector('[data-lyc-admin]');
+        if (lyc_admin) lyc_admin.style.display = (typeof LiangAuth !== 'undefined' && LiangAuth.isAdmin()) ? '' : 'none';
+    }
+    document.addEventListener('liang:user', lyc_syncAdmin);
     lyc_draw();
     lyc_menu.hidden = Boolean(lyc_edit);
     document.getElementById('lyc_edit_profile').hidden = !lyc_edit;

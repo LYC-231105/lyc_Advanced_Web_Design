@@ -6,6 +6,7 @@ const crypto = require('node:crypto');
 const path = require('node:path');
 const { chromium } = require(process.env.PLAYWRIGHT_MODULE || 'playwright');
 const ROOT = path.resolve(__dirname, '..');
+const FRONTEND = path.join(ROOT, 'frontend');
 const BASE = (process.env.VIPSHOP_BASE_URL || 'http://127.0.0.1:8817').replace(/\/+$/, '') + '/';
 const pages = ['index', 'category', 'seckill', 'detail', 'cart', 'profile', 'settings', 'login', 'admin'];
 const screenshotDir = path.join(ROOT, 'docs/screenshots');
@@ -64,13 +65,13 @@ fs.mkdirSync(screenshotDir, { recursive: true });
     console.log('PASS: 9 pages at 320/390/420/1280px; titles, images, overflow; all four sale images fully visible.');
 
     await page.setViewportSize({ width: 390, height: 844 });
-    const products = JSON.parse(fs.readFileSync(path.join(ROOT, 'data/products.json'))).data;
-    const categories = JSON.parse(fs.readFileSync(path.join(ROOT, 'data/categories.json'))).data;
+    const products = JSON.parse(fs.readFileSync(path.join(FRONTEND, 'data/products.json'))).data;
+    const categories = JSON.parse(fs.readFileSync(path.join(FRONTEND, 'data/categories.json'))).data;
     const categoryCount = name => products.filter(p => p.category === name || (p.tags || []).includes(name)).length;
-    const manifest = JSON.parse(fs.readFileSync(path.join(ROOT, 'data/image-sources.json')));
+    const manifest = JSON.parse(fs.readFileSync(path.join(FRONTEND, 'data/image-sources.json')));
     for (const entry of manifest) {
         assert.ok(entry.file.startsWith('img/'));
-        assert.equal(crypto.createHash('sha256').update(fs.readFileSync(path.join(ROOT, entry.file))).digest('hex'), entry.sha256);
+        assert.equal(crypto.createHash('sha256').update(fs.readFileSync(path.join(FRONTEND, entry.file))).digest('hex'), entry.sha256);
     }
     const sourceFiles = new Set(manifest.map(entry => entry.file));
     for (const product of products) {
@@ -216,7 +217,7 @@ fs.mkdirSync(screenshotDir, { recursive: true });
     await page.waitForURL('**/profile.html');
     await go('settings.html');
     await page.locator('#liangNicknameInput').fill('测试同学');
-    await page.locator('#liangAvatarFile').setInputFiles(path.join(ROOT, 'img/products/product-8-1.webp'));
+    await page.locator('#liangAvatarFile').setInputFiles(path.join(FRONTEND, 'img/products/product-8-1.webp'));
     await page.waitForFunction(() => document.getElementById('liangAvatarPreview').src.startsWith('data:image/'));
     await page.locator('#liangSaveBtn').click();
     await page.waitForURL('**/profile.html');
@@ -240,10 +241,10 @@ fs.mkdirSync(screenshotDir, { recursive: true });
     const fileErrors = [];
     local.on('pageerror', err => fileErrors.push(err.message));
     for (const name of pages) {
-        await local.goto('file:///' + path.join(ROOT, name + '.html').replace(/\\/g, '/'));
+        await local.goto('file:///' + path.join(FRONTEND, name + '.html').replace(/\\/g, '/'));
         await local.waitForLoadState('load');
     }
-    await local.goto('file:///' + path.join(ROOT, 'index.html').replace(/\\/g, '/'));
+    await local.goto('file:///' + path.join(FRONTEND, 'index.html').replace(/\\/g, '/'));
     await local.waitForSelector('#liangGoodsList .liang-goods-card');
     assert.equal(await local.locator('#liangGoodsList .liang-goods-card').count(), products.length);
     assert.deepEqual(fileErrors, []);

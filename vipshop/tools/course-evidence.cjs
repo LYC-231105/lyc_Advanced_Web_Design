@@ -112,7 +112,7 @@ async function lyc_testApi(lyc_connection) {
     await lyc_call('清空导购历史', 'DELETE', '/api/ai/ask?productId=1', lyc_ai);
 }
 
-const lyc_routes = ['', 'category.html', 'detail.html?id=3', 'cart.html', 'profile.html', 'settings.html', 'login.html', 'register.html', 'seckill.html', 'messages.html', 'frontend/index.html', 'frontend/coupons.html', 'frontend/favorites.html', 'frontend/orders.html', 'frontend/channel.html?tab=festival', 'admin.html'];
+const lyc_routes = ['', 'category.html', 'detail.html?id=3', 'cart.html', 'profile.html', 'settings.html', 'login.html', 'register.html', 'seckill.html', 'messages.html', 'ai.html', 'coupons.html', 'favorites.html', 'orders.html', 'channel.html?tab=festival', 'admin.html'];
 async function lyc_browserCheck(lyc_channel) {
     const lyc_browser = await lyc_chromium.launch({channel:lyc_channel,headless:true});
     try {

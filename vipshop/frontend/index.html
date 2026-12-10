@@ -1,47 +1,76 @@
-<!DOCTYPE html>
-<!-- 姓名：梁钰承（lyc） | 学号：24001010817 | 维护日期：2026-12-07 | 模型：GPT-6（Codex） -->
-<!-- lyc_0817 · 2026-11-30 18:05:00 · Claude Opus 5.5 · 商品评价分析与 AI 导购 —— 切换评价情感分析与流式深度思考导购问答。 --><html lang="zh-CN"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1">
-<title data-cfg="frontend.title">评价分析与 AI 导购 · 唯品会 · 24001010817梁钰承</title><link rel="stylesheet" href="../css/liangyucheng.css"><link rel="stylesheet" href="review.css"><link rel="stylesheet" href="../css/liang-navigation.css"></head>
-<body><div class="liang-review">
-<header><a id="liangBack" href="../index.html" data-cfg-href="frontend.liangBack.href" data-cfg="frontend.liangBack-1">‹ 商城首页</a><a href="../messages.html" data-cfg-href="frontend.a.href" data-cfg="frontend.a-2">消息</a><a href="favorites.html">收藏</a><a href="orders.html">订单</a><a href="coupons.html">领券</a><a href="channel.html">频道</a><a href="#liangHistory" data-cfg="frontend.a-3">分析记录</a></header><main>
-<h1 data-cfg="frontend.review-h1-1">评价分析与 AI 导购</h1><p class="liang-lead" data-cfg="frontend.lead-1">既能读出购物评价的态度和关注点，也能直接向 AI 导购咨询商品细节。</p>
-<section class="liang-card">
-<label for="liangProduct" data-cfg="frontend.card-label-1">选择商品</label><div class="liang-product"><img id="liangPhoto" alt="" width="56" height="56"><select id="liangProduct" required=""></select></div>
-</section>
-<div id="liangTabs" class="liang-tabs" role="tablist">
-<button type="button" role="tab" data-tab="review" aria-selected="true" class="liang-tab-active" data-cfg="frontend.tab-active-1">评价分析</button>
-<button type="button" role="tab" data-tab="chat" aria-selected="false" data-cfg="frontend.liangTabs-button-2">AI 导购问答</button>
-</div>
-<a id="liangLocal" hidden="" href="http://127.0.0.1:8817/frontend/index.html" data-cfg="frontend.liangLocal-1">打开本机实验服务 ›</a>
-<div id="liangPaneReview" role="tabpanel">
-<form id="liangForm">
-<label for="liangContent" data-cfg="frontend.liangForm-label-1">评价原文</label><textarea id="liangContent" required="" maxlength="2000" rows="4" placeholder="输入评价，或选择下方的商品评价" data-cfg-placeholder="frontend.liangContent.placeholder"></textarea>
-<div id="liangSamples" class="liang-actions"></div>
-<button class="liang-primary" id="liangSend" data-cfg="frontend.liangSend-1">分析评价</button><button type="button" id="liangCancel" hidden="" data-cfg="frontend.liangCancel-2">取消分析</button></form>
-<p role="status" id="liangStatus"></p>
-<section id="liangOutput" aria-live="polite"></section>
-<section id="liangHistory"><h2 data-cfg="frontend.liangHistory-h2-1">分析记录</h2><div class="liang-actions"><button type="button" id="liangNew" data-cfg="frontend.liangNew-1">新建会话</button></div><div id="liangList"></div></section>
-</div>
-<div id="liangPaneChat" role="tabpanel" hidden="">
-<section class="liang-card liang-chat-card">
-<div id="liangChatLog" class="liang-chat-log" aria-live="polite"></div>
-<div id="liangChips" class="liang-chips">
-<button type="button" data-cfg="frontend.liangChips-button-1">这个多少钱？</button>
-<button type="button" data-cfg="frontend.liangChips-button-2">适合什么场合？</button>
-<button type="button" data-cfg="frontend.liangChips-button-3">买家评价怎么样？</button>
-<button type="button" data-cfg="frontend.liangChips-button-4">规格/尺码怎么选？</button>
-</div>
-<form id="liangChatForm" class="liang-chat-form">
-<label for="liangAsk" data-cfg="frontend.liangChatForm-label-1">向 AI 导购提问</label>
-<textarea id="liangAsk" required="" maxlength="500" rows="3" placeholder="问问价格、材质、适用场景或买家反馈（Enter 发送，Shift+Enter 换行）" data-cfg-placeholder="frontend.liangAsk.placeholder"></textarea>
-<div class="liang-actions liang-chat-actions">
-<button class="liang-primary" id="liangAskSend" data-cfg="frontend.liangAskSend-1">发送</button>
-<button type="button" id="liangAskStop" hidden="" data-cfg="frontend.liangAskStop-2">停止生成</button>
-<button type="button" id="liangAskClear" data-cfg="frontend.liangAskClear-3">清空对话</button>
-</div>
-</form>
-<p role="status" id="liangAskStatus"></p>
-</section>
-</div>
-</main><footer class="liang-footer"><a href="../index.html">返回商城首页</a></footer></div><script src="../js/liang-common.js"></script><script src="review.js"></script><script src="chat.js"></script>
-</body></html>
+<!DOCTYPE html><!--
+  唯品会特卖商城 - 首页（移动端 m.vip.com 1:1 布局还原）
+  高级网页设计I · 课程实践（选题：唯品会）
+  个人信息：lyc-24001010817（梁钰承）
+  lyc_0817 · 2026-12-03 14:56:00 · Gemini 4 Carbon · 首页重构 —— 复刻大促玫红顶区、三栏补贴橱窗、今日特卖四列爆款、三大频道十宫格、品牌专场流与悬浮 AI 消息入口。
+--><html lang="zh-CN"><head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0, viewport-fit=cover">
+    <title data-cfg="index.title">唯品会特卖商城-首页-24001010817梁钰承</title>
+    <link rel="stylesheet" href="css/liangyucheng.css">
+    <link rel="icon" href="img/vip-favicon.ico">
+<link rel="stylesheet" href="css/liang-navigation.css"><link rel="stylesheet" href="css/storefront.css"><link rel="stylesheet" href="css/member-shop.css"></head>
+<body class="lyc_home">
+    <div class="liang-app liang-home">
+
+        <header class="lyc_home_head"><div class="lyc_searchline liang-header-top"><div class="liang-search-box">
+                        <svg class="liang-svg-icon" aria-hidden="true"><use href="#liang-icon-search"></use></svg>
+                        <input type="search" id="liangSearchInput" placeholder="男士秋衣裤" aria-label="搜索商品">
+                        <button class="liang-search-btn" id="liangSearchBtn" type="button">搜索</button>
+                    </div><a href="seckill.html" class="lyc_sign">✦<small>特卖会</small></a></div><nav class="lyc_channels" aria-label="商品频道"><a href="index.html">推荐</a><a href="channel.html?tab=festival">大会</a><a href="channel.html?tab=sport">运动</a><a href="channel.html?tab=men">男装</a><a href="channel.html?tab=women">女装</a><a href="channel.html?tab=beauty">美妆</a><a href="channel.html?tab=shoes">鞋包</a><a href="category.html">分类</a></nav></header><main class="liang-main"><section class="lyc_hero" aria-label="年度特卖大会"><a href="seckill.html" class="lyc_hero_text"><strong>限时让利</strong><span>年度特卖大会</span></a><div class="lyc_mascot" aria-hidden="true"><i></i><b>•ᴗ•</b><em>SALE</em></div><a href="seckill.html" class="lyc_hero_text"><strong>一件立省</strong><span>年度好物限时抢 ›</span></a></section><section class="lyc_showcase" aria-label="活动商品"></section>
+
+            <!-- 今日特卖 · 四列横排爆款卡（与 verify.cjs 严格对齐） -->
+            <section class="liang-seckill">
+                <div class="liang-seckill-head">
+                    <div class="liang-seckill-titlewrap">
+                        <h2 data-cfg="index.seckill-titlewrap-h2-1">今日特卖</h2>
+                        <svg class="liang-svg-icon liang-seckill-fire" aria-hidden="true"><use href="#liang-icon-fire"></use></svg>
+                        <span class="liang-seckill-sub" >海量爆款 限时优惠</span>
+                    </div>
+                    <a class="liang-seckill-more" href="seckill.html" data-cfg-href="index.seckill-more.href">查看更多 <svg class="liang-svg-icon" aria-hidden="true"><use href="#liang-icon-arrow-right"></use></svg></a>
+                </div>
+                <ul class="liang-seckill-list" id="liangSeckillList"></ul>
+            </section>
+
+            <!-- 联合白卡：三大特卖瓷片 + 十宫格分类导航 -->
+            <div class="lyc_duos"><a href="category.html"><b>大牌闪降</b><small>天天有好价</small><img src="img/products/product-7-1.webp" alt=""></a><a href="seckill.html"><b>限时秒杀</b><div class="liang-seckill-time">
+                        <span id="liangSeckillLabel">20点结束</span>
+                        <b id="liangHour">00</b>:<b id="liangMinute">00</b>:<b id="liangSecond">00</b>
+                    </div><img src="img/products/product-9-1.webp" alt=""></a></div><a class="lyc_couponstrip" href="coupons.html"><b>省钱月卡</b><span>自营全场券待领取</span><strong>去查看 ›</strong></a><a class="lyc_couponstrip lyc_super" href="profile.html"><b>¥ 40</b><span>超V年卡限时直降 再送券</span><strong>会员权益</strong></a><section class="lyc_eventtiles"><a href="channel.html?tab=festival" class="lyc_eventcover"><img src="img/products/product-3-1.webp" alt="波点连衣裙"><span>年度特卖大会</span><strong>万款尖货 年终钜惠</strong><small>进入会场 ›</small></a><div class="lyc_eventgrid"></div></section><!-- 猜你喜欢：双列瀑布流单品卡片 -->
+            <section class="liang-floor lyc_homefeed">
+                <div class="liang-floor-head">
+                    <h2 data-cfg="index.floor-head-h2-1~2">猜你喜欢</h2>
+                    <span id="liangGoodsCount"></span>
+                </div>
+                <ul class="liang-goods" id="liangGoodsList"></ul>
+            </section>
+            <!-- 页脚（含课程个人信息与 AI 评价分析入口） -->
+            <footer class="liang-footer">
+                <p data-cfg="index.footer.1.label">唯品会特卖商城 · lyc-24001010817 梁钰承</p>
+                <p><a href="ai.html" data-cfg-href="index.footer.2.href" data-cfg="index.footer.2.label">商品评价 AI 分析 / AI 智能导购 ›</a></p>
+                <p data-cfg="index.footer.3.label">高级网页设计I课程实践 · 商品与价格为模拟演示数据</p>
+            </footer>
+        </main>
+
+        <!-- 固定底部自适应宽度导航栏（iconfont SVG Symbol + 角标 + 红点） -->
+        <nav class="liang-tabbar lyc_tabs" aria-label="底部导航"><a href="index.html" class="liang-active" aria-current="page"><span class="liang-tab-iconwrap"><img class="lyc_icon" src="img/icons/home.svg" alt=""></span><span>首页</span></a>
+<a href="favorites.html"><span class="liang-tab-iconwrap"><img class="lyc_icon" src="img/icons/collect.svg" alt=""></span><span>收藏</span></a>
+<a href="messages.html"><span class="liang-tab-iconwrap"><img class="lyc_icon" src="img/icons/message.svg" alt=""><span class="lyc_unread" hidden></span></span><span>消息</span></a>
+<a href="cart.html"><span class="liang-tab-iconwrap"><img class="lyc_icon" src="img/icons/cart.svg" alt=""><span class="liang-cart-badge" style="display:none"></span></span><span>购物车</span></a>
+<a href="profile.html"><span class="liang-tab-iconwrap"><img class="lyc_icon" src="img/icons/profile.svg" alt=""></span><span>个人中心</span></a></nav>
+
+
+        <!-- 返回顶部按钮 -->
+        <button class="liang-backtop" type="button" aria-label="返回顶部">
+            <svg class="liang-svg-icon" aria-hidden="true"><use href="#liang-icon-top"></use></svg>
+            <span data-cfg="global.backtop.label">顶部</span>
+        </button>
+    </div>
+
+    <script src="js/liang-icons.js"></script>
+    <script src="js/liang-mock.js"></script>
+    <script src="js/liang-common.js"></script>
+    <script src="js/index.js"></script>
+
+
+<script src="js/storefront.js"></script></body></html>

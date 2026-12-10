@@ -11,10 +11,10 @@
     const lyc_config = Object.hasOwn(lyc_channels, lyc_key) ? lyc_channels[lyc_key] : null;
     const lyc_title = lyc_config ? lyc_config[0] : '大会';
     const lyc_main = document.getElementById('lyc_channel_body');
-    const lyc_assets = 'frontend/images/channels/';
+    const lyc_assets = 'img/channels/';
     const lyc_url = lyc_item => 'detail.html?id=' + Number(lyc_item.id);
     const lyc_categoryUrl = lyc_label => 'category.html?cat=' + encodeURIComponent(lyc_label);
-    const lyc_channelUrl = lyc_key => 'frontend/channel.html?tab=' + lyc_key;
+    const lyc_channelUrl = lyc_key => 'channel.html?tab=' + lyc_key;
     document.title = lyc_title + ' · 唯品会';
     document.querySelectorAll('.lyc_channels a').forEach(lyc_link => {
         if (lyc_link.textContent === lyc_title) lyc_link.setAttribute('aria-current', 'page');
@@ -46,7 +46,7 @@
         const lyc_poster = lyc_local.length > 0 && !['women','shoes'].includes(lyc_key);
         const lyc_columns = [lyc_poster ? `<a class="lyc_poster" href="${lyc_categoryUrl(lyc_title)}"><img src="${liangEscape(lyc_local[0].img)}" alt=""><span>${lyc_title}精选</span><strong>品牌特卖专场</strong></a>` : '',''];
         lyc_local.forEach((lyc_item, lyc_i) => { lyc_columns[(lyc_i + Number(lyc_poster))%2] += lyc_product(lyc_item, lyc_i); });
-        lyc_main.innerHTML = `<section class="lyc_catalog">${lyc_grid(0)}</section>${lyc_key === 'beauty' ? '<a href="frontend/coupons.html" class="lyc_beautycoupon"><b>9折 <small>折扣券</small></b><b>¥10 <small>美妆个护券</small></b><strong>去看优惠</strong></a>' : ''}<section class="lyc_stream">${lyc_columns.map(lyc_column=>`<div>${lyc_column}</div>`).join('')}</section>`;
+        lyc_main.innerHTML = `<section class="lyc_catalog">${lyc_grid(0)}</section>${lyc_key === 'beauty' ? '<a href="coupons.html" class="lyc_beautycoupon"><b>9折 <small>折扣券</small></b><b>¥10 <small>美妆个护券</small></b><strong>去看优惠</strong></a>' : ''}<section class="lyc_stream">${lyc_columns.map(lyc_column=>`<div>${lyc_column}</div>`).join('')}</section>`;
         const lyc_catalog = lyc_main.querySelector('.lyc_catalog');
         lyc_catalog.addEventListener('click', lyc_event => {
             const lyc_button = lyc_event.target.closest('[data-group]');
@@ -70,9 +70,9 @@
             return `<h2>精选${lyc_name} <a href="${lyc_channelUrl(lyc_key)}">进入会场 ›</a></h2><div class="lyc_branddeals">${lyc_items.filter(lyc_item => lyc_item.category === lyc_name).slice(0,9).map(lyc_item => `<a href="${lyc_url(lyc_item)}"><img loading="lazy" src="${liangEscape(lyc_item.img)}" alt="${liangEscape(lyc_item.name)}"><b>${liangEscape(lyc_item.brand)}</b><span>进入专场</span></a>`).join('')}</div>`;
         }
         lyc_main.innerHTML = `<header class="lyc_festivalhero"><div><span>年度特卖大会</span><h1>限时让利<br>一件立省</h1></div><img src="img/products/product-8-1.webp" alt="运动鞋"></header><div class="lyc_topdeals">${lyc_items.slice(0,7).map(lyc_tile).join('')}</div>
-          <section class="lyc_panel lyc_benefits"><h2>超值福利中心</h2><a class="lyc_subsidy" href="frontend/coupons.html"><b>288<small>元</small></b><strong>平台补贴金 可叠万券</strong><span>查看福利</span></a><div class="lyc_vouchers">${['40元|全品类券','9折|折扣券','375元|美妆个护券','30元|护肤洗护券'].map(lyc_text=>{const [lyc_amount,lyc_label]=lyc_text.split('|');return `<a href="frontend/coupons.html"><b>${lyc_amount}</b>${lyc_label}<small>查看优惠</small></a>`;}).join('')}</div></section>
+          <section class="lyc_panel lyc_benefits"><h2>超值福利中心</h2><a class="lyc_subsidy" href="coupons.html"><b>288<small>元</small></b><strong>平台补贴金 可叠万券</strong><span>查看福利</span></a><div class="lyc_vouchers">${['40元|全品类券','9折|折扣券','375元|美妆个护券','30元|护肤洗护券'].map(lyc_text=>{const [lyc_amount,lyc_label]=lyc_text.split('|');return `<a href="coupons.html"><b>${lyc_amount}</b>${lyc_label}<small>查看优惠</small></a>`;}).join('')}</div></section>
           ${lyc_panel('限量爆款',lyc_items.slice(0,4))}<div class="lyc_panelpair">${lyc_panel('年度低价',lyc_items.slice(4,6))}${lyc_panel('年度热榜',lyc_items.slice(6,8))}</div>${lyc_panel('超级保暖馆',lyc_items.filter(lyc_item=>lyc_item.category==='男装').slice(0,4))}${lyc_panel('大牌特卖 周年精选',lyc_items.slice(9,13))}
-          <div class="lyc_featurelinks"><a href="frontend/orders.html"><span>年度账单</span><small>查看订单 ›</small></a><a href="frontend/favorites.html?view=discover"><span>穿上看看</span><small>浏览穿搭 ›</small></a></div>
+          <div class="lyc_featurelinks"><a href="orders.html"><span>年度账单</span><small>查看订单 ›</small></a><a href="favorites.html?view=discover"><span>穿上看看</span><small>浏览穿搭 ›</small></a></div>
           <section class="lyc_venues"><nav aria-label="分区会场">${lyc_areas.map((lyc_key,lyc_i)=>`<button type="button" data-venue="${lyc_key}" aria-pressed="${!lyc_i}">精选${lyc_channels[lyc_key][0]}</button>`).join('')}</nav><div class="lyc_venuebody">${lyc_area('women')}</div></section>`;
         lyc_main.querySelector('.lyc_venues nav').addEventListener('click', lyc_event=>{
             const lyc_button = lyc_event.target.closest('[data-venue]');

@@ -13,11 +13,13 @@
 
 ## 项目
 - 根目录是一套纯 HTML/CSS/JS 静态项目；主应用为 `vipshop/`（唯品会移动端商城仿站）。
+- `vipshop/` 内部按三层整理：`frontend/` 为站点根目录（全部页面、`css/`、`js/`、`data/`、`img/`），`backend/` 为 Node.js + Express + MySQL 服务（接口集中在 `backend/api.js`），`tools/`、`docs/` 为脚本与截图材料。
 - 根目录没有 package.json；无任何依赖（无 npm/构建工具链），全部为纯静态文件。
 
 ## 运行 / 调试（高价值信息）
-- 必须通过 HTTP 访问，`fetch()` 才能加载 `vipshop/data/*.json`（file:// 协议下使用 `vipshop/js/liang-mock.js` 兜底数据）。
-- 在 `vipshop/` 目录下运行：`python -m http.server 8080` 或 `npx serve .` / `npx http-server -p 8080`；也可以用 VS Code Live Server 打开 `vipshop/index.html`。
+- 必须通过 HTTP 访问，`fetch()` 才能加载 `vipshop/frontend/data/*.json`（file:// 协议下使用 `vipshop/frontend/js/liang-mock.js` 兜底数据）。
+- 纯静态预览：在 `vipshop/frontend/` 目录下运行 `python -m http.server 8080` 或 `npx serve .`，也可以用 VS Code Live Server 打开 `vipshop/frontend/index.html`。
+- 完整全栈运行：双击 `vipshop/start.bat`，或进入 `vipshop/backend` 执行 `npm ci`、`npm run db:init`、`npm start`（端口 8817）。
 - 请用移动端视口查看（如 iPhone 12 Pro）；页面在 ~420px 容器中居中显示。
 
 ## 提示词记录规则（强制）
@@ -32,10 +34,11 @@
 - 作者标识统一为 `lyc`（姓名缩写；学号缩写 0817）。
 - 课堂示例页命名：CSS 类名、id、CSS 自定义属性、JS 变量/函数一律以 `lyc_` 开头；本项目统一沿用 `lyc_0817` 作为完整前缀（如 `.lyc_0817_tab-nav`、`lyc_0817_newsTabs`、`--lyc_0817_orange`、`lyc_0817_initTabs`），同样满足"以 `lyc_` 开头"的要求；历史文档或作业中的 `wy_` 前缀一律对应改写为 `lyc_`。
 - 命名：布局类选择器以 `liang-` 前缀（如 `liang-main`、`liang-header`），变量/函数/id 以 `liang`/`Liang` 前缀。
-- CSS：以 Flexbox 为主，使用 CSS 变量，禁用 table/float 布局。全局样式在 `vipshop/css/liang.css`。
-- JS：原生 ES5+，不用框架。公共工具在 `vipshop/js/liang-common.js`（fetch 封装/Toast/购物车/返回顶部）。各页面脚本：`index.js`、`category.js`、`seckill.js`、`detail.js`、`cart.js`、`profile.js`、`settings.js`、`login.js`、`admin.js`。
-- 资源：全部本地化在 `vipshop/img/`，图标为内联/SVG 或 `vipshop/img/icons/` 本地文件，禁止外部 CDN。
-- 数据：`vipshop/data/` 下 5 个本地 JSON，通过 `fetch()` 加载；持久化用 `localStorage`（购物车/用户/管理员商品）。订单为模拟数据（无支付/物流）。
+- CSS：以 Flexbox 为主，使用 CSS 变量，禁用 table/float 布局。全局样式在 `vipshop/frontend/css/liangyucheng.css`。
+- JS：原生 ES5+，不用框架。公共工具在 `vipshop/frontend/js/liang-common.js`（fetch 封装/Toast/购物车/返回顶部）。各页面脚本：`index.js`、`category.js`、`seckill.js`、`detail.js`、`cart.js`、`profile.js`、`settings.js`、`login.js`、`admin.js`。
+- 资源：全部本地化在 `vipshop/frontend/img/`，图标为内联/SVG 或 `vipshop/frontend/img/icons/` 本地文件，禁止外部 CDN。
+- 数据：`vipshop/frontend/data/` 下 5 个本地 JSON，通过 `fetch()` 加载；持久化用 `localStorage`（购物车/用户/管理员商品）。订单为模拟数据（无支付/物流）。
+- 接口：所有 `/api` 路由集中在 `vipshop/backend/api.js`，`server.js` 只负责中间件、静态托管与启动。
 - 页面清单：9 个页面（index/category/seckill/detail/cart/profile/settings/login/admin），共 51 个商品，覆盖多个分类。
 
 ## 易错点

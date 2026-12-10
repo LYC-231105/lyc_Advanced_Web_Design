@@ -1,7 +1,7 @@
 @echo off
 chcp 65001 > nul
 cd /d "%~dp0"
-curl.exe --fail --silent --max-time 4 http://127.0.0.1:8817/frontend/index.html > nul
+curl.exe --fail --silent --max-time 4 http://127.0.0.1:8817/ai.html > nul
 if errorlevel 1 (
   echo 请先双击 start.bat 启动商城，再打开本窗口。
   pause

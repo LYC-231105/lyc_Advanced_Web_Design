@@ -15,11 +15,11 @@ var lyc_params = new URLSearchParams(location.search);
 var lyc_goodsId = parseInt(lyc_params.get("id"), 10) || 1;
 
 /* lyc_0817 · 2026-11-30 13:42:02 · gpt-6.2-astra · 评价入口 —— 携带当前商品编号。 */
-document.getElementById("liangReviewEntry").href = "frontend/index.html?id=" + lyc_goodsId;
+document.getElementById("liangReviewEntry").href = "ai.html?id=" + lyc_goodsId;
 /* lyc_0817 · 2026-11-30 18:05:00 · Claude Opus 5.5 · 导购入口 —— 携带当前商品编号直达 AI 导购标签。 */
-document.getElementById("liangAskEntry").href = "frontend/index.html?id=" + lyc_goodsId + "&tab=chat";
+document.getElementById("liangAskEntry").href = "ai.html?id=" + lyc_goodsId + "&tab=chat";
 var lyc_barChatEl = document.getElementById("liangBarChat");
-if (lyc_barChatEl) lyc_barChatEl.href = "frontend/index.html?id=" + lyc_goodsId + "&tab=chat";
+if (lyc_barChatEl) lyc_barChatEl.href = "ai.html?id=" + lyc_goodsId + "&tab=chat";
 
 /* ---------- 拉取商品数据并渲染 ---------- */
 /* lyc_0817 · 2026-12-03 15:40:00 · GPT-5（Codex） · 页内定位不增加历史记录，使顶部返回仍然回到商品列表。 */

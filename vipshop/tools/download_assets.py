@@ -10,6 +10,7 @@ from pathlib import Path
 import urllib.request
 
 ROOT = Path(__file__).resolve().parents[1]
+FRONTEND = ROOT / "frontend"
 PRODUCT_IDS = [186, 4, 162, 178, 119, 177, 83, 90, 166, 1, 85, 88, 84, 164, 91]
 EXTRA_PRODUCTS = [
     ("dummyjson", 172), ("dummyjson", 173), ("dummyjson", 174),
@@ -63,7 +64,7 @@ def main():
 
     def save(task):
         relative, url, page, title = task
-        path = ROOT / relative
+        path = FRONTEND / relative
         content = path.read_bytes() if path.exists() else download(url)
         path.parent.mkdir(parents=True, exist_ok=True)
         path.write_bytes(content)
@@ -72,7 +73,7 @@ def main():
 
     with concurrent.futures.ThreadPoolExecutor(max_workers=6) as pool:
         manifest = list(pool.map(save, tasks))
-    (ROOT / "data/image-sources.json").write_text(
+    (FRONTEND / "data/image-sources.json").write_text(
         json.dumps(manifest, ensure_ascii=False, indent=2) + "\n", encoding="utf-8")
     (ROOT / "tools/source-products.json").write_text(
         json.dumps(selected, ensure_ascii=False, indent=2) + "\n", encoding="utf-8")

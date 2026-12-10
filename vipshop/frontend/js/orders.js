@@ -21,7 +21,7 @@
         const lyc_itemHTML = lyc_items.map(lyc_item => `<a class="lyc_orderitem" href="detail.html?id=${Number(lyc_item.id)}"><img src="${liangEscape(lyc_item.img)}" alt=""><span><b>${liangEscape(lyc_item.name)}</b><small>${liangEscape(lyc_item.spec || '默认规格')} · ×${Number(lyc_item.count)}</small><em>7天无理由退换</em></span></a>`).join('');
         const lyc_shipping = lyc_kind === 'done' ? '<aside>⊙ 已签收<small>商品已送达，感谢您的选购。</small></aside>' : '';
         const lyc_units = lyc_items.reduce((lyc_sum,lyc_item)=>lyc_sum+Number(lyc_item.count),0);
-        const lyc_action = lyc_kind === 'done' ? `<a href="frontend/index.html?id=${Number(lyc_first.id)}">评价有礼</a>` : `<a href="detail.html?id=${Number(lyc_first.id)}">${lyc_kind==='cancel'?'再次购买':'商品详情'}</a>`;
+        const lyc_action = lyc_kind === 'done' ? `<a href="ai.html?id=${Number(lyc_first.id)}">评价有礼</a>` : `<a href="detail.html?id=${Number(lyc_first.id)}">${lyc_kind==='cancel'?'再次购买':'商品详情'}</a>`;
         return `<article class="lyc_ordercard"><header><b>唯品会自营 | ${liangEscape(lyc_first.brand || '品牌特卖')} ›</b><small>${liangEscape(lyc_order.status)}</small></header><p class="lyc_orderno">${lyc_order.demo?'示例订单':'订单编号'} ${liangEscape(lyc_order.id)}</p>${lyc_shipping}${lyc_itemHTML}<p class="lyc_payment">共 ${lyc_units} 件商品　<strong>${['cancel','pay'].includes(lyc_kind)?'应付':'实付'} <em>¥${lyc_money(lyc_order.total)}</em></strong></p><div class="lyc_orderactions"><button data-lyc-detail="${liangEscape(lyc_order.id)}">订单明细</button>${lyc_action}</div></article>`;
     }
     function lyc_draw() {
@@ -41,7 +41,7 @@
         if(lyc_view==='all' && lyc_filter==='再买价优') lyc_rows=lyc_rows.filter(lyc_order=>lyc_status[lyc_order.status]==='done');
         if(lyc_view==='all' && lyc_filter==='我的常购') {const lyc_freq=new Map();for(const lyc_order of lyc_all)for(const lyc_id of new Set(lyc_order.items.map(lyc_item=>lyc_item.id)))lyc_freq.set(lyc_id,(lyc_freq.get(lyc_id)||0)+1);lyc_rows=lyc_rows.filter(lyc_order=>lyc_order.items.some(lyc_item=>lyc_freq.get(lyc_item.id)>1));}
         const lyc_after = lyc_view==='service';
-        lyc_list.innerHTML = lyc_rows.length ? lyc_rows.map(lyc_card).join('') : `<div class="lyc_orderempty ${lyc_after?'lyc_after':''}"><img src="frontend/images/${lyc_after?'after-parcel':'order-parcel'}.webp" alt=""><b>${lyc_after?'没有售后申请记录':'暂无订单'}</b>${lyc_after?'':'<p>找不到订单？试试<button data-view="all">查看全部</button>或者<button data-help>查看帮助</button></p>'}</div>`;
+        lyc_list.innerHTML = lyc_rows.length ? lyc_rows.map(lyc_card).join('') : `<div class="lyc_orderempty ${lyc_after?'lyc_after':''}"><img src="img/${lyc_after?'after-parcel':'order-parcel'}.webp" alt=""><b>${lyc_after?'没有售后申请记录':'暂无订单'}</b>${lyc_after?'':'<p>找不到订单？试试<button data-view="all">查看全部</button>或者<button data-help>查看帮助</button></p>'}</div>`;
         document.querySelector('.lyc_feed').hidden = lyc_after || lyc_rows.length>0;
     }
     /* lyc_0817 · 2026-12-07 16:30:00 · GPT-6（Codex） · 状态切换、查询与订单明细 */
