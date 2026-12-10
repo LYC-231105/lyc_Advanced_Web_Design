@@ -149,6 +149,8 @@ document.getElementById("liangSheetClose").addEventListener("click", lyc_closeSh
 lyc_mask.addEventListener("click", lyc_closeSheet);
 
 document.getElementById("liangAddCart").addEventListener("click", function () {
+    /* lyc_0817 · 2026-12-10 13:52:00 · DeepSeek-V4.1-Flash · 未登录不允许加购，先回登录页 */
+    if (!LiangAuth.require("请先登录后再加入购物车")) return;
     if (!lyc_goods) return;
     var lyc_added = LiangCart.add({
         id: lyc_goods.id,
@@ -165,6 +167,8 @@ document.getElementById("liangAddCart").addEventListener("click", function () {
 });
 
 document.getElementById("liangBuyNow").addEventListener("click", function () {
+    /* lyc_0817 · 2026-12-10 13:52:00 · DeepSeek-V4.1-Flash · 未登录不允许直接购买 */
+    if (!LiangAuth.require("请先登录后再购买")) return;
     if (!lyc_goods) return;
     var lyc_added = LiangCart.add({
         id: lyc_goods.id,

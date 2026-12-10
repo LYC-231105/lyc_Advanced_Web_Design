@@ -36,11 +36,11 @@
             </div>
 
             <form id="liangLoginForm" novalidate="">
-                <!-- 手机号 -->
+                <!-- 账号（手机号或 root 管理员账号） -->
                 <div class="liang-login-field">
                     <svg class="liang-svg-icon" aria-hidden="true"><use href="#liang-icon-phone"></use></svg>
-                    <span class="liang-login-prefix">+86</span>
-                    <input type="tel" id="liangPhone" placeholder="请输入手机号" maxlength="11" data-cfg-placeholder="login.liangPhone.placeholder">
+                    <span class="liang-login-prefix" hidden>+86</span>
+                    <input type="text" id="liangPhone" placeholder="请输入手机号或 root" maxlength="32" autocomplete="username" data-cfg-placeholder="login.liangPhone.placeholder">
                 </div>
 
                 <!-- 密码 / 验证码 -->

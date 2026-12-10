@@ -17,6 +17,8 @@
     document.querySelector('.lyc_couponbody')?.addEventListener('click', lyc_event => {
         const lyc_button = lyc_event.target.closest('button');
         if (!lyc_button) return;
+        /* lyc_0817 · 2026-12-10 13:52:00 · DeepSeek-V4.1-Flash · 领券与签到属于个人数据，未登录先登录 */
+        if (typeof LiangAuth !== 'undefined' && !LiangAuth.require('请先登录后再领券')) return;
         if (lyc_button.dataset.claim) localStorage.setItem(lyc_key,JSON.stringify([...new Set([...liangReadList(lyc_key),lyc_button.dataset.claim])]));
         if (lyc_button.hasAttribute('data-sign')) localStorage.setItem('lyc_sign_day',lyc_today());
         lyc_refresh();

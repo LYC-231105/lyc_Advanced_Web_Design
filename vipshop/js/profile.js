@@ -10,8 +10,11 @@ liangCurrentUser().then(function(lyc_user){
 if (lyc_user) {
     document.getElementById("liangNickname").textContent = lyc_user.nickname || "唯品会用户";
     var lyc_phone = lyc_user.phone || "";
+    /* lyc_0817 · 2026-12-10 13:40:00 · DeepSeek-V4.1-Flash · root 是管理员账号，不按手机号掩码显示 */
     document.getElementById("liangUserPhone").textContent =
-        lyc_phone ? "手机号：" + lyc_phone.slice(0, 3) + "****" + lyc_phone.slice(7) : "欢迎回来~";
+        !lyc_phone ? "欢迎回来~"
+            : lyc_phone === "root" ? "管理员账号：root"
+            : "手机号：" + lyc_phone.slice(0, 3) + "****" + lyc_phone.slice(7);
     var lyc_levelEl = document.getElementById("liangLevel");
     lyc_levelEl.setAttribute("aria-label", "个人资料");
     lyc_levelEl.href = "settings.html?edit=profile";

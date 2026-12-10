@@ -242,6 +242,8 @@ lyc_checkAllEl.addEventListener("change", function () {
 
 /* ---------- 去结算 ---------- */
 lyc_settleEl.addEventListener("click", function () {
+    /* lyc_0817 · 2026-12-10 13:52:00 · DeepSeek-V4.1-Flash · 结算必须已登录（页面守卫之外再兜一层） */
+    if (typeof LiangAuth !== 'undefined' && !LiangAuth.require("请先登录后再结算")) return;
     if (LiangCart.read().length === 0) {
         liangToast("购物车是空的，先去逛逛吧");
         return;

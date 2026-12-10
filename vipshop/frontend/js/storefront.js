@@ -17,6 +17,8 @@
             lyc_save.lastElementChild.textContent = lyc_on ? '已收藏' : '收藏';
         }
         lyc_save.addEventListener('click', () => {
+            /* lyc_0817 · 2026-12-10 13:52:00 · DeepSeek-V4.1-Flash · 商品收藏属于个人数据，未登录先登录 */
+            if (typeof LiangAuth !== 'undefined' && !LiangAuth.require('请先登录后再收藏')) return;
             const lyc_ids = lyc_saved(lyc_favoritesKey);
             lyc_remember(lyc_favoritesKey, lyc_ids.includes(lyc_id) ? lyc_ids.filter(lyc_item => lyc_item !== lyc_id) : [lyc_id, ...lyc_ids]);
             lyc_updateButton();
@@ -89,11 +91,15 @@
         if (!lyc_btn) return;
         if ('lycFollowed' in lyc_btn.dataset) { lyc_onlySubscribed = !lyc_onlySubscribed; lyc_brands(); return; }
         if ('lycBrand' in lyc_btn.dataset) {
+            /* lyc_0817 · 2026-12-10 13:52:00 · DeepSeek-V4.1-Flash · 品牌订阅属于个人数据，未登录先登录 */
+            if (typeof LiangAuth !== 'undefined' && !LiangAuth.require('请先登录后再订阅品牌')) return;
             const lyc_name = lyc_btn.dataset.lycBrand, lyc_list = liangReadList(lyc_brandsKey);
             localStorage.setItem(lyc_brandsKey, JSON.stringify(lyc_list.includes(lyc_name) ? lyc_list.filter(lyc_old => lyc_old !== lyc_name) : [...lyc_list, lyc_name]));
             lyc_brands();
         }
         if ('lycLook' in lyc_btn.dataset) {
+            /* lyc_0817 · 2026-12-10 13:52:00 · DeepSeek-V4.1-Flash · 穿搭收藏属于个人数据，未登录先登录 */
+            if (typeof LiangAuth !== 'undefined' && !LiangAuth.require('请先登录后再收藏穿搭')) return;
             const lyc_i = Number(lyc_btn.dataset.lycLook), lyc_ids = lyc_saved(lyc_looksKey);
             lyc_remember(lyc_looksKey, lyc_ids.includes(lyc_i) ? lyc_ids.filter(lyc_old => lyc_old !== lyc_i) : [lyc_i,...lyc_ids]);
             lyc_outfits();

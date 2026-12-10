@@ -80,6 +80,8 @@ async function liangChatLoad(){
 /* lyc_0817 · 2026-11-30 18:05:00 · Claude Opus 5.5 · 流式导购发送 —— 解析 SSE 思考片段与回答片段并支持停止生成。 */
 async function liangChatSend(lyc_rawText,lyc_statusHint){
   if(liangChatState.controller)return;
+  /* lyc_0817 · 2026-12-10 13:52:00 · DeepSeek-V4.1-Flash · AI 导购按会话保存记录，未登录先登录 */
+  if(typeof LiangAuth!=='undefined' && !LiangAuth.require('请先登录后再向 AI 导购提问'))return;
   const lyc_q=(lyc_rawText==null?liangEl('Ask').value:lyc_rawText).trim();
   if(!lyc_q){liangAskStatus('请输入想咨询的商品问题');return;}
   const lyc_productId=Number(liangEl('Product').value);

@@ -77,7 +77,7 @@ function lyc_install(lyc_app){
   if(lyc_soft&&!Object.hasOwn(lyc_entities,lyc_req.params.entity||''))return lyc_next();
   return lyc_wrap(async(lyc_rq,lyc_rs)=>{const lyc_data=await lyc_fn(lyc_rq,lyc_rs);lyc_rs.set('Cache-Control','no-store').json({code:0,message:'成功',msg:'成功',data: lyc_data});})(lyc_req,lyc_res,lyc_next);
  });
- lyc_app.get('/admin.html',lyc_wrap(async(lyc_req,lyc_res,lyc_next)=>{lyc_res.set('Cache-Control','no-store');const lyc_u=await lyc_identity(lyc_req);if(!lyc_u)return lyc_res.redirect('/login.html?next=admin');if(lyc_u.role!=='admin')return lyc_res.status(403).send('需要管理员权限。<a href="/login.html?next=admin">切换账号</a>');lyc_next();}));
+ lyc_app.get('/admin.html',lyc_wrap(async(lyc_req,lyc_res,lyc_next)=>{lyc_res.set('Cache-Control','no-store');const lyc_u=await lyc_identity(lyc_req);if(!lyc_u)return lyc_res.redirect('/login.html?next=admin.html');if(lyc_u.role!=='admin')return lyc_res.status(403).send('需要管理员权限。<a href="/login.html">切换账号</a>');lyc_next();}));
  lyc_app.use('/api/admin',lyc_wrap(async(lyc_req,lyc_res,lyc_next)=>{await lyc_requireAdmin(lyc_req);lyc_next();}));
  lyc_api('get','shop/search',lyc_req=>lyc_list('products',lyc_req.query,true));
  lyc_api('get','shop/products/:id',lyc_req=>lyc_byId(lyc_req.params.id));
@@ -88,10 +88,13 @@ function lyc_install(lyc_app){
  lyc_api('put','admin/:entity/:id',lyc_req=>lyc_save(lyc_req.params.entity,lyc_integer(lyc_req.params.id,1,4294967295),lyc_req.body),true);
  lyc_api('delete','admin/:entity/:id',async lyc_req=>{const lyc_r=await lyc_rows('DELETE FROM '+lyc_entity(lyc_req.params.entity).table+' WHERE id=?',[lyc_integer(lyc_req.params.id,1,4294967295)]);if(!lyc_r.affectedRows)throw lyc_err(404,'记录不存在');return null;},true);
  for(const lyc_mode of ['login','register'])lyc_api('post','auth/'+lyc_mode,async(lyc_req,lyc_res)=>{
-  const {phone: lyc_phone,password: lyc_password}=lyc_req.body||{};if(typeof lyc_phone!=='string'||!/^1[3-9]\d{9}$/.test(lyc_phone)||typeof lyc_password!=='string'||lyc_password.length<6||lyc_password.length>64)throw lyc_err(400,'请输入有效手机号及6至64位密码');
+  const {phone: lyc_phone,password: lyc_password}=lyc_req.body||{};
+  /* lyc_0817 · 2026-12-10 13:40:00 · DeepSeek-V4.1-Flash · 账号规则 —— 普通用户用 11 位手机号；root 为唯一管理员账号，只走登录、不开放注册。 */
+  const lyc_valid=typeof lyc_phone==='string'&&(lyc_phone==='root'||/^1[3-9]\d{9}$/.test(lyc_phone));
+  if(!lyc_valid||typeof lyc_password!=='string'||lyc_password.length<6||lyc_password.length>64)throw lyc_err(400,'请输入有效账号及6至64位密码');
   let lyc_user;
-  if(lyc_mode==='register'){const lyc_salt=lyc_crypto.randomBytes(16).toString('hex'),lyc_hash=(await lyc_scrypt(lyc_password,lyc_salt,64)).toString('hex');const lyc_r=await lyc_rows('INSERT INTO liang_shop_user(phone,salt,password_hash) VALUES (?,?,?)',[lyc_phone,lyc_salt,lyc_hash]);lyc_user={id:lyc_r.insertId,phone: lyc_phone,role:'user'};}
-  else {const [lyc_u]=await lyc_rows('SELECT * FROM liang_shop_user WHERE phone=?',[lyc_phone]);const lyc_hash=await lyc_scrypt(lyc_password,lyc_u?.salt||'unregistered',64);if(!lyc_u||!lyc_crypto.timingSafeEqual(lyc_hash,Buffer.from(lyc_u.password_hash,'hex')))throw lyc_err(401,'手机号或密码不正确');lyc_user={id:lyc_u.id,phone: lyc_phone,role:lyc_u.role};}
+  if(lyc_mode==='register'){if(lyc_phone==='root')throw lyc_err(403,'root 为系统管理员保留账号，不可注册');const lyc_salt=lyc_crypto.randomBytes(16).toString('hex'),lyc_hash=(await lyc_scrypt(lyc_password,lyc_salt,64)).toString('hex');const lyc_r=await lyc_rows('INSERT INTO liang_shop_user(phone,salt,password_hash) VALUES (?,?,?)',[lyc_phone,lyc_salt,lyc_hash]);lyc_user={id:lyc_r.insertId,phone: lyc_phone,role:'user'};}
+  else {const [lyc_u]=await lyc_rows('SELECT * FROM liang_shop_user WHERE phone=?',[lyc_phone]);const lyc_hash=await lyc_scrypt(lyc_password,lyc_u?.salt||'unregistered',64);if(!lyc_u||!lyc_crypto.timingSafeEqual(lyc_hash,Buffer.from(lyc_u.password_hash,'hex')))throw lyc_err(401,'账号或密码不正确');lyc_user={id:lyc_u.id,phone: lyc_phone,role:lyc_u.role};}
   const lyc_token=lyc_crypto.randomBytes(32).toString('hex');await lyc_rows('INSERT INTO liang_shop_session VALUES (?,?,DATE_ADD(NOW(),INTERVAL 7 DAY))',[lyc_digest(lyc_token),lyc_user.id]);lyc_res.cookie('liang_session',lyc_token,{httpOnly:true,sameSite:'strict',secure:lyc_req.secure,maxAge:604800000});return {token: lyc_token,user: lyc_user};
  });
  lyc_api('get','auth/me',async lyc_req=>{const lyc_u=await lyc_identity(lyc_req);if(!lyc_u)throw lyc_err(401,'请先登录');return lyc_u;});

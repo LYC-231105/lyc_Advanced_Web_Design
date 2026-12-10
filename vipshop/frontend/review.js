@@ -108,6 +108,8 @@ async function liangHistory(){
 /* lyc_0817 · 2026-11-30 18:05:00 · Claude Opus 5.5 · 发送、转导购与取消 —— 提问自动转 AI 导购，计时与 60 秒前端超时保护。 */
 liangEl('Form').onsubmit=async lyc_e=>{
  lyc_e.preventDefault();if(liangState.controller)return;
+ /* lyc_0817 · 2026-12-10 13:52:00 · DeepSeek-V4.1-Flash · AI 分析按会话记账，未登录先登录 */
+ if(typeof LiangAuth!=='undefined' && !LiangAuth.require('请先登录后再使用 AI 评价分析'))return;
  const lyc_content=liangEl('Content').value.trim(),lyc_productId=Number(liangEl('Product').value);
  if(!lyc_content){liangStatus('请输入评价原文');return;}
  if(/[?？]\s*$/.test(lyc_content) || /(多少钱|什么价|怎么样|好不好|能不能|可以吗|有没有|吗$)/.test(lyc_content)){

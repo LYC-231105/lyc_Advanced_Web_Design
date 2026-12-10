@@ -301,7 +301,43 @@ var LiangStaticApi = (function () {
     };
 })();
 
-/* lyc_0817 · 2026-12-03 16:00:00 · GPT-5 Codex · JSON 请求与鉴权：仅向本站接口发送会话，匿名浏览不强制登录。 */
+/* lyc_0817 · 2026-12-10 13:50:00 · DeepSeek-V4.1-Flash · 登录守卫 —— 浏览页保持开放，凡是涉及个人数据与写操作的地方一律先要求登录。
+ * 守卫分三档：guardPage 进页即拦截；require 在动作发生前拦截；loginURL 负责回跳到来源页。 */
+var LiangAuth = {
+    /* 当前用户（localStorage 缓存，登录成功由 liangCurrentUser 写入） */
+    user: function () { return LiangUser.read(); },
+    isLogged: function () { return !!LiangUser.read(); },
+    /* 登录页地址：frontend/ 下的页面要退回上一级，next 用「仓库内相对路径」保证根目录的登录页也能正确回跳 */
+    loginURL: function () {
+        var lyc_inFrontend = location.pathname.indexOf('/frontend/') > -1;
+        var lyc_file = location.pathname.split('/').pop() || 'index.html';
+        var lyc_here = (lyc_inFrontend ? 'frontend/' : '') + lyc_file + location.search;
+        return (lyc_inFrontend ? '../' : '') + 'login.html?next=' + encodeURIComponent(lyc_here);
+    },
+    /* 动作拦截：返回 false 表示已拦下，调用方应直接 return */
+    require: function (lyc_reason) {
+        if (this.isLogged()) return true;
+        liangToast(lyc_reason || '请先登录后再操作');
+        setTimeout(function () { location.assign(LiangAuth.loginURL()); }, 700);
+        return false;
+    },
+    /* 进页拦截：未登录直接替换当前地址，避免先渲染出个人数据再跳走 */
+    guardPage: function () {
+        if (this.isLogged()) return true;
+        location.replace(this.loginURL());
+        return false;
+    }
+};
+
+/* 这些页面的全部内容都属于「已登录用户」，一进来就拦 */
+(function () {
+    var lyc_private = ['cart.html', 'profile.html', 'settings.html', 'messages.html', 'orders.html', 'favorites.html'];
+    var lyc_name = location.pathname.split('/').pop() || 'index.html';
+    if (lyc_private.indexOf(lyc_name) > -1 && !LiangAuth.isLogged()) location.replace(LiangAuth.loginURL());
+})();
+
+
+/* lyc_0817 · 2026-12-03 16:00:00 · GPT-5 Codex · JSON 请求与鉴权：向本站接口发送会话，读接口对匿名开放，写接口由页面守卫拦截。 */
 async function liangAPI(lyc_path, lyc_method, lyc_body) {
     const lyc_token=sessionStorage.getItem('liang_token'),lyc_headers={'Content-Type':'application/json'};
     if(lyc_token) lyc_headers.Authorization='Bearer '+lyc_token;
@@ -325,7 +361,8 @@ async function liangAPI(lyc_path, lyc_method, lyc_body) {
 async function liangCurrentUser(){
     try {const lyc_account=await liangAPI('auth/me');let profile={};
         try {profile=JSON.parse(localStorage.getItem('liang_profile_'+lyc_account.phone))||{};}catch(lyc_e){}
-        const lyc_user=Object.assign({nickname:'用户'+lyc_account.phone.slice(-4)},profile,lyc_account);LiangUser.write(lyc_user);return lyc_user;
+        /* lyc_0817 · 2026-12-10 13:40:00 · DeepSeek-V4.1-Flash · root 显示为管理员，其余按手机号后四位 */
+        const lyc_user=Object.assign({nickname: lyc_account.phone==='root' ? '管理员' : '用户'+lyc_account.phone.slice(-4)},profile,lyc_account);LiangUser.write(lyc_user);return lyc_user;
     } catch(lyc_e){if(lyc_e.status!==401)liangToast('无法读取登录状态');return null;}
 }
 
@@ -408,4 +445,6 @@ document.addEventListener("DOMContentLoaded", function () {
     liangInitBacktop();
     liangInitHeaderBack();
     liangInitQuickNavigation();
+    /* lyc_0817 · 2026-12-10 13:52:00 · DeepSeek-V4.1-Flash · 会话兜底 —— 有令牌却没有用户缓存时补齐，避免守卫误判为未登录 */
+    if (sessionStorage.getItem('liang_token') && !LiangUser.read()) liangCurrentUser();
 });

@@ -1505,9 +1505,9 @@
       "hint": "login → form#liangLoginForm > label.liang-login-agree > span"
     },
     "login.liangPhone.placeholder": {
-      "label": "占位符：请输入手机号",
+      "label": "占位符：请输入手机号或 root",
       "kind": "placeholder",
-      "value": "请输入手机号",
+      "value": "请输入手机号或 root",
       "hint": "login.html → #liangPhone"
     },
     "login.liangPwd.placeholder": {
