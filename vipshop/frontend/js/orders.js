@@ -1,10 +1,11 @@
 /* 梁钰承 lyc_0817 · 24001010817 · 2026-12-07 16:30:00 · GPT-6（Codex） · 订单中心 */
+await lyc_ready;
 (() => {
     const lyc_tabs = {all:'全部',pay:'待付款',ship:'待收货',done:'已完成',service:'退换/售后',cancel:'已取消'};
     const lyc_query = new URLSearchParams(location.search);
     let lyc_view = lyc_query.get('view') || 'all';
     if (!(Object.hasOwn(lyc_tabs,lyc_view) || lyc_view === 'review')) lyc_view = 'all';
-    let lyc_demo = [], lyc_filter = '', lyc_service = '处理中', lyc_notify = true;
+    let lyc_filter = '', lyc_service = '处理中', lyc_notify = true;
     const lyc_list = document.querySelector('#lyc_list'), lyc_opts = document.querySelector('#lyc_options');
     const lyc_search = document.querySelector('#lyc_search'), lyc_dialog = document.querySelector('#lyc_dialog');
     const lyc_status = {待付款:'pay',待收货:'ship',待评价:'done',已完成:'done',已签收:'done',已取消:'cancel',退款完成:'cancel',退换售后:'service'};
@@ -13,7 +14,7 @@
         lyc_dialog.querySelector('p').textContent = lyc_text;
         lyc_dialog.showModal();
     }
-    const lyc_orders = () => [...liangReadList('liang_orders'), ...lyc_demo];
+    const lyc_orders = () => liangReadList('liang_orders');
     const lyc_money = lyc_value => Number(lyc_value || 0).toFixed(2);
     function lyc_card(lyc_order) {
         const lyc_items = lyc_order.items || [], lyc_first = lyc_items[0] || {};
@@ -51,7 +52,7 @@
         else if(lyc_btn.dataset.filter)lyc_filter=lyc_filter===lyc_btn.dataset.filter?'':lyc_btn.dataset.filter;
         else if(lyc_btn.dataset.service)lyc_service=lyc_btn.dataset.service;
         else if(lyc_btn.hasAttribute('data-dismiss'))lyc_notify=false;
-        else if(lyc_btn.id==='lyc_bill'){const lyc_paid=liangReadList('liang_orders').filter(lyc_order=>['done','ship'].includes(lyc_status[lyc_order.status]));lyc_info('我的账单',`本机模拟订单实付合计 ¥${lyc_money(lyc_paid.reduce((lyc_sum,lyc_order)=>lyc_sum+Number(lyc_order.total),0))}`);return;}
+        else if(lyc_btn.id==='lyc_bill'){const lyc_paid=liangReadList('liang_orders').filter(lyc_order=>['done','ship'].includes(lyc_status[lyc_order.status]));lyc_info('我的账单',`模拟订单实付合计 ¥${lyc_money(lyc_paid.reduce((lyc_sum,lyc_order)=>lyc_sum+Number(lyc_order.total),0))}`);return;}
         else if(lyc_btn.id==='lyc_tools'||lyc_btn.hasAttribute('data-help')){lyc_info('订单帮助','输入订单号、品牌或商品名称可搜索。购物车模拟结算后，可在待收货中查看订单。');return;}
         else if(lyc_btn.dataset.lycDetail){const lyc_order=lyc_orders().find(lyc_row=>String(lyc_row.id)===lyc_btn.dataset.lycDetail);if(lyc_order)lyc_info('订单明细',`${lyc_order.status} · ${lyc_order.createdAt || '课程示例'} · 合计 ¥${lyc_money(lyc_order.total)}`);return;}
         else return;
@@ -60,8 +61,4 @@
     lyc_search.addEventListener('input',lyc_draw);
     window.addEventListener('pageshow',lyc_draw);
     lyc_draw();
-    /* lyc_0817 · 2026-12-07 16:30:00 · GPT-6（Codex） · 用商品接口生成清楚标识的展示订单 */
-    liangFetchJSON('data/products.json').then(({data:lyc_goods})=>{
-        lyc_demo=lyc_goods.slice(4,8).map((lyc_item,lyc_i)=>({id:`DEMO-${1001+lyc_i}`,demo:true,status:['已签收','已完成','已取消','退款完成'][lyc_i],total:lyc_item.price,items:[{...lyc_item,count:1,spec:lyc_item.specs?.[0]}]}));lyc_draw();
-    }).catch(lyc_error=>console.error('订单示例商品加载失败',lyc_error));
 })();

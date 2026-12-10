@@ -16,7 +16,7 @@
         <header class="lyc_head"><div class="liang-header-top"><h1>购物车</h1><a class="lyc_end" href="index.html#liangSearchInput" aria-label="搜索商品"><img class="lyc_icon" src="img/icons/search.svg" alt=""></a><a href="coupons.html">优惠券</a><button class="lyc_compare" type="button" id="lyc_compare">对比</button><button type="button" id="lyc_manage" aria-pressed="false">管理</button></div><a id="lyc_delivery" href="settings.html?edit=address">配送至：选择收货地址 ﹀</a></header>
 
         <main class="liang-main" style="padding-bottom:calc(165px + var(--liang-safe-bottom))">
-            <a class="lyc_cartvip" href="profile.html">超级VIP 超V年卡限时直降，再送好券 <b>立即查看</b></a><div class="lyc_cartfilters"><a href="seckill.html">ϟ 限量爆款</a><a href="coupons.html">▣ 平台补贴金</a><button type="button" id="lyc_sort">↓ 降价</button><button type="button" class="lyc_stock" id="lyc_stock" aria-pressed="false">库存</button><button type="button" id="lyc_filter" aria-pressed="false">筛选</button></div><div class="lyc_cartsearch" hidden><label>筛选商品 <input type="search" id="lyc_cart_query" placeholder="输入店铺或商品名"></label></div><!-- 满 88 元免邮提示条（购物车非空时显示） -->
+            <a class="lyc_cartvip" href="profile.html" data-cfg-leading="cart.offer1"><!--lyc:文案--><b data-cfg-leading="cart.offer2"><!--lyc:文案--></b></a><div class="lyc_cartfilters"><a href="seckill.html">ϟ 限量爆款</a><a href="coupons.html">▣ 平台补贴金</a><button type="button" id="lyc_sort">↓ 降价</button><button type="button" class="lyc_stock" id="lyc_stock" aria-pressed="false">库存</button><button type="button" id="lyc_filter" aria-pressed="false">筛选</button></div><div class="lyc_cartsearch" hidden><label>筛选商品 <input type="search" id="lyc_cart_query" placeholder="输入店铺或商品名"></label></div><!-- 满 88 元免邮提示条（购物车非空时显示） -->
             <div class="lyc_cart_offer" id="lyc_cart_offer" hidden><span id="lyc_offer_summary"></span><a href="coupons.html">去看看</a></div>
             <!-- 购物车列表：JS 效果 全选/合计/增减/删除 -->
             <ul class="liang-cart-list" id="liangCartList"></ul>
@@ -45,9 +45,9 @@
     </div>
 
     <script src="js/liang-icons.js"></script>
-    <script src="js/liang-mock.js"></script>
-    <script src="js/liang-common.js"></script>
-    <script src="js/cart.js"></script>
+    
+    <script src="js/session-common.js"></script><script src="js/liang-common.js"></script>
+    <script type="module" src="js/cart.js"></script>
 
 
-<script src="js/storefront.js"></script></body></html>
+<script type="module" src="js/storefront.js"></script></body></html>

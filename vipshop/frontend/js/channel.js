@@ -1,12 +1,6 @@
 /* 姓名：【lyc】 | 学号：【24001010817】 | 时间：2026-12-07 | 大模型：GPT-6（Codex） */
-(() => {
-    const lyc_channels = {
-        shoes: ['鞋包', '女鞋 男鞋 女包 双肩包'],
-        beauty: ['美妆', '面部护肤 彩妆香水 国际美妆', '男士护肤 洗面奶 面膜 爽肤水 乳液 护肤套装 香水 面霜 口红 防晒霜 润唇膏 粉底液 卸妆 水乳套装 眼霜 精华液 定妆 眉笔 底妆 化妆工具', [[1,2,3,4,7,9,13,14,15],[6,8,10,11,12,16,17,18,19],[0,5,6,8,13]]],
-        sport: ['运动', '女士运动 男士运动 儿童运动 户外出行', '运动休闲鞋 运动休闲裤 运动鞋 男士运动裤 运动卫衣 户外雪地靴 运动长裤 跑步鞋 户外服 户外鞋 运动T恤 运动裤 减震鞋 运动功能袜 板鞋 篮球鞋 运动帽 跑鞋 瑜伽服 抓绒衣', [[0,1,7,12,18],[2,3,4,6,10,15],[0,2,4,7,14],[5,8,9,13,16,19]]],
-        men: ['男装', '上装 下装 居家内搭', '卫衣 裤子 上衣 外套 羽绒服 牛仔裤 加绒卫衣 休闲裤 毛衣 棉衣 正装 T恤 运动卫衣 直筒裤 速干裤 爸爸装 针织衫 长袖T恤 羊毛衫 工装裤', [[0,2,3,4,6,8,9,12,16],[1,5,7,13,14,19],[11,16,17,18]]],
-        women: ['女装', '上装 下装 裙装 内搭', '休闲裤 羽绒服 运动裤 打底衫 长袖上衣 毛衣 直筒裤 中长款羽绒 外套 牛仔裤 设计感上衣 羊毛衫 阔腿裤 短款羽绒 针织衫 女式棉衣 大码女装 连衣裙 马甲 秋冬外套', [[1,4,5,7,8,10,13,15,19],[0,2,6,9,12],[17],[3,11,14,18]]]
-    };
+(async () => {
+    const [lyc_channels]=await Promise.all([liangAPI('shop/channels'),LiangContent.loaded]);
     const lyc_key = new URLSearchParams(location.search).get('tab') || 'festival';
     const lyc_config = Object.hasOwn(lyc_channels, lyc_key) ? lyc_channels[lyc_key] : null;
     const lyc_title = lyc_config ? lyc_config[0] : '大会';
@@ -46,7 +40,7 @@
         const lyc_poster = lyc_local.length > 0 && !['women','shoes'].includes(lyc_key);
         const lyc_columns = [lyc_poster ? `<a class="lyc_poster" href="${lyc_categoryUrl(lyc_title)}"><img src="${liangEscape(lyc_local[0].img)}" alt=""><span>${lyc_title}精选</span><strong>品牌特卖专场</strong></a>` : '',''];
         lyc_local.forEach((lyc_item, lyc_i) => { lyc_columns[(lyc_i + Number(lyc_poster))%2] += lyc_product(lyc_item, lyc_i); });
-        lyc_main.innerHTML = `<section class="lyc_catalog">${lyc_grid(0)}</section>${lyc_key === 'beauty' ? '<a href="coupons.html" class="lyc_beautycoupon"><b>9折 <small>折扣券</small></b><b>¥10 <small>美妆个护券</small></b><strong>去看优惠</strong></a>' : ''}<section class="lyc_stream">${lyc_columns.map(lyc_column=>`<div>${lyc_column}</div>`).join('')}</section>`;
+        lyc_main.innerHTML = `<section class="lyc_catalog">${lyc_grid(0)}</section>${lyc_key === 'beauty' ? `<a href="coupons.html" class="lyc_beautycoupon"><b>${liangEscape(LiangContent.get('channel.beautyDiscount'))} <small>折扣券</small></b><b>${liangEscape(LiangContent.get('channel.beautyAmount'))} <small>美妆个护券</small></b><strong>去看优惠</strong></a>` : ''}<section class="lyc_stream">${lyc_columns.map(lyc_column=>`<div>${lyc_column}</div>`).join('')}</section>`;
         const lyc_catalog = lyc_main.querySelector('.lyc_catalog');
         lyc_catalog.addEventListener('click', lyc_event => {
             const lyc_button = lyc_event.target.closest('[data-group]');
@@ -69,8 +63,8 @@
             const lyc_name = lyc_channels[lyc_key][0];
             return `<h2>精选${lyc_name} <a href="${lyc_channelUrl(lyc_key)}">进入会场 ›</a></h2><div class="lyc_branddeals">${lyc_items.filter(lyc_item => lyc_item.category === lyc_name).slice(0,9).map(lyc_item => `<a href="${lyc_url(lyc_item)}"><img loading="lazy" src="${liangEscape(lyc_item.img)}" alt="${liangEscape(lyc_item.name)}"><b>${liangEscape(lyc_item.brand)}</b><span>进入专场</span></a>`).join('')}</div>`;
         }
-        lyc_main.innerHTML = `<header class="lyc_festivalhero"><div><span>年度特卖大会</span><h1>限时让利<br>一件立省</h1></div><img src="img/products/product-8-1.webp" alt="运动鞋"></header><div class="lyc_topdeals">${lyc_items.slice(0,7).map(lyc_tile).join('')}</div>
-          <section class="lyc_panel lyc_benefits"><h2>超值福利中心</h2><a class="lyc_subsidy" href="coupons.html"><b>288<small>元</small></b><strong>平台补贴金 可叠万券</strong><span>查看福利</span></a><div class="lyc_vouchers">${['40元|全品类券','9折|折扣券','375元|美妆个护券','30元|护肤洗护券'].map(lyc_text=>{const [lyc_amount,lyc_label]=lyc_text.split('|');return `<a href="coupons.html"><b>${lyc_amount}</b>${lyc_label}<small>查看优惠</small></a>`;}).join('')}</div></section>
+        lyc_main.innerHTML = `<header class="lyc_festivalhero"><div><span>年度特卖大会</span><h1>限时让利<br>一件立省</h1></div><img src="${liangEscape(LiangContent.get('channel.hero'))}" alt="运动鞋"></header><div class="lyc_topdeals">${lyc_items.slice(0,7).map(lyc_tile).join('')}</div>
+          <section class="lyc_panel lyc_benefits"><h2>超值福利中心</h2><a class="lyc_subsidy" href="coupons.html"><b>${liangEscape(LiangContent.get('channel.subsidy'))}<small>元</small></b><strong>平台补贴金 可叠万券</strong><span>查看福利</span></a><div class="lyc_vouchers">${[0,1,2,3].map(lyc_i=>liangEscape(LiangContent.get('channel.voucher'+lyc_i))).map(lyc_text=>{const [lyc_amount,lyc_label]=lyc_text.split('|');return `<a href="coupons.html"><b>${lyc_amount}</b>${lyc_label}<small>查看优惠</small></a>`;}).join('')}</div></section>
           ${lyc_panel('限量爆款',lyc_items.slice(0,4))}<div class="lyc_panelpair">${lyc_panel('年度低价',lyc_items.slice(4,6))}${lyc_panel('年度热榜',lyc_items.slice(6,8))}</div>${lyc_panel('超级保暖馆',lyc_items.filter(lyc_item=>lyc_item.category==='男装').slice(0,4))}${lyc_panel('大牌特卖 周年精选',lyc_items.slice(9,13))}
           <div class="lyc_featurelinks"><a href="orders.html"><span>年度账单</span><small>查看订单 ›</small></a><a href="favorites.html?view=discover"><span>穿上看看</span><small>浏览穿搭 ›</small></a></div>
           <section class="lyc_venues"><nav aria-label="分区会场">${lyc_areas.map((lyc_key,lyc_i)=>`<button type="button" data-venue="${lyc_key}" aria-pressed="${!lyc_i}">精选${lyc_channels[lyc_key][0]}</button>`).join('')}</nav><div class="lyc_venuebody">${lyc_area('women')}</div></section>`;
@@ -81,7 +75,7 @@
             lyc_main.querySelector('.lyc_venuebody').innerHTML=lyc_area(lyc_button.dataset.venue);
         });
     }
-    liangFetchJSON('data/products.json').then(lyc_result => {
-        if (lyc_config) lyc_renderCategory(lyc_result.data); else lyc_renderFestival(lyc_result.data);
+    liangAPI('shop/products').then(lyc_result => {
+        if (lyc_config) lyc_renderCategory(lyc_result); else lyc_renderFestival(lyc_result);
     }).catch(lyc_error => { console.error('频道加载失败', lyc_error); lyc_main.textContent = '商品加载失败，请刷新重试。'; });
-})();
+})().catch(lyc_error=>{document.getElementById('lyc_channel_body').textContent=lyc_error.message;});

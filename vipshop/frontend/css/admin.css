@@ -1,0 +1,57 @@
+/* 姓名：【lyc】 | 学号：【24001010817】 | 时间：2026-12-10 | 大模型：GPT-6（Codex） */
+.lyc_admin {min-width: 960px; background: #f5f5f8;}
+.lyc_admin .liang-app {max-width: none; box-shadow: none; background: inherit;}
+.lyc_admin .liang-header-top, .lyc_admin .liang-main {width: min(100% - 64px, 1344px); margin: auto;}
+.lyc_admin .liang-header-top {height: 60px;}
+.lyc_admin .liang-header-title {font-size: 21px;}
+.lyc_admin .liang-main {padding-top: 22px;}
+.lyc_admin .liang-admin-stat, .lyc_admin .liang-dash, .lyc_admin .liang-admin-table {border: 1px solid #e5e4eb; border-radius: 12px;}
+.lyc_admin .liang-dash {display: grid; grid-template-columns: repeat(2, minmax(0,1fr)); gap: 12px 32px; padding: 18px 24px;}
+.lyc_admin .liang-dash-head {grid-column: 1 / -1;}
+.lyc_admin .liang-dash h2 {font-size: 18px;}
+.lyc_admin .liang-chart-box h3, .lyc_admin .liang-dash-head span {font-size: 13px;}
+.lyc_admin .liang-admin-tabs {margin-top: 18px;}
+.lyc_admin .liang-admin-tabs button {height: 40px; font-size: 15px; border-radius: 8px;}
+.lyc_admin .liang-admin-toolbar input {flex: 0 1 420px;}
+.lyc_admin .liang-admin-row {min-height: 52px; padding-inline: 18px;}
+.lyc_admin .liang-admin-stock, .lyc_admin .liang-admin-price {min-width: 100px;}
+.lyc_admin .liang-admin-act {min-width: 120px;}
+.lyc_admin .liang-sheet {bottom: auto; top: 50%; max-width: 620px; padding: 24px; border-radius: 14px; transform: translate(-50%,-50%);}
+.lyc_admin .liang-sheet-mask {max-width: none; width: 100%;}
+.lyc_admin .liang-content-form {max-height: none;}
+.lyc_admin [hidden] {display: none !important;}
+
+/* lyc_0817 · 2026-12-10 17:20:05 · GPT-6（Codex） · 桌面工作台与独立商家登录页 */
+.lyc_admin .liang-header {background:#292337; color:white;}
+.lyc_admin .liang-header-title {text-align:left; position:static; flex:1;}
+.lyc_identity {margin-right:18px; font-size:14px;}
+.lyc_logout {border:1px solid #797184; background:transparent; color:white; padding:7px 16px; border-radius:6px; cursor:pointer;}
+.lyc_workspace {display:flex; align-items:flex-start; gap:20px; max-width:1440px; margin:auto; padding:24px;}
+.lyc_workspace .liang-main {flex:1; min-width:0; width:auto; margin:0; padding-top:0;}
+.lyc_sidebar {width:186px; flex:none; align-self:flex-start; max-height:100%; overflow-y:auto; background:white; border:1px solid #e5e4eb; border-radius:12px; padding:16px;}
+.lyc_sidebar h2 {font-size:14px; color:#655d70; margin:0 0 12px;}
+.lyc_sidebar .liang-admin-tabs {display:flex; flex-direction:column; padding:0; margin:0; gap:4px;}
+.lyc_sidebar .liang-admin-tabs button {flex:none; text-align:left; padding:0 14px; border:0; cursor:pointer;}
+.lyc_sidebar .liang-admin-tabs button.liang-on {background:#fbe8f2; color:#9e0051;}
+.lyc_login_page {min-height:100vh; display:grid; place-items:center; background:#f5f5f8; color:#292337; font-family:Inter,"Microsoft YaHei",sans-serif; margin:0;}
+.lyc_login_form {box-sizing:border-box; width:min(388px,92vw); padding:34px; border-radius:12px; border:1px solid #e5e4eb; background:white;}
+.lyc_login_form h1 {font-size:23px; margin:0 0 26px;}
+.lyc_login_form label {display:block; margin:16px 0 6px; font-size:14px;}
+.lyc_login_form input,.lyc_login_form button {box-sizing:border-box; width:100%; padding:12px; font:inherit; border-radius:6px;}
+.lyc_login_form input {border:1px solid #aaa4af;}
+.lyc_login_form button {background:#ac005c; color:white; border:0; cursor:pointer;}
+.lyc_login_form [role=alert] {min-height:20px; color:#a31543; font-size:14px;}
+
+/* lyc_0817 · 2026-12-10 17:42:00 · GPT-6（Codex） · 后台滚动区域 —— 导航固定在视口内，表单与页脚共同参与右栏排版。 */
+.lyc_admin .liang-app {height:100vh; height:100dvh; display:flex; flex-direction:column; overflow:hidden; background:#f5f5f8;}
+.lyc_admin .liang-header {flex:none; position:static;}
+.lyc_admin .lyc_workspace {width:100%; flex:1; min-height:0; align-items:stretch;}
+.lyc_workspace .liang-main {min-height:0; overflow-y:auto; overscroll-behavior:contain; scrollbar-gutter:stable;}
+.lyc_admin .liang-backtop {left:auto; right:26px;}
+
+#lyc_review_overview {margin:16px 0;color:#555;}
+#lyc_analysis_dialog {margin:auto;width:min(480px,85vw);padding:24px;border:0;border-radius:12px;box-shadow:0 12px 44px #0003;}
+#lyc_analysis_dialog::backdrop {background:#18182360;}
+#lyc_analysis_dialog blockquote,#lyc_analysis_dialog p {margin:14px 0;white-space:pre-line;overflow-wrap:anywhere;}
+#lyc_analysis_dialog blockquote {max-height:24vh;overflow:auto;color:#666;}
+#lyc_analysis_dialog button {padding:7px 18px;border-radius:6px;background:#a00057;color:white;}

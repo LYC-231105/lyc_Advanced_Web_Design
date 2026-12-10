@@ -1,9 +1,10 @@
 /* 姓名：梁钰承（lyc） | 学号：24001010817 | 维护日期：2026-12-07 | 模型：GPT-6（Codex） */
+await lyc_ready;
 /* ============================================================
    唯品会特卖商城 - 商品详情页脚本
    24001010817 梁钰承
-   JS效果：缩略图切换主图、规格选择、数量增减、加入购物车（localStorage）
-   数据接口：data/products.json（?id= 取商品）/ data/comments.json
+   JS效果：缩略图切换主图、规格选择、数量增减、加入购物车（会员接口）
+   数据接口：/api/shop/products（?id= 取商品）/ /api/shop/comments
    ============================================================ */
 
 var lyc_goods = null;          /* 当前商品 */
@@ -35,7 +36,7 @@ document.querySelector('.liang-detail-nav').addEventListener('click', function (
     });
     lyc_section.scrollIntoView();
 });
-(location.protocol==='file:' ? liangFetchJSON('data/products.json').then(lyc_res=>lyc_res.data.find(lyc_g=>lyc_g.id===lyc_goodsId)) : liangAPI('shop/products/'+lyc_goodsId)).then(function (lyc_product) {
+liangAPI('shop/products/'+lyc_goodsId).then(async function (lyc_product) {
     lyc_goods = lyc_product;
     if (!lyc_goods) {
         liangToast("商品不存在，已为你返回首页");
@@ -44,7 +45,7 @@ document.querySelector('.liang-detail-nav').addEventListener('click', function (
     }
     /* lyc_0817 · 2026-12-07 15:20:00 · GPT-6（Codex） · 按实际加载的商品记录足迹 */
     const lyc_historyIds = liangReadList('lyc_viewed_products').map(Number);
-    localStorage.setItem('lyc_viewed_products', JSON.stringify([Number(lyc_goods.id), ...lyc_historyIds.filter(lyc_old => lyc_old !== Number(lyc_goods.id))].slice(0, 200)));
+    if (LiangAuth.isLogged()) await lyc_saveValue('lyc_viewed_products', [Number(lyc_goods.id), ...lyc_historyIds.filter(lyc_old => lyc_old !== Number(lyc_goods.id))].slice(0, 200)).catch(()=>{});
     document.getElementById('lyc_save').disabled = false;
     document.title = lyc_goods.brand + " " + lyc_goods.name + "-唯品会-24001010817梁钰承";
 
@@ -102,37 +103,67 @@ document.querySelector('.liang-detail-nav').addEventListener('click', function (
         });
     });
 
-    /* 评价列表 */
-    return (location.protocol==='file:' ? liangFetchJSON('data/comments.json').then(lyc_r=>lyc_r.data.filter(lyc_c=>lyc_c.productId===lyc_goodsId)) : liangAPI('shop/comments?productId='+lyc_goodsId)).then(function (lyc_list) {
-        document.getElementById("liangReviewCount").textContent = lyc_list.length;
-        var lyc_html = "";
-        lyc_list.forEach(function (lyc_c) {
-            lyc_html += "<li><div class='liang-review-user'>"
-                + "<span class='liang-review-avatar'>" + liangEscape(lyc_c.user.charAt(0)) + "</span>"
-                + "<b>" + liangEscape(lyc_c.user) + "</b><time>" + liangEscape(lyc_c.time) + "</time></div>"
-                + "<p class='liang-review-stars'>" + "★".repeat(lyc_c.stars) + "☆".repeat(5 - lyc_c.stars) + "</p>"
-                + "<p class='liang-review-text'>" + liangEscape(lyc_c.content) + "</p></li>";
-        });
-        document.getElementById("liangReviews").innerHTML = lyc_html || "<li style='color:#999;font-size:13px'>暂无评价</li>";
-    });
+    return lyc_loadReviews();
 }).catch(function (lyc_err) {
     console.error(lyc_err);
     liangToast("商品数据加载失败");
 });
 
+/* lyc_0817 · 2026-12-10 17:46:51 · GPT-6（Codex） · 评价读写 —— 仅呈现服务端确认可删除的评价。 */
+let lyc_reviewRequest=0;
+async function lyc_loadReviews(){
+    const lyc_request=++lyc_reviewRequest;
+    const lyc_list=await liangAPI('shop/comments?productId='+lyc_goodsId);
+    if (lyc_request!==lyc_reviewRequest) return;
+    document.getElementById("liangReviewCount").textContent = lyc_list.length;
+    const lyc_good=lyc_list.filter(lyc_row=>lyc_row.stars>=4).length;
+    document.getElementById('lyc_review_rate').textContent=lyc_list.length?'好评率 '+Math.round(100*lyc_good/lyc_list.length)+'%':'';
+    var lyc_html = "";
+    lyc_list.forEach(function (lyc_c) {
+        lyc_html += "<li><div class='liang-review-user'>"
+            + "<span class='liang-review-avatar'>" + liangEscape(lyc_c.user.charAt(0)) + "</span>"
+            + "<b>" + liangEscape(lyc_c.user) + "</b><time>" + liangEscape(lyc_c.time) + "</time></div>"
+            + "<p class='liang-review-stars'>" + "★".repeat(lyc_c.stars) + "☆".repeat(5 - lyc_c.stars) + "</p>"
+            + "<p class='liang-review-text'>" + liangEscape(lyc_c.content) + "</p>"
+            + (lyc_c.canDelete ? "<button type='button' class='lyc_delete_review' data-review='"+Number(lyc_c.id)+"'>删除我的评价</button>" : "") + "</li>";
+    });
+    document.getElementById("liangReviews").innerHTML = lyc_html || "<li style='color:#999;font-size:13px'>暂无评价</li>";
+}
+const lyc_form=document.getElementById('lyc_review_form');
+lyc_form.hidden=!lyc_memberData.user;
+document.getElementById('lyc_review_login').hidden=!!lyc_memberData.user;
+lyc_form.onsubmit=async lyc_event=>{
+    lyc_event.preventDefault();
+    const lyc_button=lyc_form.querySelector('button');
+    if (lyc_button.disabled) return;
+    lyc_button.disabled=true;
+    try {
+        await liangAPI('member/comments','POST',{productId:lyc_goodsId,stars:Number(lyc_form.elements.stars.value),content:lyc_form.elements.content.value});
+        lyc_form.reset();liangToast('评价已发表');await lyc_loadReviews();
+    } catch (lyc_error){liangToast(lyc_error.message);} finally {lyc_button.disabled=false;}
+};
+document.getElementById('liangReviews').onclick=async lyc_event=>{
+    const lyc_button=lyc_event.target.closest('button[data-review]');
+    if (!lyc_button || !confirm('确定删除自己的这条评价？')) return;
+    lyc_button.disabled=true;
+    try {await liangAPI('member/comments/'+lyc_button.dataset.review,'DELETE');liangToast('评价已删除');await lyc_loadReviews();}
+    catch (lyc_error){liangToast(lyc_error.message);lyc_button.disabled=false;}
+};
+document.addEventListener('lyc_reviews_changed',()=>lyc_loadReviews().catch(lyc_error=>liangToast(lyc_error.message)));
+
 /* ---------- 数量增减（JS效果9） ---------- */
 var lyc_countEl = document.getElementById("liangCount");
-document.getElementById("liangCountMinus").addEventListener("click", function () {
+document.getElementById("liangCountMinus").addEventListener("click", async function () {
     liangBuyCount = Math.max(1, liangBuyCount - 1);
     lyc_countEl.textContent = liangBuyCount;
 });
-document.getElementById("liangCountPlus").addEventListener("click", function () {
+document.getElementById("liangCountPlus").addEventListener("click", async function () {
     if (!lyc_goods || lyc_goods.stock <= 0) return;
     liangBuyCount = Math.min(99, lyc_goods.stock, liangBuyCount + 1);
     lyc_countEl.textContent = liangBuyCount;
 });
 
-/* ---------- 加入购物车（JS效果10：localStorage 本地持久化 + 弹层） ---------- */
+/* ---------- 加入购物车（JS效果10：接口持久化 + 弹层） ---------- */
 var lyc_mask = document.getElementById("liangSheetMask");
 var lyc_sheet = document.getElementById("liangSheet");
 
@@ -148,11 +179,11 @@ function lyc_closeSheet() {
 document.getElementById("liangSheetClose").addEventListener("click", lyc_closeSheet);
 lyc_mask.addEventListener("click", lyc_closeSheet);
 
-document.getElementById("liangAddCart").addEventListener("click", function () {
+document.getElementById("liangAddCart").addEventListener("click", async function () {
     /* lyc_0817 · 2026-12-10 13:52:00 · DeepSeek-V4.1-Flash · 未登录不允许加购，先回登录页 */
     if (!LiangAuth.require("请先登录后再加入购物车")) return;
     if (!lyc_goods) return;
-    var lyc_added = LiangCart.add({
+    var lyc_added = await LiangCart.add({
         id: lyc_goods.id,
         spec: liangSpec,
         count: liangBuyCount,
@@ -166,11 +197,11 @@ document.getElementById("liangAddCart").addEventListener("click", function () {
     lyc_openSheet(lyc_goods.brand + " " + lyc_goods.name + " × " + liangBuyCount + "（" + liangSpec + "）已加入购物车");
 });
 
-document.getElementById("liangBuyNow").addEventListener("click", function () {
+document.getElementById("liangBuyNow").addEventListener("click", async function () {
     /* lyc_0817 · 2026-12-10 13:52:00 · DeepSeek-V4.1-Flash · 未登录不允许直接购买 */
     if (!LiangAuth.require("请先登录后再购买")) return;
     if (!lyc_goods) return;
-    var lyc_added = LiangCart.add({
+    var lyc_added = await LiangCart.add({
         id: lyc_goods.id,
         spec: liangSpec,
         count: liangBuyCount,

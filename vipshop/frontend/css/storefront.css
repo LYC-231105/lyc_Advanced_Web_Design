@@ -64,3 +64,8 @@
 .lyc_favorites[data-view=discover] .lyc_favstate a{position:absolute;left:12px;color:#555;font-size:13px}
 .lyc_favorites[data-view=discover] h1{font-size:19px}.lyc_favorites[data-view=discover] .lyc_feed{display:block;padding:8px}
 .lyc_style_story{background:white;margin-bottom:12px;padding-bottom:8px}.lyc_style_story h2{font-size:14px;padding:8px}.lyc_style_goods{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:4px;padding:0 6px}.lyc_style_goods .lyc_productinfo small,.lyc_style_goods .lyc_productinfo em{display:none}
+
+.lyc_review_form:not([hidden]) {display:grid;gap:8px;margin:12px 0;font-size:14px;}
+.lyc_review_form textarea {display:block;box-sizing:border-box;width:100%;padding:8px;border:1px solid #ddd;border-radius:6px;font:inherit;resize:vertical;}
+.lyc_review_form button {justify-self:end;padding:6px 14px;border-radius:16px;background:#be0068;color:white;}
+.lyc_delete_review,#lyc_review_login {color:#a00057;font-size:13px;}

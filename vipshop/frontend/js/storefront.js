@@ -1,11 +1,12 @@
 /* 姓名：lyc 梁钰承 | 学号：24001010817 | 时间：2026-12-07 | 大模型：GPT-6（Codex） */
+await Promise.all([lyc_ready,LiangContent.loaded]);
 (() => {
     const lyc_favoritesKey = 'lyc_saved_products';
     const lyc_historyKey = 'lyc_viewed_products';
     const lyc_readKey = 'lyc_notice_read';
     const lyc_saved = lyc_key => liangReadList(lyc_key).map(Number).filter(Number.isFinite);
     function lyc_remember(lyc_key, lyc_ids) {
-        localStorage.setItem(lyc_key, JSON.stringify([...new Set(lyc_ids)].slice(0, 200)));
+        return lyc_saveValue(lyc_key,[...new Set(lyc_ids)].slice(0,200));
     }
     /* lyc_0817 · 2026-12-07 15:20:00 · GPT-6（Codex） · 商品收藏与浏览足迹 */
     const lyc_save = document.getElementById('lyc_save');
@@ -16,11 +17,11 @@
             lyc_save.setAttribute('aria-pressed', String(lyc_on));
             lyc_save.lastElementChild.textContent = lyc_on ? '已收藏' : '收藏';
         }
-        lyc_save.addEventListener('click', () => {
+        lyc_save.addEventListener('click', async () => {
             /* lyc_0817 · 2026-12-10 13:52:00 · DeepSeek-V4.1-Flash · 商品收藏属于个人数据，未登录先登录 */
             if (typeof LiangAuth !== 'undefined' && !LiangAuth.require('请先登录后再收藏')) return;
             const lyc_ids = lyc_saved(lyc_favoritesKey);
-            lyc_remember(lyc_favoritesKey, lyc_ids.includes(lyc_id) ? lyc_ids.filter(lyc_item => lyc_item !== lyc_id) : [lyc_id, ...lyc_ids]);
+            await lyc_remember(lyc_favoritesKey, lyc_ids.includes(lyc_id) ? lyc_ids.filter(lyc_item => lyc_item !== lyc_id) : [lyc_id, ...lyc_ids]);
             lyc_updateButton();
         });
         lyc_updateButton();
@@ -41,7 +42,7 @@
     /* lyc_0817 · 2026-12-07 16:00:00 · GPT-6（Codex） · 品牌订阅与穿搭收藏 */
     const lyc_brandsKey = 'lyc_brand_subscriptions';
     const lyc_looksKey = 'lyc_saved_looks';
-    const lyc_looks = ['周末街拍：轻松的日常穿搭','用牛仔外套搭出层次','秋冬街头的外套搭配','大衣与运动鞋的休闲搭配'];
+    const lyc_looks = [0,1,2,3].map(lyc_i=>liangEscape(LiangContent.get('favorites.look'+lyc_i)));
     let lyc_onlySubscribed = false;
     const lyc_rail = document.querySelector('.lyc_brandrail');
     function lyc_empty(lyc_title, lyc_hint = '') {
@@ -72,7 +73,7 @@
     function lyc_outfits() {
         const lyc_ids = lyc_saved(lyc_looksKey);
         lyc_state.innerHTML = `<div>${lyc_empty(lyc_ids.length ? `已收藏 ${lyc_ids.length} 套穿搭` : '还没有收藏穿搭哦，快去逛逛吧～')}</div><a data-lyc-browse href="favorites.html?view=discover">去逛穿搭</a>`;
-        const lyc_outfit = lyc_i => `<article class="lyc_lookcard"><img loading="lazy" src="img/street-${lyc_i+1}.webp" alt="${lyc_looks[lyc_i]}"><div><span>${lyc_looks[lyc_i]}</span><button type="button" data-lyc-look="${lyc_i}" aria-label="收藏${lyc_looks[lyc_i]}" aria-pressed="${lyc_ids.includes(lyc_i)}"><img src="img/icons/collect.svg" alt=""></button></div></article>`;
+        const lyc_outfit = lyc_i => `<article class="lyc_lookcard"><img loading="lazy" src="${liangEscape(LiangContent.get('favorites.photo'+lyc_i))}" alt="${lyc_looks[lyc_i]}"><div><span>${lyc_looks[lyc_i]}</span><button type="button" data-lyc-look="${lyc_i}" aria-label="收藏${lyc_looks[lyc_i]}" aria-pressed="${lyc_ids.includes(lyc_i)}"><img src="img/icons/collect.svg" alt=""></button></div></article>`;
         if (lyc_view === 'discover') {
             lyc_state.innerHTML = '<a href="favorites.html?view=looks">‹ 穿搭收藏</a><h1>逛穿搭</h1>';
             const lyc_style = ['男装','女装','男装','运动'];
@@ -86,7 +87,7 @@
         const lyc_section = (lyc_label,lyc_items,lyc_id) => `<h2 id="${lyc_id}">– ${lyc_label} –</h2><div class="lyc_lookgrid">${lyc_items.map(lyc_outfit).join('')}</div>`;
         lyc_feed.innerHTML = (lyc_ids.length ? lyc_section('我的穿搭',lyc_ids.filter(lyc_i => lyc_i in lyc_looks),'lyc_mylooks') : '') + lyc_section('穿搭推荐',[0,1,2,3],'lyc_looklist');
     }
-    if (lyc_state) document.addEventListener('click', lyc_event => {
+    if (lyc_state) document.addEventListener('click', async lyc_event => {
         const lyc_btn = lyc_event.target.closest('button');
         if (!lyc_btn) return;
         if ('lycFollowed' in lyc_btn.dataset) { lyc_onlySubscribed = !lyc_onlySubscribed; lyc_brands(); return; }
@@ -94,14 +95,14 @@
             /* lyc_0817 · 2026-12-10 13:52:00 · DeepSeek-V4.1-Flash · 品牌订阅属于个人数据，未登录先登录 */
             if (typeof LiangAuth !== 'undefined' && !LiangAuth.require('请先登录后再订阅品牌')) return;
             const lyc_name = lyc_btn.dataset.lycBrand, lyc_list = liangReadList(lyc_brandsKey);
-            localStorage.setItem(lyc_brandsKey, JSON.stringify(lyc_list.includes(lyc_name) ? lyc_list.filter(lyc_old => lyc_old !== lyc_name) : [...lyc_list, lyc_name]));
+            await lyc_saveValue(lyc_brandsKey, (lyc_list.includes(lyc_name) ? lyc_list.filter(lyc_old => lyc_old !== lyc_name) : [...lyc_list, lyc_name]));
             lyc_brands();
         }
         if ('lycLook' in lyc_btn.dataset) {
             /* lyc_0817 · 2026-12-10 13:52:00 · DeepSeek-V4.1-Flash · 穿搭收藏属于个人数据，未登录先登录 */
             if (typeof LiangAuth !== 'undefined' && !LiangAuth.require('请先登录后再收藏穿搭')) return;
             const lyc_i = Number(lyc_btn.dataset.lycLook), lyc_ids = lyc_saved(lyc_looksKey);
-            lyc_remember(lyc_looksKey, lyc_ids.includes(lyc_i) ? lyc_ids.filter(lyc_old => lyc_old !== lyc_i) : [lyc_i,...lyc_ids]);
+            await lyc_remember(lyc_looksKey, lyc_ids.includes(lyc_i) ? lyc_ids.filter(lyc_old => lyc_old !== lyc_i) : [lyc_i,...lyc_ids]);
             lyc_outfits();
         }
     });
@@ -140,13 +141,13 @@
         lyc_showcase.innerHTML = [['年度低价',0,1],['✦ 限量爆款 ✦',1,3],['平台补贴金',3,4]].map(([lyc_title,lyc_start,lyc_end]) => `<article><h2>${lyc_title}</h2><div>${lyc_items.slice(lyc_start,lyc_end).map(lyc_tile).join('')}</div></article>`).join('');
     }
     if (lyc_feed || lyc_showcase) {
-        liangFetchJSON('data/products.json').then(lyc_result => {
-            lyc_products = lyc_result.data;
+        liangAPI('shop/products').then(lyc_result => {
+            lyc_products = lyc_result;
             lyc_drawFeed(); lyc_drawShowcase();
             if (document.querySelector('.lyc_trail')) lyc_refresh();
         }).catch(lyc_error => { console.error('推荐商品读取失败', lyc_error); (lyc_feed || lyc_showcase).textContent = '商品暂时无法加载，请刷新重试'; });
     }
-    document.querySelectorAll('[data-lyc-view]').forEach(lyc_btn => lyc_btn.addEventListener('click', () => {
+    document.querySelectorAll('[data-lyc-view]').forEach(lyc_btn => lyc_btn.addEventListener('click', async () => {
         lyc_view = lyc_btn.dataset.lycView;
         const lyc_url = new URL(location.href);
         lyc_url.searchParams.set('view', lyc_view);
@@ -156,7 +157,7 @@
     /* lyc_0817 · 2026-12-07 15:20:00 · GPT-6（Codex） · 消息未读与跨页状态 */
     function lyc_refresh() {
         const lyc_orderCount = liangReadList('liang_orders').length;
-        const lyc_readThrough = Number(localStorage.getItem(lyc_readKey) || 0);
+        const lyc_readThrough = Number(lyc_memberData.state[lyc_readKey] || 0);
         const lyc_unread = Math.max(0, 1 + lyc_orderCount - lyc_readThrough);
         document.querySelectorAll('.lyc_unread').forEach(lyc_badge => { lyc_badge.hidden = !lyc_unread; lyc_badge.textContent = String(lyc_unread); });
         const lyc_marker = document.querySelector('.lyc_readflag');
@@ -174,7 +175,7 @@
         }
         if (lyc_products.length && lyc_state) lyc_drawFeed();
     }
-    document.getElementById('lyc_markread')?.addEventListener('click', () => { localStorage.setItem(lyc_readKey, String(1 + liangReadList('liang_orders').length)); lyc_refresh(); });
+    document.getElementById('lyc_markread')?.addEventListener('click', async () => { await lyc_saveValue(lyc_readKey, String(1 + liangReadList('liang_orders').length)); lyc_refresh(); });
     const lyc_booking = document.getElementById('lyc_booking');
     if (lyc_booking) {
         const lyc_panel = document.getElementById('lyc_reservations');
@@ -183,7 +184,7 @@
             lyc_booking.setAttribute('aria-expanded', String(!lyc_panel.hidden));
         }
         lyc_booking.addEventListener('click', lyc_togglePanel);
-        lyc_panel.querySelector('button').addEventListener('click', () => { lyc_togglePanel(); lyc_booking.focus(); });
+        lyc_panel.querySelector('button').addEventListener('click', async () => { lyc_togglePanel(); lyc_booking.focus(); });
     }
     window.addEventListener('pageshow', lyc_refresh);
     window.addEventListener('storage', lyc_refresh);

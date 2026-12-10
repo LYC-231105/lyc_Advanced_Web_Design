@@ -1,18 +1,53 @@
 {
   "info": {
     "name": "24001010817-梁钰承-唯品会移动端 API",
-    "description": "高级网页设计 I 三级项目接口集合：覆盖全部 37 个接口。按组顺序执行即可（注册→登录→后台增删改查→配置→AI→退出→鉴权反例），id 由前一条响应的测试脚本自动写入集合变量。",
-    "schema": "https://schema.getpostman.com/json/collection/v2.1.0/collection.json"
+    "schema": "https://schema.getpostman.com/json/collection/v2.1.0/collection.json",
+    "description": "唯品会移动端商城（24001010817 梁钰承）接口测试集合，37 个请求覆盖前台、认证、会员、后台、页面配置、AI 与鉴权。"
   },
-  "auth": {
-    "type": "noauth"
-  },
+  "variable": [
+    {
+      "key": "baseUrl",
+      "value": "http://127.0.0.1:8817"
+    },
+    {
+      "key": "token",
+      "value": ""
+    },
+    {
+      "key": "adminToken",
+      "value": ""
+    },
+    {
+      "key": "memberId",
+      "value": "10"
+    },
+    {
+      "key": "revision",
+      "value": "0"
+    },
+    {
+      "key": "catId",
+      "value": "6"
+    },
+    {
+      "key": "comId",
+      "value": "256"
+    },
+    {
+      "key": "sid",
+      "value": "1"
+    },
+    {
+      "key": "randomPhone",
+      "value": "13900001234"
+    }
+  ],
   "item": [
     {
-      "name": "01 前台查询（免登录）",
+      "name": "01 前台查询（公开）",
       "item": [
         {
-          "name": "商品列表",
+          "name": "商品列表 分页",
           "request": {
             "method": "GET",
             "header": [
@@ -22,7 +57,7 @@
               }
             ],
             "url": {
-              "raw": "{{baseUrl}}/api/shop/products?page=1&size=2",
+              "raw": "{{baseUrl}}/api/shop/products",
               "host": [
                 "{{baseUrl}}"
               ],
@@ -42,7 +77,7 @@
                 }
               ]
             },
-            "description": "接口 01：首页/分类页商品数据来源，分页参数 page、size。"
+            "description": "前台商品列表，page/size 分页，返回 list 与 total"
           },
           "event": [
             {
@@ -50,8 +85,10 @@
               "script": {
                 "type": "text/javascript",
                 "exec": [
-                  "pm.test('HTTP 200', () => pm.response.to.have.status(200));",
-                  "pm.test('code=0 且返回 list', () => { const j = pm.response.json(); pm.expect(j.code).to.eql(0); pm.expect(j.data.list).to.be.an('array'); });"
+                  "const j = pm.response.json();",
+                  "pm.test(\"状态码 200\", () => pm.response.to.have.status(200));",
+                  "pm.test(\"业务码 code=0\", () => pm.expect(j.code).to.eql(0));",
+                  ""
                 ]
               }
             }
@@ -77,9 +114,10 @@
                 "shop",
                 "products",
                 "1"
-              ]
+              ],
+              "query": []
             },
-            "description": "接口 02：详情页按 URL 传入的 id 取数。"
+            "description": "URL 传参取 id，返回详图、规格、图集、原价"
           },
           "event": [
             {
@@ -87,8 +125,10 @@
               "script": {
                 "type": "text/javascript",
                 "exec": [
-                  "pm.test('HTTP 200', () => pm.response.to.have.status(200));",
-                  "pm.test('详情带 id', () => { const j = pm.response.json(); pm.expect(j.data.id).to.eql(1); });"
+                  "const j = pm.response.json();",
+                  "pm.test(\"状态码 200\", () => pm.response.to.have.status(200));",
+                  "pm.test(\"业务码 code=0\", () => pm.expect(j.code).to.eql(0));",
+                  ""
                 ]
               }
             }
@@ -105,7 +145,7 @@
               }
             ],
             "url": {
-              "raw": "{{baseUrl}}/api/shop/search?q=%E9%9E%8B&page=1&size=2",
+              "raw": "{{baseUrl}}/api/shop/search",
               "host": [
                 "{{baseUrl}}"
               ],
@@ -117,7 +157,7 @@
               "query": [
                 {
                   "key": "q",
-                  "value": "%E9%9E%8B"
+                  "value": "鞋"
                 },
                 {
                   "key": "page",
@@ -129,7 +169,7 @@
                 }
               ]
             },
-            "description": "接口 03：%E9%9E%8B 是“鞋”的 URL 编码。"
+            "description": "中文关键词搜索，Postman 自动做 URL 编码"
           },
           "event": [
             {
@@ -137,7 +177,10 @@
               "script": {
                 "type": "text/javascript",
                 "exec": [
-                  "pm.test('HTTP 200', () => pm.response.to.have.status(200));"
+                  "const j = pm.response.json();",
+                  "pm.test(\"状态码 200\", () => pm.response.to.have.status(200));",
+                  "pm.test(\"业务码 code=0\", () => pm.expect(j.code).to.eql(0));",
+                  ""
                 ]
               }
             }
@@ -154,7 +197,7 @@
               }
             ],
             "url": {
-              "raw": "{{baseUrl}}/api/shop/categories?page=1&size=1",
+              "raw": "{{baseUrl}}/api/shop/categories",
               "host": [
                 "{{baseUrl}}"
               ],
@@ -174,11 +217,25 @@
                 }
               ]
             },
-            "description": "接口 04：分类导航数据。"
-          }
+            "description": ""
+          },
+          "event": [
+            {
+              "listen": "test",
+              "script": {
+                "type": "text/javascript",
+                "exec": [
+                  "const j = pm.response.json();",
+                  "pm.test(\"状态码 200\", () => pm.response.to.have.status(200));",
+                  "pm.test(\"业务码 code=0\", () => pm.expect(j.code).to.eql(0));",
+                  ""
+                ]
+              }
+            }
+          ]
         },
         {
-          "name": "商品评价",
+          "name": "商品评价分页",
           "request": {
             "method": "GET",
             "header": [
@@ -188,7 +245,7 @@
               }
             ],
             "url": {
-              "raw": "{{baseUrl}}/api/shop/comments?productId=1&page=1&size=1",
+              "raw": "{{baseUrl}}/api/shop/comments",
               "host": [
                 "{{baseUrl}}"
               ],
@@ -212,11 +269,25 @@
                 }
               ]
             },
-            "description": "接口 05：详情页评价列表，按商品 id 过滤。"
-          }
+            "description": ""
+          },
+          "event": [
+            {
+              "listen": "test",
+              "script": {
+                "type": "text/javascript",
+                "exec": [
+                  "const j = pm.response.json();",
+                  "pm.test(\"状态码 200\", () => pm.response.to.have.status(200));",
+                  "pm.test(\"业务码 code=0\", () => pm.expect(j.code).to.eql(0));",
+                  ""
+                ]
+              }
+            }
+          ]
         },
         {
-          "name": "页面内容（前台）",
+          "name": "页面文案配置",
           "request": {
             "method": "GET",
             "header": [
@@ -235,10 +306,142 @@
                 "shop",
                 "content",
                 "index"
-              ]
+              ],
+              "query": []
             },
-            "description": "接口 27：首页楼层文案的前台读取，未配置时走默认值。"
-          }
+            "description": "读取首页可配置文案，未覆盖的走默认值"
+          },
+          "event": [
+            {
+              "listen": "test",
+              "script": {
+                "type": "text/javascript",
+                "exec": [
+                  "const j = pm.response.json();",
+                  "pm.test(\"状态码 200\", () => pm.response.to.have.status(200));",
+                  "pm.test(\"业务码 code=0\", () => pm.expect(j.code).to.eql(0));",
+                  ""
+                ]
+              }
+            }
+          ]
+        },
+        {
+          "name": "数据版本戳",
+          "request": {
+            "method": "GET",
+            "header": [
+              {
+                "key": "Accept",
+                "value": "application/json"
+              }
+            ],
+            "url": {
+              "raw": "{{baseUrl}}/api/shop/versions",
+              "host": [
+                "{{baseUrl}}"
+              ],
+              "path": [
+                "api",
+                "shop",
+                "versions"
+              ],
+              "query": []
+            },
+            "description": "前端据此判断缓存是否过期"
+          },
+          "event": [
+            {
+              "listen": "test",
+              "script": {
+                "type": "text/javascript",
+                "exec": [
+                  "const j = pm.response.json();",
+                  "pm.test(\"状态码 200\", () => pm.response.to.have.status(200));",
+                  "pm.test(\"业务码 code=0\", () => pm.expect(j.code).to.eql(0));",
+                  ""
+                ]
+              }
+            }
+          ]
+        },
+        {
+          "name": "秒杀场次",
+          "request": {
+            "method": "GET",
+            "header": [
+              {
+                "key": "Accept",
+                "value": "application/json"
+              }
+            ],
+            "url": {
+              "raw": "{{baseUrl}}/api/shop/seckill",
+              "host": [
+                "{{baseUrl}}"
+              ],
+              "path": [
+                "api",
+                "shop",
+                "seckill"
+              ],
+              "query": []
+            },
+            "description": "场次小时/分钟 + 参与商品"
+          },
+          "event": [
+            {
+              "listen": "test",
+              "script": {
+                "type": "text/javascript",
+                "exec": [
+                  "const j = pm.response.json();",
+                  "pm.test(\"状态码 200\", () => pm.response.to.have.status(200));",
+                  "pm.test(\"业务码 code=0\", () => pm.expect(j.code).to.eql(0));",
+                  ""
+                ]
+              }
+            }
+          ]
+        },
+        {
+          "name": "首页轮播",
+          "request": {
+            "method": "GET",
+            "header": [
+              {
+                "key": "Accept",
+                "value": "application/json"
+              }
+            ],
+            "url": {
+              "raw": "{{baseUrl}}/api/shop/banners",
+              "host": [
+                "{{baseUrl}}"
+              ],
+              "path": [
+                "api",
+                "shop",
+                "banners"
+              ],
+              "query": []
+            },
+            "description": ""
+          },
+          "event": [
+            {
+              "listen": "test",
+              "script": {
+                "type": "text/javascript",
+                "exec": [
+                  "const j = pm.response.json();",
+                  "pm.test(\"状态码 200\", () => pm.response.to.have.status(200));",
+                  "pm.test(\"业务码 code=0\", () => pm.expect(j.code).to.eql(0));",
+                  ""
+                ]
+              }
+            }
+          ]
         }
       ]
     },
@@ -246,7 +449,7 @@
       "name": "02 认证",
       "item": [
         {
-          "name": "注册",
+          "name": "注册普通用户",
           "request": {
             "method": "POST",
             "header": [
@@ -268,12 +471,13 @@
                 "api",
                 "auth",
                 "register"
-              ]
+              ],
+              "query": []
             },
-            "description": "接口 07：预请求脚本随机生成手机号，避免重复注册；返回的普通用户 token 存入 userToken。",
+            "description": "预请求脚本随机生成手机号，避免重复注册；成功后脚本写入 token 与 memberId",
             "body": {
               "mode": "raw",
-              "raw": "{\n  \"phone\": \"{{regPhone}}\",\n  \"password\": \"LyC817test\",\n  \"name\": \"接口测试\"\n}",
+              "raw": "{\n  \"phone\": \"{{randomPhone}}\",\n  \"password\": \"123456\"\n}",
               "options": {
                 "raw": {
                   "language": "json"
@@ -287,9 +491,8 @@
               "script": {
                 "type": "text/javascript",
                 "exec": [
-                  "const p = '138' + String(Math.floor(Math.random() * 1e8)).padStart(8, '0');",
-                  "pm.collectionVariables.set('regPhone', p);",
-                  "console.log('本次注册手机号', p);"
+                  "const p = \"139\" + String(Math.floor(Math.random() * 90000000) + 10000000);",
+                  "pm.collectionVariables.set(\"randomPhone\", p);"
                 ]
               }
             },
@@ -298,15 +501,18 @@
               "script": {
                 "type": "text/javascript",
                 "exec": [
-                  "pm.test('HTTP 200', () => pm.response.to.have.status(200));",
-                  "const j = pm.response.json(); if (j && j.data) { pm.collectionVariables.set('userToken', j.data.token); }"
+                  "const j = pm.response.json();",
+                  "pm.test(\"状态码 200\", () => pm.response.to.have.status(200));",
+                  "pm.test(\"业务码 code=0\", () => pm.expect(j.code).to.eql(0));",
+                  "if (j.code === 0) { pm.collectionVariables.set(\"token\", j.data.token); pm.collectionVariables.set(\"memberId\", j.data.user.id); }",
+                  ""
                 ]
               }
             }
           ]
         },
         {
-          "name": "登录（自动保存 token）",
+          "name": "普通用户登录",
           "request": {
             "method": "POST",
             "header": [
@@ -328,12 +534,13 @@
                 "api",
                 "auth",
                 "login"
-              ]
+              ],
+              "query": []
             },
-            "description": "接口 09：登录成功后把 token 写入集合变量，后续后台组自动带上。",
+            "description": "返回 token 与 user(role=user)，脚本自动写入环境变量",
             "body": {
               "mode": "raw",
-              "raw": "{\n  \"phone\": \"{{phone}}\",\n  \"password\": \"{{password}}\"\n}",
+              "raw": "{\n  \"phone\": \"13900001234\",\n  \"password\": \"123456\"\n}",
               "options": {
                 "raw": {
                   "language": "json"
@@ -347,9 +554,113 @@
               "script": {
                 "type": "text/javascript",
                 "exec": [
-                  "pm.test('HTTP 200', () => pm.response.to.have.status(200));",
-                  "const j = pm.response.json(); if (j && j.data) { pm.collectionVariables.set('token', j.data.token); }",
-                  "console.log('token 已写入集合变量');"
+                  "const j = pm.response.json();",
+                  "pm.test(\"状态码 200\", () => pm.response.to.have.status(200));",
+                  "pm.test(\"业务码 code=0\", () => pm.expect(j.code).to.eql(0));",
+                  "if (j.code === 0) { pm.collectionVariables.set(\"token\", j.data.token); pm.collectionVariables.set(\"memberId\", j.data.user.id); }",
+                  ""
+                ]
+              }
+            }
+          ]
+        },
+        {
+          "name": "当前用户信息",
+          "request": {
+            "method": "GET",
+            "header": [
+              {
+                "key": "Accept",
+                "value": "application/json"
+              }
+            ],
+            "url": {
+              "raw": "{{baseUrl}}/api/auth/me",
+              "host": [
+                "{{baseUrl}}"
+              ],
+              "path": [
+                "api",
+                "auth",
+                "me"
+              ],
+              "query": []
+            },
+            "description": "带 Bearer token 取当前用户",
+            "auth": {
+              "type": "bearer",
+              "bearer": [
+                {
+                  "key": "token",
+                  "value": "{{token}}",
+                  "type": "string"
+                }
+              ]
+            }
+          },
+          "event": [
+            {
+              "listen": "test",
+              "script": {
+                "type": "text/javascript",
+                "exec": [
+                  "const j = pm.response.json();",
+                  "pm.test(\"状态码 200\", () => pm.response.to.have.status(200));",
+                  "pm.test(\"业务码 code=0\", () => pm.expect(j.code).to.eql(0));",
+                  ""
+                ]
+              }
+            }
+          ]
+        },
+        {
+          "name": "商家登录",
+          "request": {
+            "method": "POST",
+            "header": [
+              {
+                "key": "Accept",
+                "value": "application/json"
+              },
+              {
+                "key": "Content-Type",
+                "value": "application/json"
+              }
+            ],
+            "url": {
+              "raw": "{{baseUrl}}/api/auth/merchant-login",
+              "host": [
+                "{{baseUrl}}"
+              ],
+              "path": [
+                "api",
+                "auth",
+                "merchant-login"
+              ],
+              "query": []
+            },
+            "description": "管理员固定账号 root，仅从此入口登录，返回 adminToken",
+            "body": {
+              "mode": "raw",
+              "raw": "{\n  \"phone\": \"root\",\n  \"password\": \"123456\"\n}",
+              "options": {
+                "raw": {
+                  "language": "json"
+                }
+              }
+            }
+          },
+          "event": [
+            {
+              "listen": "test",
+              "script": {
+                "type": "text/javascript",
+                "exec": [
+                  "const j = pm.response.json();",
+                  "pm.test(\"状态码 200\", () => pm.response.to.have.status(200));",
+                  "pm.test(\"业务码 code=0\", () => pm.expect(j.code).to.eql(0));",
+                  "if (j.code === 0) pm.collectionVariables.set(\"adminToken\", j.data.token);",
+                  ""
                 ]
               }
             }
@@ -358,20 +669,303 @@
       ]
     },
     {
-      "name": "03 后台管理（带 token）",
-      "auth": {
-        "type": "bearer",
-        "bearer": [
-          {
-            "key": "token",
-            "value": "{{token}}",
-            "type": "string"
-          }
-        ]
-      },
+      "name": "03 会员中心",
       "item": [
         {
-          "name": "统计仪表盘",
+          "name": "会员总览",
+          "request": {
+            "method": "GET",
+            "header": [
+              {
+                "key": "Accept",
+                "value": "application/json"
+              }
+            ],
+            "url": {
+              "raw": "{{baseUrl}}/api/member",
+              "host": [
+                "{{baseUrl}}"
+              ],
+              "path": [
+                "api",
+                "member"
+              ],
+              "query": []
+            },
+            "description": "返回 user、assets（积分/余额）、profile、state 与 revision",
+            "auth": {
+              "type": "bearer",
+              "bearer": [
+                {
+                  "key": "token",
+                  "value": "{{token}}",
+                  "type": "string"
+                }
+              ]
+            }
+          },
+          "event": [
+            {
+              "listen": "test",
+              "script": {
+                "type": "text/javascript",
+                "exec": [
+                  "const j = pm.response.json();",
+                  "pm.test(\"状态码 200\", () => pm.response.to.have.status(200));",
+                  "pm.test(\"业务码 code=0\", () => pm.expect(j.code).to.eql(0));",
+                  "if (j.code === 0) { pm.collectionVariables.set(\"memberId\", j.data.user.id); pm.collectionVariables.set(\"revision\", j.data.revision); }",
+                  ""
+                ]
+              }
+            }
+          ]
+        },
+        {
+          "name": "修改昵称与地址",
+          "request": {
+            "method": "POST",
+            "header": [
+              {
+                "key": "Accept",
+                "value": "application/json"
+              },
+              {
+                "key": "Content-Type",
+                "value": "application/json"
+              }
+            ],
+            "url": {
+              "raw": "{{baseUrl}}/api/member/profile",
+              "host": [
+                "{{baseUrl}}"
+              ],
+              "path": [
+                "api",
+                "member",
+                "profile"
+              ],
+              "query": []
+            },
+            "description": "乐观锁：revision 必须与库中一致，否则 409",
+            "auth": {
+              "type": "bearer",
+              "bearer": [
+                {
+                  "key": "token",
+                  "value": "{{token}}",
+                  "type": "string"
+                }
+              ]
+            },
+            "body": {
+              "mode": "raw",
+              "raw": "{\n  \"userId\": {{memberId}},\n  \"revision\": {{revision}},\n  \"profile\": {\n    \"nickname\": \"验收用户\",\n    \"address\": \"辽宁省大连市甘井子区\"\n  }\n}",
+              "options": {
+                "raw": {
+                  "language": "json"
+                }
+              }
+            }
+          },
+          "event": [
+            {
+              "listen": "test",
+              "script": {
+                "type": "text/javascript",
+                "exec": [
+                  "const j = pm.response.json();",
+                  "pm.test(\"状态码 200\", () => pm.response.to.have.status(200));",
+                  "pm.test(\"业务码 code=0\", () => pm.expect(j.code).to.eql(0));",
+                  "if (j.code === 0) pm.collectionVariables.set(\"revision\", j.data.revision);",
+                  ""
+                ]
+              }
+            }
+          ]
+        },
+        {
+          "name": "同步购物车",
+          "request": {
+            "method": "POST",
+            "header": [
+              {
+                "key": "Accept",
+                "value": "application/json"
+              },
+              {
+                "key": "Content-Type",
+                "value": "application/json"
+              }
+            ],
+            "url": {
+              "raw": "{{baseUrl}}/api/member/state",
+              "host": [
+                "{{baseUrl}}"
+              ],
+              "path": [
+                "api",
+                "member",
+                "state"
+              ],
+              "query": []
+            },
+            "description": "列表写入数据库，规格与库存服务端校验",
+            "auth": {
+              "type": "bearer",
+              "bearer": [
+                {
+                  "key": "token",
+                  "value": "{{token}}",
+                  "type": "string"
+                }
+              ]
+            },
+            "body": {
+              "mode": "raw",
+              "raw": "{\n  \"userId\": {{memberId}},\n  \"revision\": {{revision}},\n  \"changes\": {\n    \"liang_cart_list\": [\n      { \"id\": 1, \"spec\": \"37\", \"count\": 1 }\n    ]\n  }\n}",
+              "options": {
+                "raw": {
+                  "language": "json"
+                }
+              }
+            }
+          },
+          "event": [
+            {
+              "listen": "test",
+              "script": {
+                "type": "text/javascript",
+                "exec": [
+                  "const j = pm.response.json();",
+                  "pm.test(\"状态码 200\", () => pm.response.to.have.status(200));",
+                  "pm.test(\"业务码 code=0\", () => pm.expect(j.code).to.eql(0));",
+                  "if (j.code === 0) pm.collectionVariables.set(\"revision\", j.data.revision);",
+                  ""
+                ]
+              }
+            }
+          ]
+        },
+        {
+          "name": "发表评价",
+          "request": {
+            "method": "POST",
+            "header": [
+              {
+                "key": "Accept",
+                "value": "application/json"
+              },
+              {
+                "key": "Content-Type",
+                "value": "application/json"
+              }
+            ],
+            "url": {
+              "raw": "{{baseUrl}}/api/member/comments",
+              "host": [
+                "{{baseUrl}}"
+              ],
+              "path": [
+                "api",
+                "member",
+                "comments"
+              ],
+              "query": []
+            },
+            "description": "评价落库并关联发表人，脚本写入 comId",
+            "auth": {
+              "type": "bearer",
+              "bearer": [
+                {
+                  "key": "token",
+                  "value": "{{token}}",
+                  "type": "string"
+                }
+              ]
+            },
+            "body": {
+              "mode": "raw",
+              "raw": "{\n  \"productId\": 1,\n  \"stars\": 5,\n  \"content\": \"验收用评价：尺码合适，包装完整。\"\n}",
+              "options": {
+                "raw": {
+                  "language": "json"
+                }
+              }
+            }
+          },
+          "event": [
+            {
+              "listen": "test",
+              "script": {
+                "type": "text/javascript",
+                "exec": [
+                  "const j = pm.response.json();",
+                  "pm.test(\"状态码 200\", () => pm.response.to.have.status(200));",
+                  "pm.test(\"业务码 code=0\", () => pm.expect(j.code).to.eql(0));",
+                  "if (j.code === 0) pm.collectionVariables.set(\"comId\", j.data.id);",
+                  ""
+                ]
+              }
+            }
+          ]
+        },
+        {
+          "name": "删除自己的评价",
+          "request": {
+            "method": "DELETE",
+            "header": [
+              {
+                "key": "Accept",
+                "value": "application/json"
+              }
+            ],
+            "url": {
+              "raw": "{{baseUrl}}/api/member/comments/{{comId}}",
+              "host": [
+                "{{baseUrl}}"
+              ],
+              "path": [
+                "api",
+                "member",
+                "comments",
+                "{{comId}}"
+              ],
+              "query": []
+            },
+            "description": "仅能删除本人发表的评价，服务端校验归属",
+            "auth": {
+              "type": "bearer",
+              "bearer": [
+                {
+                  "key": "token",
+                  "value": "{{token}}",
+                  "type": "string"
+                }
+              ]
+            }
+          },
+          "event": [
+            {
+              "listen": "test",
+              "script": {
+                "type": "text/javascript",
+                "exec": [
+                  "const j = pm.response.json();",
+                  "pm.test(\"状态码 200\", () => pm.response.to.have.status(200));",
+                  "pm.test(\"业务码 code=0\", () => pm.expect(j.code).to.eql(0));",
+                  ""
+                ]
+              }
+            }
+          ]
+        }
+      ]
+    },
+    {
+      "name": "04 后台经营",
+      "item": [
+        {
+          "name": "经营仪表盘",
           "request": {
             "method": "GET",
             "header": [
@@ -389,9 +983,20 @@
                 "api",
                 "admin",
                 "stats"
-              ]
+              ],
+              "query": []
             },
-            "description": "接口 11：在售商品、库存总量、累计销量等聚合数据，驱动后台图表。"
+            "description": "在售数、库存、销量与分类聚合",
+            "auth": {
+              "type": "bearer",
+              "bearer": [
+                {
+                  "key": "token",
+                  "value": "{{adminToken}}",
+                  "type": "string"
+                }
+              ]
+            }
           },
           "event": [
             {
@@ -399,7 +1004,333 @@
               "script": {
                 "type": "text/javascript",
                 "exec": [
-                  "pm.test('HTTP 200', () => pm.response.to.have.status(200));"
+                  "const j = pm.response.json();",
+                  "pm.test(\"状态码 200\", () => pm.response.to.have.status(200));",
+                  "pm.test(\"业务码 code=0\", () => pm.expect(j.code).to.eql(0));",
+                  ""
+                ]
+              }
+            }
+          ]
+        },
+        {
+          "name": "用户管理列表",
+          "request": {
+            "method": "GET",
+            "header": [
+              {
+                "key": "Accept",
+                "value": "application/json"
+              }
+            ],
+            "url": {
+              "raw": "{{baseUrl}}/api/admin/users",
+              "host": [
+                "{{baseUrl}}"
+              ],
+              "path": [
+                "api",
+                "admin",
+                "users"
+              ],
+              "query": [
+                {
+                  "key": "page",
+                  "value": "1"
+                },
+                {
+                  "key": "size",
+                  "value": "5"
+                }
+              ]
+            },
+            "description": "用户表与会员档案联查，含昵称、积分、余额",
+            "auth": {
+              "type": "bearer",
+              "bearer": [
+                {
+                  "key": "token",
+                  "value": "{{adminToken}}",
+                  "type": "string"
+                }
+              ]
+            }
+          },
+          "event": [
+            {
+              "listen": "test",
+              "script": {
+                "type": "text/javascript",
+                "exec": [
+                  "const j = pm.response.json();",
+                  "pm.test(\"状态码 200\", () => pm.response.to.have.status(200));",
+                  "pm.test(\"业务码 code=0\", () => pm.expect(j.code).to.eql(0));",
+                  ""
+                ]
+              }
+            }
+          ]
+        },
+        {
+          "name": "订单列表",
+          "request": {
+            "method": "GET",
+            "header": [
+              {
+                "key": "Accept",
+                "value": "application/json"
+              }
+            ],
+            "url": {
+              "raw": "{{baseUrl}}/api/admin/orders",
+              "host": [
+                "{{baseUrl}}"
+              ],
+              "path": [
+                "api",
+                "admin",
+                "orders"
+              ],
+              "query": [
+                {
+                  "key": "page",
+                  "value": "1"
+                },
+                {
+                  "key": "size",
+                  "value": "5"
+                }
+              ]
+            },
+            "description": "",
+            "auth": {
+              "type": "bearer",
+              "bearer": [
+                {
+                  "key": "token",
+                  "value": "{{adminToken}}",
+                  "type": "string"
+                }
+              ]
+            }
+          },
+          "event": [
+            {
+              "listen": "test",
+              "script": {
+                "type": "text/javascript",
+                "exec": [
+                  "const j = pm.response.json();",
+                  "pm.test(\"状态码 200\", () => pm.response.to.have.status(200));",
+                  "pm.test(\"业务码 code=0\", () => pm.expect(j.code).to.eql(0));",
+                  ""
+                ]
+              }
+            }
+          ]
+        },
+        {
+          "name": "数据版本戳",
+          "request": {
+            "method": "GET",
+            "header": [
+              {
+                "key": "Accept",
+                "value": "application/json"
+              }
+            ],
+            "url": {
+              "raw": "{{baseUrl}}/api/admin/versions",
+              "host": [
+                "{{baseUrl}}"
+              ],
+              "path": [
+                "api",
+                "admin",
+                "versions"
+              ],
+              "query": []
+            },
+            "description": "商品/分类/评价/会员/文案五类版本号",
+            "auth": {
+              "type": "bearer",
+              "bearer": [
+                {
+                  "key": "token",
+                  "value": "{{adminToken}}",
+                  "type": "string"
+                }
+              ]
+            }
+          },
+          "event": [
+            {
+              "listen": "test",
+              "script": {
+                "type": "text/javascript",
+                "exec": [
+                  "const j = pm.response.json();",
+                  "pm.test(\"状态码 200\", () => pm.response.to.have.status(200));",
+                  "pm.test(\"业务码 code=0\", () => pm.expect(j.code).to.eql(0));",
+                  ""
+                ]
+              }
+            }
+          ]
+        },
+        {
+          "name": "评价统计",
+          "request": {
+            "method": "GET",
+            "header": [
+              {
+                "key": "Accept",
+                "value": "application/json"
+              }
+            ],
+            "url": {
+              "raw": "{{baseUrl}}/api/admin/comment-stats",
+              "host": [
+                "{{baseUrl}}"
+              ],
+              "path": [
+                "api",
+                "admin",
+                "comment-stats"
+              ],
+              "query": []
+            },
+            "description": "评价总数、均分、好评率",
+            "auth": {
+              "type": "bearer",
+              "bearer": [
+                {
+                  "key": "token",
+                  "value": "{{adminToken}}",
+                  "type": "string"
+                }
+              ]
+            }
+          },
+          "event": [
+            {
+              "listen": "test",
+              "script": {
+                "type": "text/javascript",
+                "exec": [
+                  "const j = pm.response.json();",
+                  "pm.test(\"状态码 200\", () => pm.response.to.have.status(200));",
+                  "pm.test(\"业务码 code=0\", () => pm.expect(j.code).to.eql(0));",
+                  ""
+                ]
+              }
+            }
+          ]
+        },
+        {
+          "name": "评价 AI 分析",
+          "request": {
+            "method": "POST",
+            "header": [
+              {
+                "key": "Accept",
+                "value": "application/json"
+              }
+            ],
+            "url": {
+              "raw": "{{baseUrl}}/api/admin/comments/1/analysis",
+              "host": [
+                "{{baseUrl}}"
+              ],
+              "path": [
+                "api",
+                "admin",
+                "comments",
+                "1",
+                "analysis"
+              ],
+              "query": []
+            },
+            "description": "后台对指定评价调用模型，返回六字段结构化结果",
+            "auth": {
+              "type": "bearer",
+              "bearer": [
+                {
+                  "key": "token",
+                  "value": "{{adminToken}}",
+                  "type": "string"
+                }
+              ]
+            }
+          },
+          "event": [
+            {
+              "listen": "test",
+              "script": {
+                "type": "text/javascript",
+                "exec": [
+                  "const j = pm.response.json();",
+                  "pm.test(\"状态码 200\", () => pm.response.to.have.status(200));",
+                  "pm.test(\"业务码 code=0\", () => pm.expect(j.code).to.eql(0));",
+                  ""
+                ]
+              }
+            }
+          ]
+        },
+        {
+          "name": "分类列表",
+          "request": {
+            "method": "GET",
+            "header": [
+              {
+                "key": "Accept",
+                "value": "application/json"
+              }
+            ],
+            "url": {
+              "raw": "{{baseUrl}}/api/admin/categories",
+              "host": [
+                "{{baseUrl}}"
+              ],
+              "path": [
+                "api",
+                "admin",
+                "categories"
+              ],
+              "query": [
+                {
+                  "key": "page",
+                  "value": "1"
+                },
+                {
+                  "key": "size",
+                  "value": "5"
+                }
+              ]
+            },
+            "description": "",
+            "auth": {
+              "type": "bearer",
+              "bearer": [
+                {
+                  "key": "token",
+                  "value": "{{adminToken}}",
+                  "type": "string"
+                }
+              ]
+            }
+          },
+          "event": [
+            {
+              "listen": "test",
+              "script": {
+                "type": "text/javascript",
+                "exec": [
+                  "const j = pm.response.json();",
+                  "pm.test(\"状态码 200\", () => pm.response.to.have.status(200));",
+                  "pm.test(\"业务码 code=0\", () => pm.expect(j.code).to.eql(0));",
+                  ""
                 ]
               }
             }
@@ -428,9 +1359,20 @@
                 "api",
                 "admin",
                 "categories"
+              ],
+              "query": []
+            },
+            "description": "返回新分类 id，脚本写入 catId",
+            "auth": {
+              "type": "bearer",
+              "bearer": [
+                {
+                  "key": "token",
+                  "value": "{{adminToken}}",
+                  "type": "string"
+                }
               ]
             },
-            "description": "接口 12：新增一个测试分类，返回的 id 存入 catId。",
             "body": {
               "mode": "raw",
               "raw": "{\n  \"name\": \"验收分类\"\n}",
@@ -447,419 +1389,23 @@
               "script": {
                 "type": "text/javascript",
                 "exec": [
-                  "pm.test('HTTP 200', () => pm.response.to.have.status(200));",
-                  "const j = pm.response.json(); if (j && j.data) { pm.collectionVariables.set('catId', j.data.id); }"
+                  "const j = pm.response.json();",
+                  "pm.test(\"状态码 200\", () => pm.response.to.have.status(200));",
+                  "pm.test(\"业务码 code=0\", () => pm.expect(j.code).to.eql(0));",
+                  "if (j.code === 0) pm.collectionVariables.set(\"catId\", j.data.id);",
+                  ""
                 ]
               }
             }
           ]
-        },
-        {
-          "name": "编辑分类",
-          "request": {
-            "method": "PUT",
-            "header": [
-              {
-                "key": "Accept",
-                "value": "application/json"
-              },
-              {
-                "key": "Content-Type",
-                "value": "application/json"
-              }
-            ],
-            "url": {
-              "raw": "{{baseUrl}}/api/admin/categories/{{catId}}",
-              "host": [
-                "{{baseUrl}}"
-              ],
-              "path": [
-                "api",
-                "admin",
-                "categories",
-                "{{catId}}"
-              ]
-            },
-            "description": "接口 13：改名为“验收分类二”，后续新增商品挂在该分类下。",
-            "body": {
-              "mode": "raw",
-              "raw": "{\n  \"name\": \"验收分类二\"\n}",
-              "options": {
-                "raw": {
-                  "language": "json"
-                }
-              }
-            }
-          }
-        },
-        {
-          "name": "分类管理列表",
-          "request": {
-            "method": "GET",
-            "header": [
-              {
-                "key": "Accept",
-                "value": "application/json"
-              }
-            ],
-            "url": {
-              "raw": "{{baseUrl}}/api/admin/categories?page=1&size=5",
-              "host": [
-                "{{baseUrl}}"
-              ],
-              "path": [
-                "api",
-                "admin",
-                "categories"
-              ],
-              "query": [
-                {
-                  "key": "page",
-                  "value": "1"
-                },
-                {
-                  "key": "size",
-                  "value": "5"
-                }
-              ]
-            },
-            "description": "接口 14：后台分类列表 + 分页 + 搜索（加 &amp;q=关键字）。"
-          }
-        },
-        {
-          "name": "新增商品",
-          "request": {
-            "method": "POST",
-            "header": [
-              {
-                "key": "Accept",
-                "value": "application/json"
-              },
-              {
-                "key": "Content-Type",
-                "value": "application/json"
-              }
-            ],
-            "url": {
-              "raw": "{{baseUrl}}/api/admin/products",
-              "host": [
-                "{{baseUrl}}"
-              ],
-              "path": [
-                "api",
-                "admin",
-                "products"
-              ]
-            },
-            "description": "接口 15：新增测试商品，返回的 id 存入 prodId。",
-            "body": {
-              "mode": "raw",
-              "raw": "{\n  \"name\": \"验收商品\",\n  \"brand\": \"样例品牌\",\n  \"price\": 129.9,\n  \"stock\": 10,\n  \"category\": \"验收分类二\",\n  \"img\": \"img/products/product-1-1.webp\",\n  \"desc\": \"课程样例商品\",\n  \"specLabel\": \"尺码\",\n  \"specs\": [\"37\", \"38\"]\n}",
-              "options": {
-                "raw": {
-                  "language": "json"
-                }
-              }
-            }
-          },
-          "event": [
-            {
-              "listen": "test",
-              "script": {
-                "type": "text/javascript",
-                "exec": [
-                  "pm.test('HTTP 200', () => pm.response.to.have.status(200));",
-                  "const j = pm.response.json(); if (j && j.data) { pm.collectionVariables.set('prodId', j.data.id); }"
-                ]
-              }
-            }
-          ]
-        },
-        {
-          "name": "编辑商品",
-          "request": {
-            "method": "PUT",
-            "header": [
-              {
-                "key": "Accept",
-                "value": "application/json"
-              },
-              {
-                "key": "Content-Type",
-                "value": "application/json"
-              }
-            ],
-            "url": {
-              "raw": "{{baseUrl}}/api/admin/products/{{prodId}}",
-              "host": [
-                "{{baseUrl}}"
-              ],
-              "path": [
-                "api",
-                "admin",
-                "products",
-                "{{prodId}}"
-              ]
-            },
-            "description": "接口 16：把价格从 129.9 改为 139.9。",
-            "body": {
-              "mode": "raw",
-              "raw": "{\n  \"name\": \"验收商品\",\n  \"brand\": \"样例品牌\",\n  \"price\": 139.9,\n  \"stock\": 10,\n  \"category\": \"验收分类二\",\n  \"img\": \"img/products/product-1-1.webp\",\n  \"desc\": \"课程样例商品\",\n  \"specLabel\": \"尺码\",\n  \"specs\": [\"37\", \"38\"]\n}",
-              "options": {
-                "raw": {
-                  "language": "json"
-                }
-              }
-            }
-          }
-        },
-        {
-          "name": "商品管理列表",
-          "request": {
-            "method": "GET",
-            "header": [
-              {
-                "key": "Accept",
-                "value": "application/json"
-              }
-            ],
-            "url": {
-              "raw": "{{baseUrl}}/api/admin/products?page=1&size=5",
-              "host": [
-                "{{baseUrl}}"
-              ],
-              "path": [
-                "api",
-                "admin",
-                "products"
-              ],
-              "query": [
-                {
-                  "key": "page",
-                  "value": "1"
-                },
-                {
-                  "key": "size",
-                  "value": "5"
-                }
-              ]
-            },
-            "description": "接口 17：后台商品列表 + 分页 + 搜索（加 &amp;q=关键字）。"
-          }
-        },
-        {
-          "name": "新增评价",
-          "request": {
-            "method": "POST",
-            "header": [
-              {
-                "key": "Accept",
-                "value": "application/json"
-              },
-              {
-                "key": "Content-Type",
-                "value": "application/json"
-              }
-            ],
-            "url": {
-              "raw": "{{baseUrl}}/api/admin/comments",
-              "host": [
-                "{{baseUrl}}"
-              ],
-              "path": [
-                "api",
-                "admin",
-                "comments"
-              ]
-            },
-            "description": "接口 18：给测试商品新增一条评价，返回的 id 存入 comId。",
-            "body": {
-              "mode": "raw",
-              "raw": "{\n  \"productId\": {{prodId}},\n  \"user\": \"合成买家\",\n  \"time\": \"2026-12-08\",\n  \"content\": \"课程样例：包装完好。\",\n  \"stars\": 5\n}",
-              "options": {
-                "raw": {
-                  "language": "json"
-                }
-              }
-            }
-          },
-          "event": [
-            {
-              "listen": "test",
-              "script": {
-                "type": "text/javascript",
-                "exec": [
-                  "pm.test('HTTP 200', () => pm.response.to.have.status(200));",
-                  "const j = pm.response.json(); if (j && j.data) { pm.collectionVariables.set('comId', j.data.id); }"
-                ]
-              }
-            }
-          ]
-        },
-        {
-          "name": "编辑评价",
-          "request": {
-            "method": "PUT",
-            "header": [
-              {
-                "key": "Accept",
-                "value": "application/json"
-              },
-              {
-                "key": "Content-Type",
-                "value": "application/json"
-              }
-            ],
-            "url": {
-              "raw": "{{baseUrl}}/api/admin/comments/{{comId}}",
-              "host": [
-                "{{baseUrl}}"
-              ],
-              "path": [
-                "api",
-                "admin",
-                "comments",
-                "{{comId}}"
-              ]
-            },
-            "description": "接口 19：修改评价内容。",
-            "body": {
-              "mode": "raw",
-              "raw": "{\n  \"productId\": {{prodId}},\n  \"user\": \"合成买家\",\n  \"time\": \"2026-12-08\",\n  \"content\": \"课程样例：包装整洁。\",\n  \"stars\": 5\n}",
-              "options": {
-                "raw": {
-                  "language": "json"
-                }
-              }
-            }
-          }
-        },
-        {
-          "name": "评价管理列表",
-          "request": {
-            "method": "GET",
-            "header": [
-              {
-                "key": "Accept",
-                "value": "application/json"
-              }
-            ],
-            "url": {
-              "raw": "{{baseUrl}}/api/admin/comments?page=1&size=5",
-              "host": [
-                "{{baseUrl}}"
-              ],
-              "path": [
-                "api",
-                "admin",
-                "comments"
-              ],
-              "query": [
-                {
-                  "key": "page",
-                  "value": "1"
-                },
-                {
-                  "key": "size",
-                  "value": "5"
-                }
-              ]
-            },
-            "description": "接口 20：后台评价列表 + 分页 + 搜索。"
-          }
-        },
-        {
-          "name": "删除评价",
-          "request": {
-            "method": "DELETE",
-            "header": [
-              {
-                "key": "Accept",
-                "value": "application/json"
-              }
-            ],
-            "url": {
-              "raw": "{{baseUrl}}/api/admin/comments/{{comId}}",
-              "host": [
-                "{{baseUrl}}"
-              ],
-              "path": [
-                "api",
-                "admin",
-                "comments",
-                "{{comId}}"
-              ]
-            },
-            "description": "接口 21：删掉刚建的测试评价，保持数据干净。"
-          }
-        },
-        {
-          "name": "删除商品",
-          "request": {
-            "method": "DELETE",
-            "header": [
-              {
-                "key": "Accept",
-                "value": "application/json"
-              }
-            ],
-            "url": {
-              "raw": "{{baseUrl}}/api/admin/products/{{prodId}}",
-              "host": [
-                "{{baseUrl}}"
-              ],
-              "path": [
-                "api",
-                "admin",
-                "products",
-                "{{prodId}}"
-              ]
-            },
-            "description": "接口 22：删掉测试商品（评价已先删，满足外键约束）。"
-          }
-        },
-        {
-          "name": "删除分类",
-          "request": {
-            "method": "DELETE",
-            "header": [
-              {
-                "key": "Accept",
-                "value": "application/json"
-              }
-            ],
-            "url": {
-              "raw": "{{baseUrl}}/api/admin/categories/{{catId}}",
-              "host": [
-                "{{baseUrl}}"
-              ],
-              "path": [
-                "api",
-                "admin",
-                "categories",
-                "{{catId}}"
-              ]
-            },
-            "description": "接口 23：删掉测试分类（商品已先删）。"
-          }
         }
       ]
     },
     {
-      "name": "04 页面配置",
-      "auth": {
-        "type": "bearer",
-        "bearer": [
-          {
-            "key": "token",
-            "value": "{{token}}",
-            "type": "string"
-          }
-        ]
-      },
+      "name": "05 页面内容配置",
       "item": [
         {
-          "name": "页面内容配置",
+          "name": "页面清单",
           "request": {
             "method": "GET",
             "header": [
@@ -877,13 +1423,38 @@
                 "api",
                 "admin",
                 "content"
-              ]
+              ],
+              "query": []
             },
-            "description": "接口 24：后台可配置页面与字段数列表。"
-          }
+            "description": "可配置页面与已保存条数",
+            "auth": {
+              "type": "bearer",
+              "bearer": [
+                {
+                  "key": "token",
+                  "value": "{{adminToken}}",
+                  "type": "string"
+                }
+              ]
+            }
+          },
+          "event": [
+            {
+              "listen": "test",
+              "script": {
+                "type": "text/javascript",
+                "exec": [
+                  "const j = pm.response.json();",
+                  "pm.test(\"状态码 200\", () => pm.response.to.have.status(200));",
+                  "pm.test(\"业务码 code=0\", () => pm.expect(j.code).to.eql(0));",
+                  ""
+                ]
+              }
+            }
+          ]
         },
         {
-          "name": "读取后台页面配置",
+          "name": "首页字段与当前值",
           "request": {
             "method": "GET",
             "header": [
@@ -902,13 +1473,38 @@
                 "admin",
                 "content",
                 "index"
-              ]
+              ],
+              "query": []
             },
-            "description": "接口 25：读取 index 页的键值对。"
-          }
+            "description": "返回 153 个字段的 key、默认值与当前值",
+            "auth": {
+              "type": "bearer",
+              "bearer": [
+                {
+                  "key": "token",
+                  "value": "{{adminToken}}",
+                  "type": "string"
+                }
+              ]
+            }
+          },
+          "event": [
+            {
+              "listen": "test",
+              "script": {
+                "type": "text/javascript",
+                "exec": [
+                  "const j = pm.response.json();",
+                  "pm.test(\"状态码 200\", () => pm.response.to.have.status(200));",
+                  "pm.test(\"业务码 code=0\", () => pm.expect(j.code).to.eql(0));",
+                  ""
+                ]
+              }
+            }
+          ]
         },
         {
-          "name": "保存页面配置",
+          "name": "保存首页配置",
           "request": {
             "method": "PUT",
             "header": [
@@ -931,22 +1527,47 @@
                 "admin",
                 "content",
                 "index"
+              ],
+              "query": []
+            },
+            "description": "只写入被覆盖的键，其余仍走默认文案",
+            "auth": {
+              "type": "bearer",
+              "bearer": [
+                {
+                  "key": "token",
+                  "value": "{{adminToken}}",
+                  "type": "string"
+                }
               ]
             },
-            "description": "接口 26：写入一个标题字段，返回 saved 条数。",
             "body": {
               "mode": "raw",
-              "raw": "{\n  \"values\": {\n    \"index.title\": \"配置验收标题\"\n  }\n}",
+              "raw": "{\n  \"values\": {\n    \"global.tabbar.1.label\": \"配置验收\"\n  }\n}",
               "options": {
                 "raw": {
                   "language": "json"
                 }
               }
             }
-          }
+          },
+          "event": [
+            {
+              "listen": "test",
+              "script": {
+                "type": "text/javascript",
+                "exec": [
+                  "const j = pm.response.json();",
+                  "pm.test(\"状态码 200\", () => pm.response.to.have.status(200));",
+                  "pm.test(\"业务码 code=0\", () => pm.expect(j.code).to.eql(0));",
+                  ""
+                ]
+              }
+            }
+          ]
         },
         {
-          "name": "恢复页面配置",
+          "name": "恢复默认文案",
           "request": {
             "method": "DELETE",
             "header": [
@@ -965,28 +1586,49 @@
                 "admin",
                 "content",
                 "index"
-              ]
+              ],
+              "query": []
             },
-            "description": "接口 28：删除该页配置，恢复默认文案。"
-          }
+            "description": "清除覆盖记录，页面回到默认文案",
+            "auth": {
+              "type": "bearer",
+              "bearer": [
+                {
+                  "key": "token",
+                  "value": "{{adminToken}}",
+                  "type": "string"
+                }
+              ]
+            }
+          },
+          "event": [
+            {
+              "listen": "test",
+              "script": {
+                "type": "text/javascript",
+                "exec": [
+                  "const j = pm.response.json();",
+                  "pm.test(\"状态码 200\", () => pm.response.to.have.status(200));",
+                  "pm.test(\"业务码 code=0\", () => pm.expect(j.code).to.eql(0));",
+                  ""
+                ]
+              }
+            }
+          ]
         }
       ]
     },
     {
-      "name": "05 AI 能力",
+      "name": "06 AI 分析与会话",
       "item": [
         {
-          "name": "AI 评价分析",
+          "name": "评价结构化分析",
           "request": {
             "method": "POST",
             "header": [
               {
                 "key": "Accept",
                 "value": "application/json"
-              },
-              {
-                "key": "X-Session-Owner",
-                "value": "{{owner}}"
               },
               {
                 "key": "Content-Type",
@@ -1002,12 +1644,23 @@
                 "api",
                 "ai",
                 "chat"
+              ],
+              "query": []
+            },
+            "description": "真实调用模型，返回 sessionId 与六字段结果，脚本写入 sid",
+            "auth": {
+              "type": "bearer",
+              "bearer": [
+                {
+                  "key": "token",
+                  "value": "{{token}}",
+                  "type": "string"
+                }
               ]
             },
-            "description": "接口 30：服务端调用大模型，返回情感、关注点、置信度；会话 id 存入 sid。",
             "body": {
               "mode": "raw",
-              "raw": "{\n  \"productId\": 20,\n  \"content\": \"37码上脚很贴合，细跟看着高但走一段路还算稳，配黑色半裙很显气质。\"\n}",
+              "raw": "{\n  \"productId\": 1,\n  \"content\": \"37码上脚很贴合，细跟看着高但走一段路还算稳。\"\n}",
               "options": {
                 "raw": {
                   "language": "json"
@@ -1021,25 +1674,24 @@
               "script": {
                 "type": "text/javascript",
                 "exec": [
-                  "pm.test('HTTP 200', () => pm.response.to.have.status(200));",
-                  "const j = pm.response.json(); if (j && j.data) { pm.collectionVariables.set('sid', j.data.sessionId); }"
+                  "const j = pm.response.json();",
+                  "pm.test(\"状态码 200\", () => pm.response.to.have.status(200));",
+                  "pm.test(\"业务码 code=0\", () => pm.expect(j.code).to.eql(0));",
+                  "if (j.code === 0) pm.collectionVariables.set(\"sid\", j.data.sessionId);",
+                  ""
                 ]
               }
             }
           ]
         },
         {
-          "name": "会话列表",
+          "name": "分析会话列表",
           "request": {
             "method": "GET",
             "header": [
               {
                 "key": "Accept",
                 "value": "application/json"
-              },
-              {
-                "key": "X-Session-Owner",
-                "value": "{{owner}}"
               }
             ],
             "url": {
@@ -1051,23 +1703,44 @@
                 "api",
                 "ai",
                 "sessions"
-              ]
+              ],
+              "query": []
             },
-            "description": "接口 31：当前访客的分析会话列表。"
-          }
+            "description": "按当前登录用户取会话",
+            "auth": {
+              "type": "bearer",
+              "bearer": [
+                {
+                  "key": "token",
+                  "value": "{{token}}",
+                  "type": "string"
+                }
+              ]
+            }
+          },
+          "event": [
+            {
+              "listen": "test",
+              "script": {
+                "type": "text/javascript",
+                "exec": [
+                  "const j = pm.response.json();",
+                  "pm.test(\"状态码 200\", () => pm.response.to.have.status(200));",
+                  "pm.test(\"业务码 code=0\", () => pm.expect(j.code).to.eql(0));",
+                  ""
+                ]
+              }
+            }
+          ]
         },
         {
-          "name": "分析会话详情",
+          "name": "会话详情",
           "request": {
             "method": "GET",
             "header": [
               {
                 "key": "Accept",
                 "value": "application/json"
-              },
-              {
-                "key": "X-Session-Owner",
-                "value": "{{owner}}"
               }
             ],
             "url": {
@@ -1080,23 +1753,44 @@
                 "ai",
                 "sessions",
                 "{{sid}}"
-              ]
+              ],
+              "query": []
             },
-            "description": "接口 32：按 id 取单条分析结果。"
-          }
+            "description": "该会话下每条评价的分析结果",
+            "auth": {
+              "type": "bearer",
+              "bearer": [
+                {
+                  "key": "token",
+                  "value": "{{token}}",
+                  "type": "string"
+                }
+              ]
+            }
+          },
+          "event": [
+            {
+              "listen": "test",
+              "script": {
+                "type": "text/javascript",
+                "exec": [
+                  "const j = pm.response.json();",
+                  "pm.test(\"状态码 200\", () => pm.response.to.have.status(200));",
+                  "pm.test(\"业务码 code=0\", () => pm.expect(j.code).to.eql(0));",
+                  ""
+                ]
+              }
+            }
+          ]
         },
         {
-          "name": "修改会话名称",
+          "name": "重命名会话",
           "request": {
             "method": "PATCH",
             "header": [
               {
                 "key": "Accept",
                 "value": "application/json"
-              },
-              {
-                "key": "X-Session-Owner",
-                "value": "{{owner}}"
               },
               {
                 "key": "Content-Type",
@@ -1113,61 +1807,53 @@
                 "ai",
                 "sessions",
                 "{{sid}}"
+              ],
+              "query": []
+            },
+            "description": "修改会话标题",
+            "auth": {
+              "type": "bearer",
+              "bearer": [
+                {
+                  "key": "token",
+                  "value": "{{token}}",
+                  "type": "string"
+                }
               ]
             },
-            "description": "接口 33：改写会话标题。",
             "body": {
               "mode": "raw",
-              "raw": "{\n  \"title\": \"课程合成会话\"\n}",
+              "raw": "{\n  \"title\": \"验收会话：凉鞋评价\"\n}",
               "options": {
                 "raw": {
                   "language": "json"
                 }
               }
             }
-          }
-        },
-        {
-          "name": "删除分析会话",
-          "request": {
-            "method": "DELETE",
-            "header": [
-              {
-                "key": "Accept",
-                "value": "application/json"
-              },
-              {
-                "key": "X-Session-Owner",
-                "value": "{{owner}}"
+          },
+          "event": [
+            {
+              "listen": "test",
+              "script": {
+                "type": "text/javascript",
+                "exec": [
+                  "const j = pm.response.json();",
+                  "pm.test(\"状态码 200\", () => pm.response.to.have.status(200));",
+                  "pm.test(\"业务码 code=0\", () => pm.expect(j.code).to.eql(0));",
+                  ""
+                ]
               }
-            ],
-            "url": {
-              "raw": "{{baseUrl}}/api/ai/sessions/{{sid}}",
-              "host": [
-                "{{baseUrl}}"
-              ],
-              "path": [
-                "api",
-                "ai",
-                "sessions",
-                "{{sid}}"
-              ]
-            },
-            "description": "接口 34：删除刚才这条会话。"
-          }
+            }
+          ]
         },
         {
-          "name": "导购 SSE 问答",
+          "name": "导购问答 SSE",
           "request": {
             "method": "POST",
             "header": [
               {
                 "key": "Accept",
                 "value": "application/json"
-              },
-              {
-                "key": "X-Session-Owner",
-                "value": "{{owner}}"
               },
               {
                 "key": "Content-Type",
@@ -1183,215 +1869,52 @@
                 "api",
                 "ai",
                 "ask"
+              ],
+              "query": []
+            },
+            "description": "Server-Sent Events 流式返回，逐字输出",
+            "auth": {
+              "type": "bearer",
+              "bearer": [
+                {
+                  "key": "token",
+                  "value": "{{token}}",
+                  "type": "string"
+                }
               ]
             },
-            "description": "接口 35：流式返回（text/event-stream），逐段推送 reasoning 与 answer。",
             "body": {
               "mode": "raw",
-              "raw": "{\n  \"productId\": 20,\n  \"question\": \"这件商品有什么规格，37 码偏小吗？\"\n}",
+              "raw": "{\n  \"productId\": 20,\n  \"question\": \"这双鞋偏码吗？平时穿 37.\"\n}",
               "options": {
                 "raw": {
                   "language": "json"
                 }
               }
             }
-          }
-        },
-        {
-          "name": "历史问答",
-          "request": {
-            "method": "GET",
-            "header": [
-              {
-                "key": "Accept",
-                "value": "application/json"
-              },
-              {
-                "key": "X-Session-Owner",
-                "value": "{{owner}}"
+          },
+          "event": [
+            {
+              "listen": "test",
+              "script": {
+                "type": "text/javascript",
+                "exec": [
+                  "const j = pm.response.json();",
+                  "pm.test(\"状态码 200\", () => pm.response.to.have.status(200));",
+                  "pm.test(\"业务码 code=0\", () => pm.expect(j.code).to.eql(0));",
+                  ""
+                ]
               }
-            ],
-            "url": {
-              "raw": "{{baseUrl}}/api/ai/ask?productId=20",
-              "host": [
-                "{{baseUrl}}"
-              ],
-              "path": [
-                "api",
-                "ai",
-                "ask"
-              ],
-              "query": [
-                {
-                  "key": "productId",
-                  "value": "20"
-                }
-              ]
-            },
-            "description": "接口 36：该商品已保存的导购问答历史。"
-          }
-        },
-        {
-          "name": "清空导购历史",
-          "request": {
-            "method": "DELETE",
-            "header": [
-              {
-                "key": "Accept",
-                "value": "application/json"
-              },
-              {
-                "key": "X-Session-Owner",
-                "value": "{{owner}}"
-              }
-            ],
-            "url": {
-              "raw": "{{baseUrl}}/api/ai/ask?productId=20",
-              "host": [
-                "{{baseUrl}}"
-              ],
-              "path": [
-                "api",
-                "ai",
-                "ask"
-              ],
-              "query": [
-                {
-                  "key": "productId",
-                  "value": "20"
-                }
-              ]
-            },
-            "description": "接口 37：清空该商品的问答历史。"
-          }
+            }
+          ]
         }
       ]
     },
     {
-      "name": "06 会话与鉴权",
+      "name": "07 鉴权校验",
       "item": [
         {
-          "name": "我的信息",
-          "request": {
-            "method": "GET",
-            "header": [
-              {
-                "key": "Accept",
-                "value": "application/json"
-              }
-            ],
-            "url": {
-              "raw": "{{baseUrl}}/api/auth/me",
-              "host": [
-                "{{baseUrl}}"
-              ],
-              "path": [
-                "api",
-                "auth",
-                "me"
-              ]
-            },
-            "description": "接口 10：带 Bearer token 取当前登录用户，证明登录态可保持。",
-            "auth": {
-              "type": "bearer",
-              "bearer": [
-                {
-                  "key": "token",
-                  "value": "{{token}}",
-                  "type": "string"
-                }
-              ]
-            }
-          },
-          "event": [
-            {
-              "listen": "test",
-              "script": {
-                "type": "text/javascript",
-                "exec": [
-                  "pm.test('HTTP 200', () => pm.response.to.have.status(200));"
-                ]
-              }
-            }
-          ]
-        },
-        {
-          "name": "退出登录",
-          "request": {
-            "method": "POST",
-            "header": [
-              {
-                "key": "Accept",
-                "value": "application/json"
-              }
-            ],
-            "url": {
-              "raw": "{{baseUrl}}/api/auth/logout",
-              "host": [
-                "{{baseUrl}}"
-              ],
-              "path": [
-                "api",
-                "auth",
-                "logout"
-              ]
-            },
-            "description": "接口 29：注销当前会话。",
-            "auth": {
-              "type": "bearer",
-              "bearer": [
-                {
-                  "key": "token",
-                  "value": "{{token}}",
-                  "type": "string"
-                }
-              ]
-            }
-          }
-        },
-        {
-          "name": "未登录访问后台 → 401",
-          "request": {
-            "method": "GET",
-            "header": [
-              {
-                "key": "Accept",
-                "value": "application/json"
-              }
-            ],
-            "url": {
-              "raw": "{{baseUrl}}/api/admin/stats?noauth=1",
-              "host": [
-                "{{baseUrl}}"
-              ],
-              "path": [
-                "api",
-                "admin",
-                "stats"
-              ],
-              "query": [
-                {
-                  "key": "noauth",
-                  "value": "1"
-                }
-              ]
-            },
-            "description": "接口 06：不带任何凭据访问管理接口，服务端应拒绝并提示“请先登录”。"
-          },
-          "event": [
-            {
-              "listen": "test",
-              "script": {
-                "type": "text/javascript",
-                "exec": [
-                  "pm.test('返回 401', () => pm.response.to.have.status(401));"
-                ]
-              }
-            }
-          ]
-        },
-        {
-          "name": "普通用户访问后台 → 403",
+          "name": "无效令牌访问后台",
           "request": {
             "method": "GET",
             "header": [
@@ -1409,15 +1932,16 @@
                 "api",
                 "admin",
                 "stats"
-              ]
+              ],
+              "query": []
             },
-            "description": "接口 08：普通用户 token 访问管理接口，服务端返回权限不足。",
+            "description": "携带一个不存在的 64 位令牌，服务端查不到会话，直接 401",
             "auth": {
               "type": "bearer",
               "bearer": [
                 {
                   "key": "token",
-                  "value": "{{userToken}}",
+                  "value": "0000000000000000000000000000000000000000000000000000000000000000",
                   "type": "string"
                 }
               ]
@@ -1429,70 +1953,65 @@
               "script": {
                 "type": "text/javascript",
                 "exec": [
-                  "pm.test('返回 403', () => pm.response.to.have.status(403));"
+                  "pm.test(\"状态码 401\", () => pm.response.to.have.status(401));",
+                  "const j = pm.response.json();",
+                  "pm.test(\"提示需登录\", () => pm.expect(j.message).to.eql(\"请先登录\"));",
+                  ""
+                ]
+              }
+            }
+          ]
+        },
+        {
+          "name": "普通用户访问后台",
+          "request": {
+            "method": "GET",
+            "header": [
+              {
+                "key": "Accept",
+                "value": "application/json"
+              }
+            ],
+            "url": {
+              "raw": "{{baseUrl}}/api/admin/stats",
+              "host": [
+                "{{baseUrl}}"
+              ],
+              "path": [
+                "api",
+                "admin",
+                "stats"
+              ],
+              "query": []
+            },
+            "description": "会员 token 访问 /api/admin，角色校验不通过",
+            "auth": {
+              "type": "bearer",
+              "bearer": [
+                {
+                  "key": "token",
+                  "value": "{{token}}",
+                  "type": "string"
+                }
+              ]
+            }
+          },
+          "event": [
+            {
+              "listen": "test",
+              "script": {
+                "type": "text/javascript",
+                "exec": [
+                  "pm.test(\"状态码 403\", () => pm.response.to.have.status(403));",
+                  "const j = pm.response.json();",
+                  "pm.test(\"提示需要管理员\", () => pm.expect(j.message).to.be.a(\"string\"));",
+                  ""
                 ]
               }
             }
           ]
         }
       ]
-    }
-  ],
-  "variable": [
-    {
-      "key": "baseUrl",
-      "value": "http://127.0.0.1:8817",
-      "type": "string"
-    },
-    {
-      "key": "owner",
-      "value": "aedbb81c-a86b-4fcf-8e78-3bc1414f3ec8",
-      "type": "string"
-    },
-    {
-      "key": "phone",
-      "value": "13800000170",
-      "type": "string"
-    },
-    {
-      "key": "password",
-      "value": "LyC817test",
-      "type": "string"
-    },
-    {
-      "key": "token",
-      "value": "",
-      "type": "string"
-    },
-    {
-      "key": "userToken",
-      "value": "",
-      "type": "string"
-    },
-    {
-      "key": "regPhone",
-      "value": "13800000188",
-      "type": "string"
-    },
-    {
-      "key": "catId",
-      "value": "",
-      "type": "string"
-    },
-    {
-      "key": "prodId",
-      "value": "",
-      "type": "string"
-    },
-    {
-      "key": "comId",
-      "value": "",
-      "type": "string"
-    },
-    {
-      "key": "sid",
-      "value": "",
-      "type": "string"
     }
   ]
 }

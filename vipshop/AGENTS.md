@@ -26,8 +26,8 @@
 所有记录只追加，历史内容原样保留。提示词涉及凭据时先脱敏。
 
 - `liangyucheng_prompt.md` 位于 `vipshop/` 根目录，是项目唯一的提示词记录文件（原 `liangyucheng2_prompt.md`、`yuanlei_prompt.md`、`24001010817-梁钰承-prompt.md` 已合并进该文件并删除）。每次收到 AI 开发指令，只在该文件末尾追加时间、提示词全文和使用的大模型名称，不再新建或同步其它提示词记录文件。上级 `lyc_prompt.md` 按仓库通用规则继续记录。
-- `backend/lyc_interface.md` 用于记录新增或修改的接口。每条包含接口路径、HTTP 方法、请求参数及示例、响应结构及 JSON 示例、修改时间。原有 `backend/yuan_interface.md` 保留供历史查阅。
-- `backend/lyc_database.md` 用于记录建表、改表和数据插入。首次维护时先补齐完整建库、建表与样例数据基线，后续按执行顺序追加 SQL，包括测试数据的 `INSERT`，确保仅凭该文件即可在新机器重建数据库。原有 `backend/yuan_database.md` 保留供历史查阅。
+- `backend/lyc_interface.md` 是唯一的接口文档，用于记录新增或修改的接口。每条包含接口路径、HTTP 方法、请求参数及示例、响应结构及 JSON 示例、修改时间。原 `backend/yuan_interface.md` 已合并进该文件并删除。
+- `backend/lyc_database.md` 是唯一的数据库文档，用于记录建表、改表和数据插入。首次维护时先补齐完整建库、建表与样例数据基线，后续按执行顺序追加 SQL，包括测试数据的 `INSERT`，确保仅凭该文件即可在新机器重建数据库。原 `backend/yuan_database.md` 已合并进该文件并删除。
 - JSON 接口统一使用 `{ "code": 0, "msg": "提示信息", "data": {...} }`。`code` 为 `0` 表示成功，非 `0` 表示失败，并使用相应的 HTTP 状态码。已有兼容字段与 AI 流式接口的协议记录在接口文档中。
 
 ## 前端约定

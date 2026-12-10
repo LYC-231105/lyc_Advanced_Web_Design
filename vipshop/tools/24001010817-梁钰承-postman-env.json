@@ -1,28 +1,49 @@
 {
-  "name": "24001010817-梁钰承-本机",
+  "name": "24001010817-梁钰承-本机环境",
   "values": [
     {
       "key": "baseUrl",
       "value": "http://127.0.0.1:8817",
-      "type": "default",
       "enabled": true
     },
     {
-      "key": "phone",
-      "value": "13800000170",
-      "type": "default",
+      "key": "token",
+      "value": "",
       "enabled": true
     },
     {
-      "key": "password",
-      "value": "LyC817test",
-      "type": "default",
+      "key": "adminToken",
+      "value": "",
       "enabled": true
     },
     {
-      "key": "owner",
-      "value": "aedbb81c-a86b-4fcf-8e78-3bc1414f3ec8",
-      "type": "default",
+      "key": "memberId",
+      "value": "10",
+      "enabled": true
+    },
+    {
+      "key": "revision",
+      "value": "0",
+      "enabled": true
+    },
+    {
+      "key": "catId",
+      "value": "6",
+      "enabled": true
+    },
+    {
+      "key": "comId",
+      "value": "256",
+      "enabled": true
+    },
+    {
+      "key": "sid",
+      "value": "1",
+      "enabled": true
+    },
+    {
+      "key": "randomPhone",
+      "value": "13900001234",
       "enabled": true
     }
   ],

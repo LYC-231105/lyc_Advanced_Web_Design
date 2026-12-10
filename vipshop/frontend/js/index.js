@@ -5,7 +5,7 @@
    JS效果：
           2.秒杀倒计时
           3.猜你喜欢商品渲染 + 关键词搜索过滤
-   数据接口：data/seckill.json / data/products.json
+   数据接口：/api/shop/seckill / /api/shop/products
    ============================================================ */
 
 /* ---------- JS效果2：秒杀倒计时 ---------- */
@@ -17,8 +17,8 @@ function liangInitSeckill() {
 
     function lyc_pad(lyc_n) { return lyc_n < 10 ? "0" + lyc_n : "" + lyc_n; }
 
-    liangFetchJSON("data/seckill.json").then(function (lyc_res) {
-        lyc_labelEl.textContent = lyc_res.hour + "点结束";
+    liangAPI('shop/seckill').then(function (lyc_res) {
+        lyc_labelEl.textContent = (lyc_res.minute ? lyc_res.hour+":"+String(lyc_res.minute).padStart(2,"0") : lyc_res.hour+"点") + "结束";
 
         function lyc_tick() {
             var lyc_now = new Date();
@@ -68,8 +68,8 @@ function liangInitGoods() {
         lyc_countEl.textContent = "共" + lyc_list.length + "件";
     }
 
-    liangFetchJSON("data/products.json").then(function (lyc_res) {
-        lyc_allGoods = lyc_res.data;
+    liangAPI('shop/products').then(function (lyc_res) {
+        lyc_allGoods = lyc_res;
         lyc_render(lyc_allGoods);
     }).catch(function (lyc_err) {
         console.error(lyc_err);
@@ -82,13 +82,11 @@ function liangInitGoods() {
             lyc_render(lyc_allGoods);
             return;
         }
-        if(location.protocol!=='file:'){
-            try {const lyc_items=await liangAPI('shop/products?q='+encodeURIComponent(lyc_kw));
-                if(lyc_inputEl.value.trim().toLowerCase()!==lyc_kw)return;lyc_render(lyc_items);
-            }catch(lyc_e){liangToast('搜索失败，请重试');return;}
-        }else lyc_render(lyc_allGoods.filter(function (lyc_g) {
-            return [lyc_g.name, lyc_g.brand, lyc_g.category].join(" ").toLowerCase().indexOf(lyc_kw) > -1;
-        }));
+        try {
+            const lyc_items=await liangAPI('shop/products?q='+encodeURIComponent(lyc_kw));
+            if(lyc_inputEl.value.trim().toLowerCase()!==lyc_kw)return;
+            lyc_render(lyc_items);
+        } catch {liangToast('搜索失败，请重试');return;}
         lyc_listEl.closest("section").scrollIntoView({ behavior: "smooth", block: "start" });
         liangToast(lyc_kw ? "搜索：" + lyc_kw : "");
     }

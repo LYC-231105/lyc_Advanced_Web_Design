@@ -14,3 +14,6 @@
 .env
 */.env
 !*/.env.example
+
+# 编辑器本地设置（不上传）
+.vscode/

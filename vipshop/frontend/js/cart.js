@@ -1,8 +1,9 @@
 /* 姓名：梁钰承（lyc） | 学号：24001010817 | 维护日期：2026-12-07 | 模型：GPT-6（Codex） */
+await Promise.all([lyc_ready,LiangContent.loaded]);
 /* ============================================================
    唯品会特卖商城 - 购物车脚本
    24001010817 梁钰承
-   JS效果：列表渲染、全选联动、数量增减、删除、合计实时计算（localStorage）
+   JS效果：列表渲染、全选联动、数量增减、删除、合计实时计算（会员接口）
    ============================================================ */
 
 var lyc_priceSort = false;
@@ -49,7 +50,7 @@ document.querySelector('.lyc_bulk').addEventListener('click', async lyc_event =>
     if (lyc_action === 'clean') {
         const lyc_list = LiangCart.read();
         const lyc_unavailable = lyc_list.filter(lyc_item => lyc_item.stock <= 0);
-        if (lyc_unavailable.length) LiangCart.write(lyc_list.filter(lyc_item => lyc_item.stock > 0));
+        if (lyc_unavailable.length) await LiangCart.write(lyc_list.filter(lyc_item => lyc_item.stock > 0));
         liangToast(lyc_unavailable.length ? '已清理失效商品' : '当前没有失效商品');
         lyc_render(); return;
     }
@@ -61,9 +62,10 @@ document.querySelector('.lyc_bulk').addEventListener('click', async lyc_event =>
         return;
     }
     if (lyc_action === 'delete' && !confirm('删除已选的购物车商品？')) return;
-    if (lyc_action === 'save') localStorage.setItem('lyc_saved_products',JSON.stringify([...new Set([...liangReadList('lyc_saved_products'),...lyc_items.map(lyc_item=>lyc_item.id)])]));
     const lyc_keys = new Set(lyc_items.map(lyc_key));
-    LiangCart.write(LiangCart.read().filter(lyc_item=>!lyc_keys.has(lyc_key(lyc_item))));
+    const lyc_changes={liang_cart_list:LiangCart.read().filter(lyc_item=>!lyc_keys.has(lyc_key(lyc_item)))};
+    if (lyc_action==='save') lyc_changes.lyc_saved_products=[...new Set([...liangReadList('lyc_saved_products'),...lyc_items.map(lyc_item=>lyc_item.id)])];
+    await lyc_memberWrite('state',{changes:lyc_changes});
     liangToast(lyc_action === 'save' ? '已移入收藏' : '已删除'); lyc_render();
 });
 
@@ -166,14 +168,15 @@ function lyc_calcTotal() {
     document.getElementById('lyc_cart_saving').textContent = lyc_saving ? `比参考价省¥${(lyc_saving / 100).toFixed(2)}` : '';
     lyc_settleEl.disabled = lyc_count === 0;
     if (lyc_shipTextEl) {
-        lyc_shipTextEl.textContent = lyc_yuan >= 88
-            ? "已享自营满88元顺丰包邮 · 极速发货"
-            : "再买 ¥" + Math.max(0, 88 - lyc_yuan).toFixed(2) + " 即享自营满88元顺丰免邮";
+        const lyc_threshold=Number(LiangContent.get('cart.freeShipping'));
+        lyc_shipTextEl.textContent = lyc_yuan >= lyc_threshold
+            ? `已享自营满${lyc_threshold}元顺丰包邮 · 极速发货`
+            : "再买 ¥" + Math.max(0, lyc_threshold - lyc_yuan).toFixed(2) + ` 即享自营满${lyc_threshold}元顺丰免邮`;
     }
 }
 
 /* ---------- 事件委托：增减 / 删除 / 勾选 ---------- */
-lyc_listEl.addEventListener("click", function (lyc_e) {
+lyc_listEl.addEventListener("click", async function (lyc_e) {
     var lyc_btn = lyc_e.target.closest("button");
     if (!lyc_btn) return;
     var key = lyc_btn.getAttribute("data-key");
@@ -182,7 +185,7 @@ lyc_listEl.addEventListener("click", function (lyc_e) {
     var lyc_spec = key.split("-").slice(1).join("-");
 
     if (lyc_act === "del") {
-        LiangCart.remove(lyc_id, lyc_spec);
+        await LiangCart.remove(lyc_id, lyc_spec);
         liangToast("已从购物车移除");
         lyc_render();
         return;
@@ -199,13 +202,13 @@ lyc_listEl.addEventListener("click", function (lyc_e) {
     if (lyc_act === "minus") {
         item.count -= 1;
         if (item.count <= 0) {
-            LiangCart.remove(lyc_id, lyc_spec);
+            await LiangCart.remove(lyc_id, lyc_spec);
             liangToast("已从购物车移除");
         } else {
-            LiangCart.write(list);
+            await LiangCart.write(list);
         }
     } else {
-        LiangCart.write(list);
+        await LiangCart.write(list);
     }
     lyc_render();
 });
@@ -241,7 +244,7 @@ lyc_checkAllEl.addEventListener("change", function () {
 });
 
 /* ---------- 去结算 ---------- */
-lyc_settleEl.addEventListener("click", function () {
+lyc_settleEl.addEventListener("click", async function () {
     /* lyc_0817 · 2026-12-10 13:52:00 · DeepSeek-V4.1-Flash · 结算必须已登录（页面守卫之外再兜一层） */
     if (typeof LiangAuth !== 'undefined' && !LiangAuth.require("请先登录后再结算")) return;
     if (LiangCart.read().length === 0) {
@@ -250,23 +253,20 @@ lyc_settleEl.addEventListener("click", function () {
     }
     var selected = LiangCart.read().filter(function (lyc_g) { return liangChecked[lyc_g.id + "-" + lyc_g.spec] !== false; });
     if (!selected.length) { liangToast("请先选择要结算的商品"); return; }
-    var lyc_orders = liangReadList("liang_orders");
-    lyc_orders.unshift({ id: Date.now(), createdAt: new Date().toLocaleString("zh-CN"),
-        status: "待收货", items: selected,
-        total: selected.reduce(function (sum, lyc_g) { return sum + Math.round(lyc_g.price * 100) * lyc_g.count; }, 0) / 100 });
-    localStorage.setItem("liang_orders", JSON.stringify(lyc_orders));
-    liangToast("模拟结算完成，未勾选的商品已保留");
-    LiangCart.write(LiangCart.read().filter(function (lyc_g) { return liangChecked[lyc_g.id + "-" + lyc_g.spec] === false; }));
+    lyc_settleEl.disabled=true;
+    try {await lyc_memberWrite('checkout',{items:selected.map(({id,spec})=>({id,spec}))});}
+    catch {lyc_render();return;}
+    liangToast('模拟结算完成，未勾选的商品已保留');
     liangChecked = {};
     lyc_render();
 });
 
 /* 校正旧版本购物车的图文、规格与库存；后台删除的商品不再参与结算。 */
 lyc_settleEl.disabled = true;
-liangFetchJSON("data/products.json").then(function (lyc_res) {
+liangAPI('shop/products').then(async function (lyc_res) {
     var lyc_counts = {};
     var list = LiangCart.read().map(function (item) {
-        var lyc_product = lyc_res.data.find(function (lyc_g) { return lyc_g.id === item.id; });
+        var lyc_product = lyc_res.find(function (lyc_g) { return lyc_g.id === item.id; });
         if (!lyc_product || lyc_product.stock <= 0) return null;
         var lyc_count = Math.min(item.count, 99 - (lyc_counts[item.id] || 0), lyc_product.stock - (lyc_counts[item.id] || 0));
         lyc_counts[item.id] = (lyc_counts[item.id] || 0) + lyc_count;
@@ -282,7 +282,7 @@ liangFetchJSON("data/products.json").then(function (lyc_res) {
         var lyc_previous = lyc_merged.find(function (lyc_g) { return lyc_g.id === item.id && lyc_g.spec === item.spec; });
         if (lyc_previous) lyc_previous.count += item.count; else lyc_merged.push(item);
     });
-    LiangCart.write(lyc_merged);
+    if (JSON.stringify(lyc_merged)!==JSON.stringify(LiangCart.read())) await LiangCart.write(lyc_merged);
     lyc_render();
 }).catch(function (lyc_err) {
     console.error(lyc_err);

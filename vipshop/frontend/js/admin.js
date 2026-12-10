@@ -1,4 +1,23 @@
 /* 姓名：梁钰承（lyc） | 学号：24001010817 | 维护日期：2026-12-07 | 模型：GPT-6（Codex） */
+/* lyc_0817 · 2026-12-10 17:20:05 · GPT-6（Codex） · 工作台会话与文案 —— 仅调用管理接口，退出后进入商家登录页。 */
+async function lyc_consoleAPI(lyc_path,lyc_method,lyc_body){
+    try {return await liangAPI(lyc_path,lyc_method,lyc_body);}
+    catch(lyc_error){if ([401,403].includes(lyc_error.status)) location.replace('/merchant/login');throw lyc_error;}
+}
+window.addEventListener('pageshow',lyc_event=>{if(lyc_event.persisted) location.reload();});
+const lyc_logout=document.getElementById('lyc_logout');
+lyc_logout.onclick=async()=>{
+    lyc_logout.disabled=true;
+    try {await liangAPI('auth/logout','POST');lyc_sessionChanged();location.replace('/merchant/login');}
+    catch(lyc_error){liangToast(lyc_error.message);lyc_logout.disabled=false;}
+};
+const lyc_top=document.querySelector('.liang-backtop');
+const lyc_main=document.querySelector('.lyc_workspace main');
+lyc_main.addEventListener('scroll',()=>lyc_top.classList.toggle('liang-show',lyc_main.scrollTop>300),{passive:true});
+lyc_top.onclick=()=>lyc_main.scrollTo({top:0,behavior:'smooth'});
+lyc_consoleAPI('admin/content/admin').then(({values:lyc_values})=>{
+    document.querySelectorAll('[data-cfg]').forEach(lyc_el=>{if(lyc_values[lyc_el.dataset.cfg]) lyc_el.textContent=lyc_values[lyc_el.dataset.cfg];});
+}).catch(lyc_error=>liangToast(lyc_error.message));
 /* lyc_0817 · 2026-12-03 16:00:00 · GPT-5 Codex · 商城管理：真实接口分页、增删改及 Canvas 仪表盘。 */
 
 var LiangAdmin = {
@@ -13,7 +32,7 @@ var LiangAdmin = {
 var lyc_adminBase={goods:[],categories:[],pageRows:[]}, liangRequest=0;
 function lyc_adminCategories(){return lyc_adminBase.categories;}
 function lyc_adminRows(){return lyc_adminBase.pageRows;}
-function lyc_adminEntity(){return {goods:'products',category:'categories',comment:'comments'}[LiangAdmin.ent];}
+function lyc_adminEntity(){return {orders:'orders',users:'users',flash:'flash',goods:'products',category:'categories',comment:'comments'}[LiangAdmin.ent];}
 
 /* ---------- 表格渲染 ---------- */
 var lyc_adminListEl = document.getElementById("liangAdminList");
@@ -22,6 +41,9 @@ var lyc_adminSearchEl = document.getElementById("liangAdminSearch");
 var lyc_adminAddBtn = document.getElementById("liangAdminAddBtn");
 
 var lyc_ADMIN_HEAD = {
+    orders: '<span class="liang-admin-name">账号 / 订单 / 商品</span><span class="liang-admin-price">实付金额</span><span class="liang-admin-stock">状态</span>', 
+    users: '<span class="liang-admin-name">登录账号 / 昵称</span><span class="liang-admin-stock">身份</span><span class="liang-admin-act">操作</span>',
+    flash: '<span class="liang-admin-name">活动商品</span><span class="liang-admin-price">总量</span><span class="liang-admin-stock">已抢</span><span class="liang-admin-act">操作</span>',
     goods: '<span style="width:44px"></span><span class="liang-admin-name">商品名称</span>'
         + '<span class="liang-admin-price">售价</span><span class="liang-admin-stock">库存</span>'
         + '<span class="liang-admin-act">操作</span>',
@@ -32,6 +54,8 @@ var lyc_ADMIN_HEAD = {
 };
 
 var lyc_ADMIN_PLACEHOLDER = {
+    orders: "按手机号或订单号搜索",
+    users: "按账号或昵称搜索", flash: "按商品或品牌搜索",
     goods: "按商品名/品牌/分类搜索",
     category: "按分类名称搜索",
     comment: "按评价内容/昵称搜索"
@@ -44,11 +68,21 @@ function lyc_adminRowHTML(lyc_row) {
         + '<button type="button" class="liang-admin-del" data-act="del" data-id="' + lyc_id + '">删除</button>'
         + '</span>';
 
+    if (LiangAdmin.ent==='orders') {
+        const lyc_items=lyc_row.items.map(lyc_item=>liangEscape(lyc_item.name)+' × '+Number(lyc_item.count)).join('、');
+        return `<div class="liang-admin-row"><div class="liang-admin-name">${liangEscape(lyc_row.phone)} · ${liangEscape(lyc_row.createdAt)}<small>${lyc_id}</small><small>${lyc_items}</small></div><span class="liang-admin-price">¥${Number(lyc_row.total).toFixed(2)}</span><span class="liang-admin-stock">${liangEscape(lyc_row.status)}</span></div>`;
+    }
+    if (LiangAdmin.ent === 'users') {
+        return `<div class="liang-admin-row"><div class="liang-admin-name">${liangEscape(lyc_row.phone)}<small>${liangEscape(lyc_row.nickname || '')}</small></div><span class="liang-admin-stock">${lyc_row.role==='admin'?'管理员':'普通用户'}</span><span class="liang-admin-act"><button class="liang-admin-edit" data-act="edit" data-id="${lyc_id}">编辑</button></span></div>`;
+    }
+    if (LiangAdmin.ent === 'flash') {
+        return `<div class="liang-admin-row"><span class="liang-admin-name">${liangEscape(lyc_row.name)}</span><span class="liang-admin-price">${lyc_row.total}</span><span class="liang-admin-stock">${lyc_row.sold}</span>${lyc_act}</div>`;
+    }
     if (LiangAdmin.ent === "goods") {
         return "<div class='liang-admin-row'>"
             + "<img src='" + liangEscape(lyc_row.img) + "' alt='" + liangEscape(lyc_row.name) + "'>"
-            + "<div class='liang-admin-name'><a href='detail.html?id=" + lyc_row.id + "'><span>"
-            + liangEscape(lyc_row.brand) + " " + liangEscape(lyc_row.name) + "</span></a>"
+            + "<div class='liang-admin-name'><span>"
+            + liangEscape(lyc_row.brand) + " " + liangEscape(lyc_row.name) + "</span>"
             + "<small>" + liangEscape(lyc_row.category || "未分类") + " · 销量" + (lyc_row.sales || 0) + "</small></div>"
             + "<span class='liang-admin-price'>¥" + lyc_row.price + "</span>"
             + "<span class='liang-admin-stock'>" + (lyc_row.stock || 0) + "</span>"
@@ -68,14 +102,15 @@ function lyc_adminRowHTML(lyc_row) {
         + "<div class='liang-admin-name'><span>" + liangEscape(lyc_row.content) + "</span>"
         + "<small>" + liangEscape(lyc_row.user || "匿名") + " · 商品 " + lyc_row.productId + " · " + liangEscape(lyc_row.time || "") + "</small></div>"
         + "<span class='liang-admin-price liang-admin-stars'>" + lyc_stars + "</span>"
-        + lyc_act + "</div>";
+        + "<span class='liang-admin-act'><button type='button' class='liang-admin-edit' data-act='analysis' data-id='"+lyc_id+"'>AI 分析</button></span></div>";
 }
 
 async function lyc_adminRender() {
     var lyc_generation=++liangRequest;
     try {
-        const [lyc_data,lyc_stats,lyc_goods]=await Promise.all([liangAPI('admin/'+lyc_adminEntity()+'?'+new URLSearchParams({page:LiangAdmin.page,size:LiangAdmin.size,q:LiangAdmin.kw})),liangAPI('admin/stats'),liangAPI('shop/products')]);
+        const [lyc_data,lyc_stats,lyc_goods,lyc_reviewStats]=await Promise.all([lyc_consoleAPI('admin/'+lyc_adminEntity()+'?'+new URLSearchParams({page:LiangAdmin.page,size:LiangAdmin.size,q:LiangAdmin.kw})),lyc_consoleAPI('admin/stats'),lyc_consoleAPI('admin/product-options'),LiangAdmin.ent==='comment'?lyc_consoleAPI('admin/comment-stats'):null]);
         if(lyc_generation!==liangRequest)return;
+        if (lyc_reviewStats) document.getElementById('lyc_review_overview').textContent=`全部评价 ${lyc_reviewStats.total} 条 · 平均 ${lyc_reviewStats.average ?? '—'} 星 · 好评（4 至 5 星）${lyc_reviewStats.favorable} 条`;
         lyc_adminBase.categories=lyc_stats.categories;lyc_adminBase.goods=lyc_goods;
         var lyc_pageRows=lyc_data.list.map(lyc_r=>LiangAdmin.ent==='category'?Object.assign({},lyc_r,lyc_stats.categories.find(lyc_c=>lyc_c.id===lyc_r.id)):lyc_r);
         lyc_adminBase.pageRows=lyc_pageRows;LiangAdmin.page=lyc_data.page;
@@ -229,6 +264,14 @@ var lyc_sheet = document.getElementById("liangSheet");
 var lyc_sheetForm = document.getElementById("liangSheetForm");
 
 function lyc_adminFormFields() {
+    if (LiangAdmin.ent === 'users') return [
+        {key:'phone',label:'登录账号',type:'text'}, {key:'nickname',label:'昵称',type:'text'}, {key:'address',label:'收货地址',type:'text'},
+        {key:'coins',label:'唯品币',type:'number'}, {key:'balance',label:'模拟零钱余额',type:'number'}
+    ];
+    if (LiangAdmin.ent === 'flash') return [
+        ...(LiangAdmin.editing?[]:[{key:'productId',label:'活动商品',type:'select',options:lyc_adminBase.goods.map(lyc_p=>lyc_p.id),labels:lyc_adminBase.goods.map(lyc_p=>lyc_p.name)}]),
+        {key:'total',label:'活动总量',type:'number'}, {key:'sold',label:'已抢数量',type:'number'}
+    ];
     var lyc_catNames = lyc_adminCategories().map(function (lyc_c) { return lyc_c.name; });
     if (LiangAdmin.ent === "goods") {
         return [
@@ -248,23 +291,14 @@ function lyc_adminFormFields() {
     if (LiangAdmin.ent === "category") {
         return [{ key: "name", label: "分类名称", type: "text", placeholder: "如：童装" }];
     }
-    return [
-        {
-            key: "productId", label: "所属商品", type: "select",
-            options: lyc_adminBase.goods.map(function (lyc_g) { return String(lyc_g.id); }),
-            labels: lyc_adminBase.goods.map(function (lyc_g) { return lyc_g.name; })
-        },
-        { key: "user", label: "昵称", type: "text", placeholder: "如：林*夏" },
-        { key: "stars", label: "星级", type: "select", options: ["5", "4", "3", "2", "1"] },
-        { key: "content", label: "评价内容", type: "textarea", placeholder: "请输入评价内容" },
-        { key: "time", label: "日期", type: "text", placeholder: "如：2026-12-01" }
-    ];
+    return [];
 }
 
 function lyc_adminOpenSheet(lyc_row) {
+    if (['comment','orders'].includes(LiangAdmin.ent)) return;
     LiangAdmin.editing = lyc_row || null;
     var lyc_isEdit = !!lyc_row;
-    var lyc_nameMap = { goods: "商品", category: "分类", comment: "评价" };
+    var lyc_nameMap = { users:"用户",flash:"秒杀活动",goods: "商品", category: "分类" };
     document.getElementById("liangSheetTitle").textContent = (lyc_isEdit ? "编辑" : "新增") + lyc_nameMap[LiangAdmin.ent];
 
     var lyc_fields = lyc_adminFormFields();
@@ -287,6 +321,7 @@ function lyc_adminOpenSheet(lyc_row) {
         return '<div class="liang-form-item"><label for="liangF_' + lyc_f.key + '">' + lyc_f.label + "</label>" + lyc_input + "</div>";
     }).join("");
 
+    if (LiangAdmin.ent==='users' && lyc_row?.phone==='root') document.getElementById('liangF_phone').readOnly=true;
     lyc_sheetMask.classList.add("liang-show");
     lyc_sheet.classList.add("liang-show");
 }
@@ -310,14 +345,13 @@ async function lyc_adminSave(){
         lyc_payload[lyc_f.key]=lyc_f.list?(lyc_value?lyc_value.split(/\r?\n/).map(lyc_s=>lyc_s.trim()).filter(Boolean):[]):lyc_value;
     }
     if(LiangAdmin.ent==='goods'){lyc_payload.marketPrice=lyc_payload.marketPrice||lyc_payload.price;lyc_payload.specLabel=lyc_payload.specLabel||'规格';}
-    if(LiangAdmin.ent==='comment'){lyc_payload.user=lyc_payload.user||'匿名';lyc_payload.time=lyc_payload.time||new Date().toISOString().slice(0,10);}
     lyc_btn.disabled=true;
-    try{await liangAPI('admin/'+lyc_adminEntity()+(lyc_row?'/'+lyc_row.id:''),lyc_row?'PUT':'POST',lyc_payload);lyc_adminCloseSheet();await lyc_adminRender();liangToast('已保存');}
+    try{await lyc_consoleAPI('admin/'+lyc_adminEntity()+(lyc_row?'/'+lyc_row.id:''),lyc_row?'PUT':'POST',lyc_payload);lyc_adminCloseSheet();await lyc_adminRender();liangToast('已保存');}
     catch(lyc_e){liangToast(lyc_e.message);}finally{lyc_btn.disabled=false;}
 }
 async function lyc_adminDelete(lyc_id){
-    if(!confirm('确认删除这条记录？删除商品也会删除它的评价。'))return;
-    try{await liangAPI('admin/'+lyc_adminEntity()+'/'+encodeURIComponent(lyc_id),'DELETE');await lyc_adminRender();liangToast('已删除');}catch(lyc_e){liangToast(lyc_e.message);}
+    if(!confirm(LiangAdmin.ent==='goods'?'确定删除商品及关联秒杀活动？已有评价的商品会保留。':'确认删除这条记录？'))return;
+    try{await lyc_consoleAPI('admin/'+lyc_adminEntity()+'/'+encodeURIComponent(lyc_id),'DELETE');await lyc_adminRender();liangToast('已删除');}catch(lyc_e){liangToast(lyc_e.message);}
 }
 
 function lyc_adminFindRow(lyc_id) {
@@ -329,6 +363,12 @@ document.getElementById("liangAdminTabs").addEventListener("click", function (ly
     var lyc_btn = lyc_e.target.closest("button[data-ent]");
     if (!lyc_btn) return;
     LiangAdmin.ent = lyc_btn.getAttribute("data-ent");
+    ++liangRequest;
+    lyc_adminListEl.textContent="加载中…";
+    lyc_adminBase.pageRows=[];
+    document.getElementById('lyc_review_overview').hidden=LiangAdmin.ent!=='comment';
+    lyc_main.scrollTop=0;
+    lyc_adminAddBtn.hidden=['users','orders','comment'].includes(LiangAdmin.ent);
     LiangAdmin.page = 1;
     LiangAdmin.kw = "";
     lyc_adminSearchEl.value = "";
@@ -356,6 +396,7 @@ lyc_adminListEl.addEventListener("click", function (lyc_e) {
     var lyc_btn = lyc_e.target.closest("button[data-act]");
     if (!lyc_btn) return;
     var lyc_id = lyc_btn.getAttribute("data-id");
+    if (lyc_btn.dataset.act==='analysis') {lyc_showAnalysis(lyc_adminFindRow(lyc_id));return;}
     if (lyc_btn.getAttribute("data-act") === "del") {
         lyc_adminDelete(lyc_id);
     } else {
@@ -363,6 +404,25 @@ lyc_adminListEl.addEventListener("click", function (lyc_e) {
         if (lyc_row) lyc_adminOpenSheet(lyc_row);
     }
 });
+
+/* lyc_0817 · 2026-12-10 17:46:51 · GPT-6（Codex） · 后台分析 —— 读取原评价，展示模型返回的分析。 */
+const lyc_dialog=document.getElementById('lyc_analysis_dialog');
+let lyc_analysisRequest=0;
+async function lyc_showAnalysis(lyc_row){
+    if (!lyc_row) return;
+    const lyc_request=++lyc_analysisRequest;
+    const lyc_text=lyc_dialog.querySelector('p');
+    lyc_dialog.querySelector('blockquote').textContent=lyc_row.content;
+    lyc_text.textContent='正在分析…';lyc_dialog.showModal();
+    try {
+        const {result,model}=await lyc_consoleAPI('admin/comments/'+lyc_row.id+'/analysis','POST');
+        if (lyc_request!==lyc_analysisRequest) return;
+        const lyc_sentiment={positive:'正向',neutral:'中性',negative:'负向'}[result.sentiment];
+        lyc_text.textContent=[result.summary,`情感：${lyc_sentiment}（置信度 ${Math.round(result.confidence*100)}%）`,
+            '关注点：'+(result.aspects.join('、')||'无'),'实体：'+(result.entities.map(lyc_e=>lyc_e.name).join('、')||'无'),
+            '人工复核：'+(result.need_review?'需要':'无需'),'模型：'+model].join('\n');
+    } catch (lyc_error){if (lyc_request===lyc_analysisRequest) lyc_text.textContent=lyc_error.message;}
+}
 
 document.getElementById("liangSheetClose").addEventListener("click", lyc_adminCloseSheet);
 lyc_sheetMask.addEventListener("click", lyc_adminCloseSheet);
@@ -400,7 +460,7 @@ function lyc_contentShow(lyc_on) {
 }
 
 async function lyc_contentLoadPages() {
-    var lyc_data = await liangAPI("admin/content");
+    var lyc_data = await lyc_consoleAPI("admin/content");
     lyc_ContentAdmin.pages = lyc_data.pages;
     lyc_contentPageSel.innerHTML = lyc_data.pages.map(function (lyc_p) {
         return '<option value="' + lyc_p.page + '">' + liangEscape(lyc_p.name) + "（" + lyc_p.count + " 项）</option>";
@@ -413,11 +473,11 @@ async function lyc_contentLoadPages() {
 async function lyc_contentOpen(lyc_page) {
     lyc_contentTip.textContent = "正在读取…";
     try {
-        var lyc_data = await liangAPI("admin/content/" + encodeURIComponent(lyc_page));
+        var lyc_data = await lyc_consoleAPI("admin/content/" + encodeURIComponent(lyc_page));
         lyc_ContentAdmin.page = lyc_data.page;
         lyc_ContentAdmin.fields = lyc_data.fields;
         lyc_ContentAdmin.defaults = {};
-        lyc_data.fields.forEach(function (lyc_f) { lyc_ContentAdmin.defaults[lyc_f.key] = lyc_f.default; });
+        lyc_data.fields.forEach(function (lyc_f) { lyc_ContentAdmin.defaults[lyc_f.key] = lyc_data.values[lyc_f.key]; });
         lyc_ContentAdmin.values = Object.assign({}, lyc_data.values);
         lyc_contentRender();
         lyc_contentTip.textContent = "共 " + lyc_data.fields.length + " 项，其中全局通用 "
@@ -509,7 +569,7 @@ async function lyc_contentSave() {
         lyc_contentCollect();
         var lyc_payload = lyc_contentChanged();
         if (!Object.keys(lyc_payload).length) { liangToast("没有修改需要保存"); return; }
-        await liangAPI("admin/content/" + encodeURIComponent(lyc_ContentAdmin.page), "PUT", {values: lyc_payload});
+        await lyc_consoleAPI("admin/content/" + encodeURIComponent(lyc_ContentAdmin.page), "PUT", {values: lyc_payload});
         liangToast("已保存 " + Object.keys(lyc_payload).length + " 项");
         await lyc_contentOpen(lyc_ContentAdmin.page);
     } catch (lyc_e) {
@@ -523,7 +583,7 @@ async function lyc_contentReset() {
     var lyc_label = lyc_contentPageSel.options[lyc_contentPageSel.selectedIndex].text;
     if (!confirm("确认把「" + lyc_label + "」恢复到默认文案？该页的后台修改会被清除。")) return;
     try {
-        var lyc_r = await liangAPI("admin/content/" + encodeURIComponent(lyc_ContentAdmin.page), "DELETE");
+        var lyc_r = await lyc_consoleAPI("admin/content/" + encodeURIComponent(lyc_ContentAdmin.page), "DELETE");
         liangToast("已恢复默认（清除 " + lyc_r.removed + " 项修改）");
         await lyc_contentOpen(lyc_ContentAdmin.page);
     } catch (lyc_e) {
@@ -556,7 +616,13 @@ lyc_adminRender();
 
 /* 支持 admin.html?ent=content 直接打开指定标签页 */
 var lyc_wantedEnt = new URLSearchParams(location.search).get("ent");
-if (lyc_wantedEnt) {
+if (Object.hasOwn(lyc_ADMIN_HEAD,lyc_wantedEnt) || lyc_wantedEnt === "content") {
     var lyc_wantedBtn = document.querySelector('#liangAdminTabs button[data-ent="' + lyc_wantedEnt + '"]');
     if (lyc_wantedBtn) lyc_wantedBtn.click();
 }
+
+/* lyc_0817 · 2026-12-10 17:42:00 · GPT-6（Codex） · 订单与会员同步 —— 保留搜索、分页与正在编辑的表单。 */
+lyc_watchVersions('admin/versions',async(lyc_before,lyc_now)=>{
+    if (LiangAdmin.ent==='content') return;
+    if (lyc_before.instance!==lyc_now.instance || lyc_before.catalog!==lyc_now.catalog || (LiangAdmin.ent==='comment' && lyc_before.reviews!==lyc_now.reviews) || (LiangAdmin.ent==='users' && lyc_before.members!==lyc_now.members)) await lyc_adminRender();
+});

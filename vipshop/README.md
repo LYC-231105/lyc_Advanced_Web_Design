@@ -4,9 +4,11 @@
 
 完整课程源码见 [Advanced Web Design](https://github.com/LYC-231105/lyc_Advanced_Web_Design)。商城 SQL 样例导出位于 `backend/24001010817-liangyucheng.sql`，在新建空库中导入。该文件不含本机账号、会话或模型数据。维护者可运行 `node export-demo.js` 从独立样例库重新生成并校验恢复。
 
-双击 `start.bat`，打开 `http://127.0.0.1:8817/`。不要用 Live Server 验收登录或后台。当前共有 15 个前台页面和 1 个后台页面，含独立注册页和受保护的管理页。商品、分类、评价、账号与登录会话由 MySQL 持久化；购物车和头像等个性化资料保留在本机。下面历史章节中的模拟账号、验证码和本地后台不再适用于此版本。
+双击 `start.bat`，打开 `http://127.0.0.1:8817/`。不要用 Live Server 验收登录或后台。当前共有 15 个商城页面，以及独立的商家登录页和工作台，含独立注册页和受保护的管理页。商品、分类、会员评价（作者绑定账号）、账号与登录会话由 MySQL 持久化；购物车、头像、收藏、足迹和模拟订单按账号写入 MySQL。下面历史章节中的模拟账号、验证码和本地后台不再适用于此版本。
 
-后台入口已固定为唯一管理员账号：在 `login.html` 用账号 `root`、密码 `123456` 登录后打开 `admin.html`。其他手机号注册的账号一律是普通用户，无法进入后台（服务端每次请求回查 `liang_shop_user.role`，把数据库里的 role 改掉也只会让 `root` 失效、不会让别的账号变管理员）。改密码或重置账号用 `backend` 目录下的 `node grant-admin.js 新密码`（默认 `123456`），它只会重建 `root` 并把其余账号强制降回普通用户。
+商城登录页 `/login.html` 只接受普通手机号账号。商家入口 `/merchant/login` 只接受管理员 `root`，成功后进入桌面工作台 `/merchant/`。两个入口在服务端校验角色后才签发会话。`root` 登录后再访问商城页面会自动回到工作台。普通账号使用 `/login.html`，直接访问工作台返回 403。点击工作台右上角的“退出后台”结束管理员会话。初始化保留已有 root 密码。新库可以在 `backend/.env` 中设置 12 至 64 位 `ROOT_INITIAL_PASSWORD`，留空时由首次初始化生成随机口令并显示在启动控制台。可在 `backend/` 运行 `node grant-admin.js` 重置为新的随机密码。
+
+工作台的「订单记录」可按手机号或订单号查询用户结算产生的订单。已打开的页面在可见时每 3 秒检查一次变更，切回标签页时也会检查。后台保存的商品和页面内容可同步到商城，用户结算扣减的库存、生成的订单和保存的昵称可在后台查看。
 
 > 高级网页设计 I 期末试题 —— 手机 APP 模仿与设计（选题：唯品会）
 > 作者：梁钰承　学号：24001010817　院校：大连东软信息学院
@@ -27,22 +29,22 @@
 
 同页新增 **AI 导购问答** 模块（`/api/ai/ask`）：顾客可针对当前商品自由提问，后端结合商品参数、买家评价及最近 10 条历史对话，调用百炼模型流式返回思考过程（`reasoning_content`）与导购答复，思考过程折叠展示并支持随时停止生成、按商品保存与清空对话。原有九页的静态运行方式见下文。
 
-接口及数据库说明分别在 backend/yuan_interface.md 和 backend/yuan_database.md。完整建表和八条样例在 backend/schema.sql。开发记录统一在 liangyucheng_prompt.md，实测截图和提示词对照在 docs/llm。
+接口及数据库说明分别在 backend/lyc_interface.md 和 backend/lyc_database.md。完整建表和八条样例在 backend/schema.sql。开发记录统一在 liangyucheng_prompt.md，实测截图和提示词对照在 docs/llm。
 
 ## 课程验收材料
 
 - [开发提示词记录](liangyucheng_prompt.md)
-- [接口文档与请求、响应示例](24001010817-梁钰承-interface.md)
-- [数据库文档](24001010817-梁钰承-database.md)与[样例 SQL](24001010817-梁钰承.sql)
+- [接口文档与请求、响应示例](backend/lyc_interface.md)
+- [数据库文档](backend/lyc_database.md)与[样例 SQL](24001010817-梁钰承.sql)
 - [Chrome、Edge 兼容性记录与逐接口截图](verification/README.md)
 
-项目采用原生 HTML、CSS、JavaScript，Express 提供同源接口和静态页面，MySQL 持久化数据。首次运行需在 `backend/` 配置 `.env`，执行 `npm ci`、`npm run db:init`、`npm start`。如已导入样例 SQL，可直接启动。也可双击 `start.bat`。启动后访问 `http://127.0.0.1:8817/`。模型配置放在服务端 `.env`。逐接口回归脚本 `tools/course-evidence.cjs` 在临时测试库运行，需另备 Playwright 运行环境、本机 Chrome 和 Edge。参数为测试输出目录。真实模型能力曾通过独立合成评价验证。
+项目采用原生 HTML、CSS、JavaScript，Express 提供同源接口和静态页面，MySQL 持久化数据。首次运行需在 `backend/` 配置 `.env`，执行 `npm ci`、`npm run db:init`、`npm start`。导入旧样例库后也需执行增量初始化。也可双击 `start.bat`。启动后访问 `http://127.0.0.1:8817/`。模型配置放在服务端 `.env`。逐接口回归脚本 `tools/course-evidence.cjs` 在临时测试库运行，需另备 Playwright 运行环境、本机 Chrome 和 Edge。参数为测试输出目录。真实模型能力曾通过独立合成评价验证。
 
 ## 一、项目介绍（以下第一至九节为早期静态版本档案）
 
 本项目以「唯品会」手机 APP 为原型，使用**原生 HTML5 + CSS3 + JavaScript** 完成的移动端电商网站模仿与设计，包含首页、分类、限时秒杀、商品详情、购物车、个人中心、个人设置、登录注册、后台管理共 **9 个页面**（满足不少于 8 个页面要求），覆盖一级页面（首页）、二级页面（分类 / 秒杀）、三级页面（商品详情）、个人设置（我的）、后台管理页面。
 
-所有数据内容通过 **本地 mock 数据接口（JSON 文件）+ fetch 请求** 完成数据内容设计与接口设计；所有图片、样式、脚本资源均为**本地资源**，不依赖任何网络资源与第三方框架。
+商城通过同源 `/api` 读写业务数据，图片、样式与脚本由 Express 提供。
 
 ## 二、技术架构
 
@@ -51,8 +53,8 @@
 | 页面结构 | 原生 HTML5 语义化标签（header / main / nav / section / footer 等） |
 | 样式布局 | 原生 CSS3，Flex 弹性布局为主，CSS 变量统一样式，不使用表格布局、float 布局 |
 | 交互脚本 | 原生 JavaScript（ES5+），**未使用** Bootstrap / jQuery / Vue / React / Tailwind 等任何第三方库 |
-| 数据接口 | 本地 mock：`data/*.json` 共 5 个接口，全部通过 `fetch()` 访问 |
-| 数据持久化 | `localStorage` 模拟本地数据库（购物车表、用户表、后台商品表） |
+| 数据接口 | Express 同源 JSON 接口 |
+| 数据持久化 | MySQL 按用户保存会员数据、购物车和模拟订单 |
 | 图标 | 底部导航使用从 iconfont 下载的本地 SVG 图片，其余功能图标为内联 SVG，无需加载图标库 |
 | 布局选择器命名 | 按规范以姓名拼音 `liang-` 为前缀（如 `liang-main`、`liang-header`、`liang-footer`）；变量、函数与 ID 使用 `liang` / `Liang` 前缀 |
 
@@ -92,28 +94,7 @@ vipshop/
 
 ## 四、安装与运行
 
-推荐通过本地 HTTP 服务器运行，以实际执行 `fetch()` 并读取 5 个 JSON 接口。直接双击 `frontend/index.html` 也可预览：仅在 `file://` 协议下使用自动同步的 `js/liang-mock.js` 数据快照，不把 HTTP 接口错误伪装为加载成功：
-
-**方式一：VS Code（推荐）**
-1. 用 VS Code 打开 `vipshop` 文件夹；
-2. 安装插件 **Live Server**；
-3. 在 `frontend/index.html` 上右键 → **Open with Live Server**。
-
-**方式二：Python**
-```bash
-cd vipshop/frontend
-python -m http.server 8080
-# 浏览器访问 http://localhost:8080
-```
-
-**方式三：Node.js**
-```bash
-cd vipshop/frontend
-npx serve .
-# 或 npx http-server -p 8080
-```
-
-建议使用 Chrome 开发者工具切换到手机视口（如 iPhone 12 Pro）获得最佳浏览效果；页面同样适配桌面浏览器（居中 420px 手机视口容器）。
+双击 `start.bat`，或在 `backend/` 依次运行 `npm ci`、`npm run db:init`、`npm start`。已有数据库也需要执行本次增量初始化。通过 `http://127.0.0.1:8817/` 进入移动商城，桌面工作台地址为 `/merchant/`，旧入口 `/admin.html` 仍可使用。
 
 ## 五、JavaScript 效果清单（14 组）
 
@@ -131,7 +112,7 @@ npx serve .
 12. 秒杀页整页实时倒计时 + 抢购进度条渲染；
 13. 登录/注册：tab 切换、手机号正则校验、验证码 60s 倒计时、个人设置头像本地上传预览（FileReader）。
 14. 仅结算购物车勾选商品并保存模拟订单，在个人中心按订单状态查看。
-15. 后台管理：商品 / 分类 / 评价三个实体切换，关键词搜索、每页 5 条分页、新增 / 编辑 / 删除（localStorage 持久化），顶部经营仪表盘用 canvas 手绘柱状图与环形图，数据由 `products.json` 与本地变更实时汇总。
+15. 桌面后台支持商品、分类、评价、用户、秒杀活动与页面内容配置，并从 MySQL 读取经营统计。
 16. 仪表盘柱状图带 600ms 生长动画；轮播指示点使用 CSS animation 呼吸效果。
 
 ## 六、数据接口说明（≥4 个，fetch 访问）
@@ -175,7 +156,7 @@ npx serve .
 - 保留9个页面、5个本地JSON接口（通过fetch访问）、原生HTML/CSS/JavaScript、作者姓名和学号，以及姓名拼音前缀。
 - Word 中要求的三种典型元素对应：首页商品卡片“上图下文”、购物车“左图右文”、分类页“左右布局与导航”。前两项均有商品图片；页面主要采用Flex与Grid布局。
 - 使用本地图片及内联SVG图标，无第三方前端框架，不以带文字截图替代页面结构。
-- 登录是表单校验演示，后台是本地管理演示，订单不会支付或发货。HTTP和file预览的存储相互独立。
+- 登录、后台权限与结算由服务器校验，订单为模拟订单。
 - 页面检查截图保存在 `docs/screenshots/`，只供查看和实验报告使用，不会作为页面图片加载。
 - 课程三级项目报告成品位于 `docs/高级网页设计I 三级项目报告-24001010817-梁钰承.docx`（同名 PDF 一份），报告所需运行截图全部保存在 `docs/report/`，共 26 张，按 2.1 / 2.2 各小节顺序编号。
 - 原工程已配置Gitee远程地址；本次只修改本地vipshop。仓库公开可访问性、提交发布及Word中要求的正式实验报告/原型对比截图，仍需在交作业前确认或整理。
@@ -186,4 +167,4 @@ npx serve .
 
 实现方式：页面元素带 `data-cfg`、`data-cfg-href`、`data-cfg-src`、`data-cfg-placeholder` 属性标记配置键，默认文案集中在 `backend/content-defaults.json`；前台由 `js/liang-common.js` 中的 `LiangContent` 按当前页面读取 `/api/shop/content/:page` 覆盖默认值，接口不可用或 `file://` 打开时保留 HTML 原文，因此原有静态页面仍可单独打开预览。后台修改只写入被改动的键（表 `liang_shop_content`），未修改的键继续沿用默认值。
 
-商品名称、价格、库存、分类、评价等业务数据仍由「商品 / 分类 / 评价管理」维护，直接存 MySQL；页面内容配置只负责静态文案、图片、链接和输入提示。接口说明见 `backend/yuan_interface.md`，表结构见 `backend/yuan_database.md`。
+商品名称、价格、库存、分类、评价等业务数据仍由「商品 / 分类 / 评价管理」维护，直接存 MySQL；页面内容配置只负责静态文案、图片、链接和输入提示。接口说明见 `backend/lyc_interface.md`，表结构见 `backend/lyc_database.md`。

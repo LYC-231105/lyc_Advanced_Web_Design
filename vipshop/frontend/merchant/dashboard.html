@@ -1,28 +1,38 @@
 <!DOCTYPE html><!--
-  唯品会特卖商城 - 后台管理页（移动端商家中心布局）
+  唯品会特卖商城 - 后台管理页（桌面商家中心）
   高级网页设计I · 课程实践（选题：唯品会）
   个人信息：lyc-24001010817（梁钰承）
   lyc_0817 · 2026-12-03 15:14:00 · Gemini 4 Carbon · 后台管理页更新 —— 唯品会商家中心视觉风格、Canvas 经营仪表盘与 iconfont 矢量图标统一。
 --><html lang="zh-CN"><head>
-    <meta charset="UTF-8">
+    <meta charset="UTF-8"><base href="/">
     <meta name="viewport" content="width=device-width, initial-scale=1.0, viewport-fit=cover">
     <title data-cfg="admin.title">唯品会特卖商城-后台管理-24001010817梁钰承</title>
     <link rel="stylesheet" href="css/liangyucheng.css">
     <link rel="icon" href="img/vip-favicon.ico">
-<link rel="stylesheet" href="css/liang-navigation.css"></head>
-<body>
+<link rel="stylesheet" href="css/liang-navigation.css"><link rel="stylesheet" href="css/admin.css"></head>
+<body class="lyc_admin">
     <div class="liang-app">
 
         <header class="liang-header liang-header-pink">
             <div class="liang-header-top">
-                <button class="liang-header-back" type="button" aria-label="返回上一页">
-                    <svg class="liang-svg-icon" aria-hidden="true"><use href="#liang-icon-back"></use></svg>
-                </button>
-                <h1 class="liang-header-title" data-cfg="admin.header-title-1">唯品特卖 · 后台管理</h1>
-                <a class="liang-header-right" href="profile.html" data-cfg-href="admin.header-right.href" data-cfg="admin.header-right-1">我的</a>
+                <h1 class="liang-header-title" data-cfg="admin.header-title-1">唯品特卖 · 商家工作台</h1>
+                <span class="lyc_identity">root · 管理员</span>
+                <button id="lyc_logout" class="lyc_logout" type="button">退出后台</button>
             </div>
         </header>
 
+        <div class="lyc_workspace">
+        <aside class="lyc_sidebar"><h2>运营管理</h2>
+            <nav class="liang-admin-tabs" id="liangAdminTabs">
+                <button type="button" data-ent="goods" class="liang-on" data-cfg="admin.liangAdminTabs-button-1">商品管理</button>
+                <button type="button" data-ent="category" data-cfg="admin.liangAdminTabs-button-2">分类管理</button>
+                <button type="button" data-ent="comment" data-cfg="admin.liangAdminTabs-button-3">评价分析</button>
+                <button type="button" data-ent="orders">订单记录</button>
+                <button type="button" data-ent="users">用户管理</button>
+                <button type="button" data-ent="flash">秒杀活动</button>
+                <button type="button" data-ent="content" data-cfg="admin.liangAdminTabs-button-4">页面内容</button>
+            </nav>
+        </aside>
         <main class="liang-main" style="padding-bottom:calc(70px + var(--liang-safe-bottom))">
 
             <!-- 经营数据统计 -->
@@ -49,12 +59,7 @@
             </section>
 
             <!-- 实体切换：商品 / 分类 / 评价 / 页面内容 -->
-            <nav class="liang-admin-tabs" id="liangAdminTabs">
-                <button type="button" data-ent="goods" class="liang-on" data-cfg="admin.liangAdminTabs-button-1">商品管理</button>
-                <button type="button" data-ent="category" data-cfg="admin.liangAdminTabs-button-2">分类管理</button>
-                <button type="button" data-ent="comment" data-cfg="admin.liangAdminTabs-button-3">评价管理</button>
-                <button type="button" data-ent="content" data-cfg="admin.liangAdminTabs-button-4">页面内容</button>
-            </nav>
+
 
             <!-- 页面内容配置：表单模式与 JSON 模式共用同一份字段数据 -->
             <section class="liang-content" id="liangContentPanel" hidden="">
@@ -76,9 +81,15 @@
                 <p class="liang-content-tip" id="liangContentTip">共 0 项</p>
             </section>
 
+            <p id="lyc_review_overview" hidden aria-live="polite"></p>
+            <dialog id="lyc_analysis_dialog" aria-labelledby="lyc_analysis_title">
+                <h2 id="lyc_analysis_title">评价 AI 分析</h2>
+                <blockquote></blockquote><p aria-live="polite"></p>
+                <form method="dialog"><button>关闭</button></form>
+            </dialog>
             <!-- 工具栏：关键词搜索过滤 + 新增 -->
             <div class="liang-admin-toolbar">
-                <input type="search" id="liangAdminSearch" placeholder="按商品名/品牌/分类搜索" data-cfg-placeholder="admin.liangAdminSearch.placeholder">
+                <input type="search" id="liangAdminSearch" placeholder="按商品名/品牌/分类搜索" >
                 <button id="liangAdminAddBtn" type="button">+ 新增</button>
             </div>
 
@@ -101,6 +112,7 @@
                 <p data-cfg="admin.footer.2.label">唯品会特卖商城 · lyc-24001010817 梁钰承</p>
             </footer>
         </main>
+        </div>
 
         <!-- 新增 / 编辑弹层 -->
         <div class="liang-sheet-mask" id="liangSheetMask"></div>
@@ -120,9 +132,9 @@
     </div>
 
     <script src="js/liang-icons.js"></script>
-    <script src="js/liang-mock.js"></script>
-    <script src="js/liang-common.js"></script>
-    <script src="js/admin.js"></script>
+    
+    <script src="js/session-common.js"></script>
+    <script type="module" src="js/admin.js"></script>
 
 
 </body></html>

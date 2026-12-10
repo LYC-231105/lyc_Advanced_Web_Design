@@ -10,12 +10,13 @@ const lyc_init=()=>lyc_execFileSync(process.execPath,['init.js'],{cwd:__dirname,
   lyc_server=lyc_spawn(process.execPath,['server.js'],{cwd:__dirname,env:{...process.env,PORT:String(lyc_port)},stdio:['ignore','pipe','inherit']});await new Promise((lyc_r,lyc_j)=>{lyc_server.stdout.once('data',lyc_r);lyc_server.once('exit',()=>lyc_j(Error('验收服务未启动')));});
   const lyc_base='http://127.0.0.1:'+lyc_port;
   const lyc_request=async(lyc_path,lyc_method='GET',lyc_body,lyc_token,lyc_status=200)=>{const lyc_r=await fetch(lyc_base+'/api/'+lyc_path,{method: lyc_method,headers:{'Content-Type':'application/json',...(lyc_token?{Authorization:'Bearer '+lyc_token}:{})},body:lyc_body&&JSON.stringify(lyc_body)});const lyc_j=await lyc_r.json();lyc_assert.equal(lyc_r.status,lyc_status,lyc_path+': '+lyc_j.message);return lyc_j.data;};
-  const lyc_page=async(lyc_cookie='')=>fetch(lyc_base+'/admin.html',{headers:{cookie: lyc_cookie},redirect:'manual'});
+  const lyc_page=async(lyc_cookie='')=>fetch(lyc_base+'/merchant/',{headers:{cookie: lyc_cookie},redirect:'manual'});
   lyc_assert.equal((await lyc_page()).status,302);await lyc_request('admin/stats','GET',null,null,401);
   const lyc_auth={phone:'13900000017',password:lyc_randomBytes(16).toString('hex')};const lyc_u=await lyc_request('auth/register','POST',{...lyc_auth,role:'admin'});lyc_assert.equal(lyc_u.user.role,'user');await lyc_request('auth/register','POST',lyc_auth,null,409);await lyc_request('auth/login','POST',{...lyc_auth,password:'wrongpass'},null,401);
   await lyc_request('admin/products','GET',null,lyc_u.token,403);lyc_assert.equal((await lyc_page('liang_session='+lyc_u.token)).status,403);
   await lyc_request('auth/logout','POST',null,lyc_u.token);await lyc_request('auth/me','GET',null,lyc_u.token,401);
-  lyc_execFileSync(process.execPath,['grant-admin.js',lyc_auth.phone],{cwd:__dirname});const {token: lyc_token}=await lyc_request('auth/login','POST',lyc_auth);lyc_assert.equal((await lyc_page('liang_session='+lyc_token)).status,200);
+  const lyc_adminAuth={phone:'root',password:lyc_randomBytes(16).toString('hex')};lyc_execFileSync(process.execPath,['grant-admin.js',lyc_adminAuth.password],{cwd:__dirname,stdio:'ignore'});const {token: lyc_token}=await lyc_request('auth/merchant-login','POST',lyc_adminAuth);lyc_assert.equal((await lyc_page('liang_session='+lyc_token)).status,200);
+  const lyc_memberToken=(await lyc_request('auth/login','POST',lyc_auth)).token;
   const lyc_call=(lyc_path,lyc_method,lyc_body,lyc_status)=>lyc_request('admin/'+lyc_path,lyc_method,lyc_body,lyc_token,lyc_status);
   const lyc_original = await lyc_request('shop/content/index');
   await lyc_call('content/index','PUT',{values:{'index.title':'课程配置验收'}});
@@ -33,10 +34,21 @@ const lyc_init=()=>lyc_execFileSync(process.execPath,['init.js'],{cwd:__dirname,
   lyc_assert.equal((await lyc_request('shop/products/'+lyc_g.id)).desc,lyc_updated.desc);
   await lyc_call('products/'+lyc_g.id,'PUT',{...lyc_item,gallery:['https://example.com/a.png']},400);
   await lyc_call('products/'+lyc_g.id,'PUT',{...lyc_item,img:'img/products/not-present.png'},400);
-  const lyc_cmt={productId:lyc_g.id,user:'测试',time:'2026-12-03',content:'真实写入',stars:5};const lyc_c=await lyc_call('comments','POST',lyc_cmt);await lyc_call('comments/'+lyc_c.id,'PUT',{...lyc_cmt,content:'验收评价'});
-  for(const [lyc_key,lyc_q] of [['products','验收商品'],['categories','验收改名'],['comments','验收评价']]){const lyc_d=await lyc_call(lyc_key+'?q='+encodeURIComponent(lyc_q)+'&size=1&page=1');lyc_assert.equal(lyc_d.total,1);lyc_assert.equal(lyc_d.list.length,1);const lyc_two=await lyc_call(lyc_key+'?size=1&page=2');lyc_assert.equal(lyc_two.page,2);}
-  lyc_assert.equal((await lyc_request('shop/products/'+lyc_g.id)).price,222);lyc_assert.equal((await lyc_request('shop/search?q='+encodeURIComponent('验收商品'))).total,1);lyc_assert.equal((await lyc_request('shop/comments?productId='+lyc_g.id))[0].content,'验收评价');lyc_assert.equal((await lyc_call('stats')).stock,lyc_start.stock+9);
-  await lyc_call('categories/'+lyc_cat.id,'DELETE',null,409);await lyc_call('comments/'+lyc_c.id,'DELETE');await lyc_call('products/'+lyc_g.id,'DELETE');await lyc_call('categories/'+lyc_cat.id,'DELETE');await lyc_call('products/1','DELETE');lyc_init();await lyc_request('shop/products/1','GET',null,null,404);lyc_assert.equal((await lyc_call('stats')).count,50);
-  console.log('通过：种子、登录注册、鉴权、退出、三实体 CRUD/搜索/分页、详情、聚合、二次初始化');
+  const lyc_cmt={productId:lyc_g.id,content:'验收评价',stars:5};const lyc_c=await lyc_request('member/comments','POST',lyc_cmt,lyc_memberToken);
+  await lyc_call('comments','POST',lyc_cmt,405);await lyc_call('comments/'+lyc_c.id,'PUT',lyc_cmt,405);await lyc_call('comments/'+lyc_c.id,'DELETE',null,405);
+  const lyc_second=await lyc_request('auth/register','POST',{phone:'13900000018',password:lyc_randomBytes(16).toString('hex')});
+  await lyc_request('member/comments/'+lyc_c.id,'DELETE',null,lyc_second.token,403);
+  lyc_assert.equal(Boolean((await lyc_request('shop/comments?productId='+lyc_g.id,'GET',null,lyc_memberToken))[0].canDelete),true);
+  lyc_assert.equal(Boolean((await lyc_request('shop/comments?productId='+lyc_g.id))[0].canDelete),false);
+  await lyc_request('member/comments/'+lyc_c.id,'DELETE',null,lyc_token,403);
+  await lyc_request('member/comments','POST',lyc_cmt,null,401);
+  await lyc_call('products/'+lyc_g.id,'DELETE',null,409);
+  if (process.env.LYC_BROWSER_CHECK) await require(process.env.LYC_BROWSER_CHECK)({base:lyc_base,author:lyc_memberToken,other:lyc_second.token,admin:lyc_token,id:lyc_g.id});
+  await lyc_request('member/comments/'+lyc_c.id,'DELETE',null,lyc_memberToken);
+  lyc_assert.equal((await lyc_request('shop/comments?productId='+lyc_g.id)).length,0);
+  for(const [lyc_key,lyc_q] of [['products','验收商品'],['categories','验收改名']]){const lyc_d=await lyc_call(lyc_key+'?q='+encodeURIComponent(lyc_q)+'&size=1&page=1');lyc_assert.equal(lyc_d.total,1);lyc_assert.equal(lyc_d.list.length,1);const lyc_two=await lyc_call(lyc_key+'?size=1&page=2');lyc_assert.equal(lyc_two.page,2);}
+  lyc_assert.equal((await lyc_request('shop/products/'+lyc_g.id)).price,222);lyc_assert.equal((await lyc_request('shop/search?q='+encodeURIComponent('验收商品'))).total,1);lyc_assert.equal((await lyc_request('shop/comments?productId='+lyc_g.id)).length,0);lyc_assert.equal((await lyc_call('stats')).stock,lyc_start.stock+9);
+  await lyc_call('categories/'+lyc_cat.id,'DELETE',null,409);await lyc_call('products/'+lyc_g.id,'DELETE');await lyc_call('categories/'+lyc_cat.id,'DELETE');await lyc_call('products/1','DELETE',null,409);lyc_init();lyc_assert.equal((await lyc_request('shop/products/1')).id,1);lyc_assert.equal((await lyc_call('stats')).count,51);
+  console.log('通过：种子、登录注册、鉴权、退出、后台评论只读与仅作者删除、商品分类 CRUD/搜索/分页、详情、聚合、二次初始化');
  }finally{if(lyc_server)lyc_server.kill();await lyc_pool.end();if(lyc_created)await lyc_db.query('DROP DATABASE `'+lyc_name+'`');await lyc_db.end();}
 })().catch(lyc_e=>{console.error(lyc_e.message);process.exitCode=1;});

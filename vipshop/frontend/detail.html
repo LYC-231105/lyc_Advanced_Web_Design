@@ -100,12 +100,19 @@
                         <i class="iconfont icon-pinglun" aria-hidden="true"></i>
                         商品评价(<b id="liangReviewCount">0</b>)
                     </span>
-                    <span class="liang-cell-extra" data-cfg="detail.cell-extra-2">好评率 99%</span>
+                    <span class="liang-cell-extra" id="lyc_review_rate"></span>
                 </div>
                 <div class="liang-ai-entries">
                     <a id="liangReviewEntry" href="ai.html">AI 分析商品评价 ›</a>
                     <a id="liangAskEntry" href="ai.html#liangChat">问问 AI 导购 ›</a>
                 </div>
+                <!-- lyc_0817 · 2026-12-10 17:46:51 · GPT-6（Codex） · 会员评价 —— 提交当前商品的星级和使用感受。 -->
+                <a href="login.html" id="lyc_review_login" hidden>登录后写评价</a>
+                <form id="lyc_review_form" class="lyc_review_form" hidden>
+                    <label>商品评分 <select name="stars"><option value="5">5 星</option><option value="4">4 星</option><option value="3">3 星</option><option value="2">2 星</option><option value="1">1 星</option></select></label>
+                    <label>我的评价<textarea name="content" maxlength="2000" required rows="2" placeholder="说说你的使用感受"></textarea></label>
+                    <button type="submit">发表评价</button>
+                </form>
                 <ul class="liang-detail-reviews" id="liangReviews"></ul>
             </div>
 
@@ -159,9 +166,9 @@
     </div>
 
     <script src="js/liang-icons.js"></script>
-    <script src="js/liang-mock.js"></script>
-    <script src="js/liang-common.js"></script>
-    <script src="js/detail.js"></script>
+    
+    <script src="js/session-common.js"></script><script src="js/liang-common.js"></script>
+    <script type="module" src="js/detail.js"></script>
 
 
-<script src="js/storefront.js"></script></body></html>
+<script type="module" src="js/storefront.js"></script></body></html>

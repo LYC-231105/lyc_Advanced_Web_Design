@@ -2,7 +2,7 @@
    唯品会特卖商城 - 唯品快抢 / 限时秒杀页脚本
    个人信息：lyc-24001010817（梁钰承）
    lyc_0817 · 2026-12-03 15:03:00 · Gemini 4 Carbon · 唯品快抢列表与时间轴交互 —— 渲染左图右文通栏抢购卡片、实时倒计时与场次时间轴切换。
-   数据接口：data/seckill.json
+   数据接口：/api/shop/seckill
    ============================================================ */
 
 /* ---------- 场次时间轴 Tab 切换 ---------- */
@@ -15,11 +15,13 @@ if (lyc_timelineEl) {
             lyc_b.classList.toggle("liang-active", lyc_b === lyc_btn);
         });
         var lyc_tipEl = document.getElementById("liangSeckillStageTip");
-        if (lyc_tipEl) lyc_tipEl.textContent = lyc_btn.getAttribute("data-slot") || "正在疯抢中";
+        if (lyc_tipEl) lyc_tipEl.textContent = lyc_btn.textContent.trim();
     });
 }
 
-liangFetchJSON("data/seckill.json").then(function (lyc_res) {
+liangAPI('shop/seckill').then(function (lyc_res) {
+    const lyc_clock=String(lyc_res.hour).padStart(2,'0')+':'+String(lyc_res.minute).padStart(2,'0');
+    lyc_timelineEl.querySelector('.liang-active b').textContent=lyc_clock;
     /* 渲染唯品快抢左图右文通栏卡片 */
     var lyc_html = "";
     lyc_res.data.forEach(function (lyc_item) {

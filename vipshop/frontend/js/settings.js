@@ -1,9 +1,10 @@
 /* 姓名：梁钰承（lyc） | 学号：24001010817 | 维护日期：2026-12-07 | 模型：GPT-6（Codex） */
+await lyc_ready;
 /* ============================================================
    唯品会特卖商城 - 个人设置脚本
    24001010817 梁钰承
    JS效果：预设头像切换、本地上传头像预览（FileReader）、
-          表单校验、资料保存与回显（localStorage）、退出登录
+          表单校验、资料保存与回显（会员接口）、退出登录
    ============================================================ */
 
 var liangAvatarSrc = "img/vip-favicon.ico";   /* 当前选中的头像 */
@@ -66,12 +67,12 @@ document.getElementById("liangAvatarFile").addEventListener("change", function (
     lyc_reader.readAsDataURL(lyc_file);
 });
 
-/* ---------- JS效果：保存校验 + 写入 localStorage ---------- */
-document.getElementById("liangSaveBtn").addEventListener("click", function () {
+/* ---------- JS效果：保存校验 + 写入 会员接口 ---------- */
+document.getElementById("liangSaveBtn").addEventListener("click", async function () {
     var lyc_nickname = document.getElementById("liangNicknameInput").value.trim();
     var lyc_address = document.getElementById("liangAddress").value.trim();
     var lyc_birthday = document.getElementById("liangBirthday").value;
-    var lyc_gender = document.querySelector("input[name='liangGender']:checked").value;
+    var lyc_gender = document.querySelector("input[name='liangGender']:checked")?.value || "";
 
     if (lyc_nickname.length < 2 || lyc_nickname.length > 12) {
         liangToast("昵称长度需为 2-12 位");
@@ -85,14 +86,14 @@ document.getElementById("liangSaveBtn").addEventListener("click", function () {
     var lyc_old = LiangUser.read() || {};
     if (!lyc_old.phone) { liangToast("请先登录后保存个人资料"); return; }
     if (lyc_birthday && new Date(lyc_birthday + "T00:00:00") > new Date()) { liangToast("生日不能晚于今天"); return; }
-    LiangUser.write({
+    await lyc_memberWrite('profile',{profile:{
         phone: lyc_old.phone || "",
         nickname: lyc_nickname,
         gender: lyc_gender,
         birthday: lyc_birthday,
         address: lyc_address,
         avatar: liangAvatarSrc
-    });
+    }});
     liangToast("保存成功！");
     setTimeout(function () { location.href = "profile.html"; }, 1200);
 });
@@ -100,8 +101,7 @@ document.getElementById("liangSaveBtn").addEventListener("click", function () {
 /* ---------- 退出登录 ---------- */
 document.getElementById("liangLogout").addEventListener("click", async function () {
     try {await liangAPI('auth/logout','POST');}catch(lyc_e){liangToast('退出失败，请重试');return;}
-    sessionStorage.removeItem('liang_token');
-    localStorage.removeItem(LiangUser.KEY);
+    lyc_sessionChanged();
     liangToast("已退出登录");
     setTimeout(function () { location.href = "login.html"; }, 1000);
 });

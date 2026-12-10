@@ -683,6 +683,138 @@
       "kind": "placeholder",
       "value": "搜索大牌特卖，当前热搜：运动鞋",
       "hint": "index.html → #liangSearchInput"
+    },
+    "index.offer1": {
+      "label": "限时让利",
+      "kind": "text",
+      "value": "限时让利",
+      "hint": "限时让利"
+    },
+    "index.offer2": {
+      "label": "年度特卖大会",
+      "kind": "text",
+      "value": "年度特卖大会",
+      "hint": "年度特卖大会"
+    },
+    "index.offer3": {
+      "label": "•ᴗ•",
+      "kind": "text",
+      "value": "•ᴗ•",
+      "hint": "•ᴗ•"
+    },
+    "index.offer4": {
+      "label": "SALE",
+      "kind": "text",
+      "value": "SALE",
+      "hint": "SALE"
+    },
+    "index.offer5": {
+      "label": "一件立省",
+      "kind": "text",
+      "value": "一件立省",
+      "hint": "一件立省"
+    },
+    "index.offer6": {
+      "label": "年度好物限时抢 ›",
+      "kind": "text",
+      "value": "年度好物限时抢 ›",
+      "hint": "年度好物限时抢 ›"
+    },
+    "index.offer7": {
+      "label": "大牌闪降",
+      "kind": "text",
+      "value": "大牌闪降",
+      "hint": "大牌闪降"
+    },
+    "index.offer8": {
+      "label": "天天有好价",
+      "kind": "text",
+      "value": "天天有好价",
+      "hint": "天天有好价"
+    },
+    "index.offer9": {
+      "label": "限时秒杀",
+      "kind": "text",
+      "value": "限时秒杀",
+      "hint": "限时秒杀"
+    },
+    "index.offer10": {
+      "label": ":",
+      "kind": "text",
+      "value": ":",
+      "hint": ":"
+    },
+    "index.offer11": {
+      "label": "省钱月卡",
+      "kind": "text",
+      "value": "省钱月卡",
+      "hint": "省钱月卡"
+    },
+    "index.offer12": {
+      "label": "自营全场券待领取",
+      "kind": "text",
+      "value": "自营全场券待领取",
+      "hint": "自营全场券待领取"
+    },
+    "index.offer13": {
+      "label": "去查看 ›",
+      "kind": "text",
+      "value": "去查看 ›",
+      "hint": "去查看 ›"
+    },
+    "index.offer14": {
+      "label": "¥ 40",
+      "kind": "text",
+      "value": "¥ 40",
+      "hint": "¥ 40"
+    },
+    "index.offer15": {
+      "label": "超V年卡限时直降 再送券",
+      "kind": "text",
+      "value": "超V年卡限时直降 再送券",
+      "hint": "超V年卡限时直降 再送券"
+    },
+    "index.offer16": {
+      "label": "会员权益",
+      "kind": "text",
+      "value": "会员权益",
+      "hint": "会员权益"
+    },
+    "index.offer17": {
+      "label": "年度特卖大会",
+      "kind": "text",
+      "value": "年度特卖大会",
+      "hint": "年度特卖大会"
+    },
+    "index.offer18": {
+      "label": "万款尖货 年终钜惠",
+      "kind": "text",
+      "value": "万款尖货 年终钜惠",
+      "hint": "万款尖货 年终钜惠"
+    },
+    "index.offer19": {
+      "label": "进入会场 ›",
+      "kind": "text",
+      "value": "进入会场 ›",
+      "hint": "进入会场 ›"
+    },
+    "index.promotionImage1": {
+      "label": "活动图片 1",
+      "kind": "src",
+      "value": "img/products/product-7-1.webp",
+      "hint": "活动图片 1"
+    },
+    "index.promotionImage2": {
+      "label": "活动图片 2",
+      "kind": "src",
+      "value": "img/products/product-9-1.webp",
+      "hint": "活动图片 2"
+    },
+    "index.promotionImage3": {
+      "label": "活动图片 3",
+      "kind": "src",
+      "value": "img/products/product-3-1.webp",
+      "hint": "活动图片 3"
     }
   },
   "global": {
@@ -947,6 +1079,18 @@
       "kind": "text",
       "value": "唯品会特卖商城 · lyc-24001010817 梁钰承",
       "hint": "seckill → main.liang-main > footer.liang-footer > p"
+    },
+    "seckill.hour": {
+      "label": "每日结束小时",
+      "kind": "text",
+      "value": "20",
+      "hint": "每日结束小时"
+    },
+    "seckill.minute": {
+      "label": "每日结束分钟",
+      "kind": "text",
+      "value": "0",
+      "hint": "每日结束分钟"
     }
   },
   "detail": {
@@ -1191,6 +1335,23 @@
       "kind": "text",
       "value": "100%正品保障",
       "hint": "cart → main.liang-main > div#liangCartShopHead > span"
+    },
+    "cart.offer1": {
+      "label": "超级VIP 超V年卡限时直降，再送好券",
+      "kind": "text",
+      "value": "超级VIP 超V年卡限时直降，再送好券",
+      "hint": "超级VIP 超V年卡限时直降，再送好券"
+    },
+    "cart.offer2": {
+      "label": "立即查看",
+      "kind": "text",
+      "value": "立即查看",
+      "hint": "立即查看"
+    },
+    "cart.freeShipping": {
+      "label": "自营免邮门槛（元）",
+      "value": "88",
+      "kind": "text"
     }
   },
   "profile": {
@@ -1337,6 +1498,48 @@
       "kind": "text",
       "value": "退换无忧",
       "hint": "页面底部服务保障"
+    },
+    "profile.offer1": {
+      "label": "✧ 超级VIP",
+      "kind": "text",
+      "value": "✧ 超级VIP",
+      "hint": "✧ 超级VIP"
+    },
+    "profile.offer2": {
+      "label": "去看看 ›",
+      "kind": "text",
+      "value": "去看看 ›",
+      "hint": "去看看 ›"
+    },
+    "profile.offer3": {
+      "label": "预计省 ¥825",
+      "kind": "text",
+      "value": "预计省 ¥825",
+      "hint": "预计省 ¥825"
+    },
+    "profile.offer4": {
+      "label": "¥40",
+      "kind": "text",
+      "value": "¥40",
+      "hint": "¥40"
+    },
+    "profile.offer5": {
+      "label": "限时福利",
+      "kind": "text",
+      "value": "限时福利",
+      "hint": "限时福利"
+    },
+    "profile.offer6": {
+      "label": "超V年卡限时直降",
+      "kind": "text",
+      "value": "超V年卡限时直降",
+      "hint": "超V年卡限时直降"
+    },
+    "profile.offer7": {
+      "label": "再送自营全场券",
+      "kind": "text",
+      "value": "再送自营全场券",
+      "hint": "再送自营全场券"
     }
   },
   "settings": {
@@ -1504,10 +1707,10 @@
       "value": "已阅读并同意《唯品会服务条款》与《隐私政策》（lyc-24001010817）",
       "hint": "login → form#liangLoginForm > label.liang-login-agree > span"
     },
-    "login.liangPhone.placeholder": {
-      "label": "占位符：请输入手机号或 root",
+    "login.customerPhone.placeholder": {
+      "label": "占位符：请输入手机号",
       "kind": "placeholder",
-      "value": "请输入手机号或 root",
+      "value": "请输入手机号",
       "hint": "login.html → #liangPhone"
     },
     "login.liangPwd.placeholder": {
@@ -1645,6 +1848,26 @@
       "kind": "text",
       "value": "暂无订单通知",
       "hint": "messages → main.liang-main.liang-inbox > div#liangOrderMessages > p.liang-empty"
+    },
+    "messages.ticket.amount": {
+      "label": "优惠提醒 · ¥30",
+      "value": "¥30",
+      "kind": "text"
+    },
+    "messages.ticket.threshold": {
+      "label": "优惠提醒 · 满200元可用",
+      "value": "满200元可用",
+      "kind": "text"
+    },
+    "messages.ticket.category": {
+      "label": "优惠提醒 · 品类券",
+      "value": "品类券",
+      "kind": "text"
+    },
+    "messages.ticket.terms": {
+      "label": "优惠提醒 · 指定商品可用",
+      "value": "指定商品可用",
+      "kind": "text"
     }
   },
   "admin": {
@@ -1727,7 +1950,7 @@
       "hint": "admin → main.liang-main > nav#liangAdminTabs > button"
     },
     "admin.liangAdminTabs-button-3": {
-      "label": "评价管理",
+      "label": "评价分析",
       "kind": "text",
       "value": "评价管理",
       "hint": "admin → main.liang-main > nav#liangAdminTabs > button"
@@ -1919,6 +2142,247 @@
       "kind": "text",
       "value": "清空对话",
       "hint": "frontend → form#liangChatForm > div.liang-actions.liang-chat-actions > button#liangAskClear"
+    }
+  },
+  "channel": {
+    "channel.hero": {
+      "label": "大会主图",
+      "kind": "src",
+      "value": "img/products/product-8-1.webp",
+      "hint": "大会主图"
+    },
+    "channel.subsidy": {
+      "label": "平台补贴金额",
+      "kind": "text",
+      "value": "288",
+      "hint": "平台补贴金额"
+    },
+    "channel.beautyDiscount": {
+      "label": "美妆折扣",
+      "kind": "text",
+      "value": "9折",
+      "hint": "美妆折扣"
+    },
+    "channel.beautyAmount": {
+      "label": "美妆券面额",
+      "kind": "text",
+      "value": "¥10",
+      "hint": "美妆券面额"
+    },
+    "channel.voucher0": {
+      "label": "会场券面额与名称 1",
+      "kind": "text",
+      "value": "40元|全品类券",
+      "hint": "会场券面额与名称 1"
+    },
+    "channel.voucher1": {
+      "label": "会场券面额与名称 2",
+      "kind": "text",
+      "value": "9折|折扣券",
+      "hint": "会场券面额与名称 2"
+    },
+    "channel.voucher2": {
+      "label": "会场券面额与名称 3",
+      "kind": "text",
+      "value": "375元|美妆个护券",
+      "hint": "会场券面额与名称 3"
+    },
+    "channel.voucher3": {
+      "label": "会场券面额与名称 4",
+      "kind": "text",
+      "value": "30元|护肤洗护券",
+      "hint": "会场券面额与名称 4"
+    }
+  },
+  "orders": {},
+  "coupons": {
+    "coupons.offer1": {
+      "label": "¥30",
+      "kind": "text",
+      "value": "¥30",
+      "hint": "¥30"
+    },
+    "coupons.offer2": {
+      "label": "美容护理等品类",
+      "kind": "text",
+      "value": "美容护理等品类",
+      "hint": "美容护理等品类"
+    },
+    "coupons.offer3": {
+      "label": "满200元可用",
+      "kind": "text",
+      "value": "满200元可用",
+      "hint": "满200元可用"
+    },
+    "coupons.offer4": {
+      "label": "去使用",
+      "kind": "text",
+      "value": "去使用",
+      "hint": "去使用"
+    },
+    "coupons.offer5": {
+      "label": "签到有礼",
+      "kind": "text",
+      "value": "签到有礼",
+      "hint": "签到有礼"
+    },
+    "coupons.offer6": {
+      "label": "今日可领签到奖励",
+      "kind": "text",
+      "value": "今日可领签到奖励",
+      "hint": "今日可领签到奖励"
+    },
+    "coupons.offer7": {
+      "label": "领大牌好券 · 抢大额品类券包",
+      "kind": "text",
+      "value": "领大牌好券 · 抢大额品类券包",
+      "hint": "领大牌好券 · 抢大额品类券包"
+    },
+    "coupons.offer8": {
+      "label": "9折",
+      "kind": "text",
+      "value": "9折",
+      "hint": "9折"
+    },
+    "coupons.offer9": {
+      "label": "美妆折扣券",
+      "kind": "text",
+      "value": "美妆折扣券",
+      "hint": "美妆折扣券"
+    },
+    "coupons.offer10": {
+      "label": "美妆个护专享",
+      "kind": "text",
+      "value": "美妆个护专享",
+      "hint": "美妆个护专享"
+    },
+    "coupons.offer11": {
+      "label": "专属好券 即领即用",
+      "kind": "text",
+      "value": "专属好券 即领即用",
+      "hint": "专属好券 即领即用"
+    },
+    "coupons.offer12": {
+      "label": "30元",
+      "kind": "text",
+      "value": "30元",
+      "hint": "30元"
+    },
+    "coupons.offer13": {
+      "label": "送你一张护肤洗护券",
+      "kind": "text",
+      "value": "送你一张护肤洗护券",
+      "hint": "送你一张护肤洗护券"
+    },
+    "coupons.offer14": {
+      "label": "满200元可用",
+      "kind": "text",
+      "value": "满200元可用",
+      "hint": "满200元可用"
+    },
+    "coupons.offer15": {
+      "label": "去使用",
+      "kind": "text",
+      "value": "去使用",
+      "hint": "去使用"
+    },
+    "coupons.offer16": {
+      "label": "领券福利玩法",
+      "kind": "text",
+      "value": "领券福利玩法",
+      "hint": "领券福利玩法"
+    },
+    "coupons.offer17": {
+      "label": "18元",
+      "kind": "text",
+      "value": "18元",
+      "hint": "18元"
+    },
+    "coupons.offer18": {
+      "label": "全品类券",
+      "kind": "text",
+      "value": "全品类券",
+      "hint": "全品类券"
+    },
+    "coupons.offer19": {
+      "label": "满320元可用",
+      "kind": "text",
+      "value": "满320元可用",
+      "hint": "满320元可用"
+    },
+    "coupons.offer20": {
+      "label": "品牌会员券",
+      "kind": "text",
+      "value": "品牌会员券",
+      "hint": "品牌会员券"
+    },
+    "coupons.offer21": {
+      "label": "¥5 · 品牌券",
+      "kind": "text",
+      "value": "¥5 · 品牌券",
+      "hint": "¥5 · 品牌券"
+    },
+    "coupons.offer22": {
+      "label": "¥15 · 品牌券",
+      "kind": "text",
+      "value": "¥15 · 品牌券",
+      "hint": "¥15 · 品牌券"
+    },
+    "coupons.offer23": {
+      "label": "品牌礼金",
+      "kind": "text",
+      "value": "品牌礼金",
+      "hint": "品牌礼金"
+    }
+  },
+  "favorites": {
+    "favorites.look0": {
+      "label": "穿搭标题 1",
+      "kind": "text",
+      "value": "周末街拍：轻松的日常穿搭",
+      "hint": "穿搭标题 1"
+    },
+    "favorites.photo0": {
+      "label": "穿搭图片 1",
+      "kind": "src",
+      "value": "img/street-1.webp",
+      "hint": "穿搭图片 1"
+    },
+    "favorites.look1": {
+      "label": "穿搭标题 2",
+      "kind": "text",
+      "value": "用牛仔外套搭出层次",
+      "hint": "穿搭标题 2"
+    },
+    "favorites.photo1": {
+      "label": "穿搭图片 2",
+      "kind": "src",
+      "value": "img/street-2.webp",
+      "hint": "穿搭图片 2"
+    },
+    "favorites.look2": {
+      "label": "穿搭标题 3",
+      "kind": "text",
+      "value": "秋冬街头的外套搭配",
+      "hint": "穿搭标题 3"
+    },
+    "favorites.photo2": {
+      "label": "穿搭图片 3",
+      "kind": "src",
+      "value": "img/street-3.webp",
+      "hint": "穿搭图片 3"
+    },
+    "favorites.look3": {
+      "label": "穿搭标题 4",
+      "kind": "text",
+      "value": "大衣与运动鞋的休闲搭配",
+      "hint": "穿搭标题 4"
+    },
+    "favorites.photo3": {
+      "label": "穿搭图片 4",
+      "kind": "src",
+      "value": "img/street-4.webp",
+      "hint": "穿搭图片 4"
     }
   }
 }

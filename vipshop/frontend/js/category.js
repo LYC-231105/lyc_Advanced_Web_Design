@@ -1,9 +1,9 @@
 /* 姓名：梁钰承（lyc） | 学号：24001010817 | 维护日期：2026-12-07 | 模型：GPT-6（Codex） */
 /* 分类页：24001010817 梁钰承。分类图、名称与详情链接共用商品 id。 */
-Promise.all([liangFetchJSON("data/categories.json"), liangFetchJSON("data/products.json")])
+Promise.all([liangAPI('shop/categories'), liangAPI('shop/products')])
     .then(function (lyc_results) {
-        var lyc_categories = lyc_results[0].data;
-        var lyc_products = lyc_results[1].data;
+        var lyc_categories = lyc_results[0];
+        var lyc_products = lyc_results[1];
         var lyc_menuEl = document.getElementById("liangCatMenu");
         var lyc_contentEl = document.getElementById("liangCatContent");
         var lyc_listEl = document.getElementById("liangCatGoods");

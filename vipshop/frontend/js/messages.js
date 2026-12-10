@@ -1,5 +1,6 @@
 /* 姓名：梁钰承（lyc） | 学号：24001010817 | 维护日期：2026-12-07 | 模型：GPT-6（Codex） */
-/* lyc_0817 · 2026-12-03 16:02:21 · GPT-5（Codex） · 订单通知：返回页面时同步本机模拟订单。 */
+await lyc_ready;
+/* lyc_0817 · 2026-12-03 16:02:21 · GPT-5（Codex） · 订单通知：返回页面时同步当前账号的模拟订单。 */
 function liangRenderOrderMessages() {
     var liangOrders = liangReadList('liang_orders');
     document.getElementById('liangOrderMessages').innerHTML = liangOrders.map(function (lyc_order) {
@@ -8,3 +9,5 @@ function liangRenderOrderMessages() {
     }).join('') || '<p class="liang-empty">暂无订单通知</p>';
 }
 window.addEventListener('pageshow', liangRenderOrderMessages);
+
+liangRenderOrderMessages();
